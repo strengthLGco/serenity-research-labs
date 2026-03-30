@@ -1,0 +1,112 @@
+[
+  {
+    "id": "1",
+    "name": "BPC-157 (5mg)",
+    "slug": "bpc-157-5mg",
+    "price": 39.99,
+    "category": "Recovery",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "Body Protection Compound-157 (BPC-157) is a synthetic peptide consisting of 15 amino acids, derived from a protective sequence within human gastric juice. Research in peer-reviewed literature documents its potential role in cellular recovery processes and bioregulation. This research-grade peptide is supplied at 99%+ purity with comprehensive analytical verification for laboratory applications.",
+    "researchSummary": "Multiple published studies in pharmacological journals examine BPC-157's mechanisms in cellular signaling pathways. Academic literature suggests potential applications in biomedical research models examining protective physiological processes."
+  },
+  {
+    "id": "2",
+    "name": "TB-500 (5mg)",
+    "slug": "tb-500-5mg",
+    "price": 44.99,
+    "category": "Recovery",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "Thymosin Beta-4 (TB-500) is a naturally occurring peptide that plays a fundamental role in cellular regulation and growth factor mobilization. This synthetic research-grade version maintains 99%+ purity and is designed for laboratory investigation of cellular mechanisms. The peptide consists of 43 amino acids and has been the subject of numerous academic studies exploring biological pathways.",
+    "researchSummary": "Published research in scientific journals documents TB-500's involvement in cellular migration and immune function pathways. Laboratory studies have examined its potential role in bioregulation mechanisms across various experimental models."
+  },
+  {
+    "id": "3",
+    "name": "BPC-157 + TB-500 Stack",
+    "slug": "bpc-157-tb-500-stack",
+    "price": 74.99,
+    "category": "Stacks",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "A complementary combination of two well-researched peptides designed for comprehensive laboratory studies. This bundled stack contains both BPC-157 (5mg) and TB-500 (5mg) at 99%+ purity each. The combination is frequently employed in academic research protocols examining synergistic mechanisms of peptide signaling and cellular bioregulation.",
+    "researchSummary": "Researchers in academic literature explore the combined mechanisms of BPC-157 and TB-500 in various experimental models. Studies suggest complementary roles in cellular signaling pathways when administered together in laboratory settings."
+  },
+  {
+    "id": "4",
+    "name": "GHK-Cu (50mg)",
+    "slug": "ghk-cu-50mg",
+    "price": 34.99,
+    "category": "Appearance",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "GHK-Cu, a copper-binding tripeptide complex, has been extensively documented in scientific literature examining its roles in collagen synthesis and cellular signaling. This research-grade preparation provides 50mg of the complex at 99%+ purity. The peptide-copper complex has become a standard compound in biomedical research protocols investigating extracellular matrix dynamics.",
+    "researchSummary": "Published research demonstrates GHK-Cu's involvement in growth factor signaling and tissue modeling processes. Academic studies examine its potential applications in understanding biological mechanisms related to structural protein synthesis."
+  },
+  {
+    "id": "5",
+    "name": "The Glow Stack (GHK-Cu + NAD+)",
+    "slug": "glow-stack",
+    "price": 59.99,
+    "category": "Stacks",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "A sophisticated research stack combining GHK-Cu (50mg) with NAD+ precursor compounds for comprehensive laboratory investigation. This combination is designed for researchers studying complementary mechanisms in cellular energy metabolism and tissue biomodeling. Both components maintain 99%+ purity and analytical verification.",
+    "researchSummary": "Laboratory research explores the combined effects of GHK-Cu and NAD+-related compounds on cellular signaling pathways. Studies in peer-reviewed journals examine their synergistic roles in metabolic and structural biological processes."
+  },
+  {
+    "id": "6",
+    "name": "CJC-1295/Ipamorelin Blend (5mg)",
+    "slug": "cjc-1295-ipamorelin-5mg",
+    "price": 49.99,
+    "category": "Growth",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "A research-grade combination of two growth-hormone-releasing peptides frequently studied together in academic literature. This blend contains CJC-1295 (a GHRH analog) combined with Ipamorelin (a GHRP analog) at 99%+ purity. The combination is designed for laboratory investigation of growth hormone secretion mechanisms and neuroendocrine signaling pathways.",
+    "researchSummary": "Published research documents the complementary mechanisms of CJC-1295 and Ipamorelin in growth hormone-releasing pathways. Academic studies explore their potential synergistic effects in experimental models of hormonal signaling."
+  },
+  {
+    "id": "7",
+    "name": "MT-2 (10mg)",
+    "slug": "mt-2-10mg",
+    "price": 29.99,
+    "category": "Appearance",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "Melanotan-II (MT-2) is a synthetic alpha-melanocyte-stimulating hormone analog extensively documented in scientific literature. This research-grade preparation provides 10mg at 99%+ purity for laboratory investigation of melanocortin receptor signaling. The peptide has been the subject of numerous academic studies examining pigmentation and cellular signaling mechanisms.",
+    "researchSummary": "Scientific literature extensively documents MT-2's mechanism of action on melanocortin receptors. Research protocols employ this peptide to study cellular signaling pathways and receptor-mediated biological responses in experimental models."
+  },
+  {
+    "id": "8",
+    "name": "IGF-1 LR3 (1mg)",
+    "slug": "igf-1-lr3-1mg",
+    "price": 54.99,
+    "category": "Growth",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "Insulin-Like Growth Factor-1 Long R3 (IGF-1 LR3) is a modified form of human IGF-1 with an extended half-life, widely studied in academic research. At 99%+ purity, this research peptide is designed for laboratory investigation of growth factor signaling, cellular proliferation pathways, and metabolic mechanisms. The extended arginine sequence provides enhanced stability in experimental applications.",
+    "researchSummary": "Extensive published research examines IGF-1 LR3's role in growth signaling cascades and metabolic pathways. Laboratory studies document its potential applications in understanding cellular differentiation and growth-promoting biological mechanisms."
+  },
+  {
+    "id": "9",
+    "name": "Retatrutide (5mg)",
+    "slug": "retatrutide-5mg",
+    "price": 89.99,
+    "category": "Weight Management",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "Retatrutide is a modern triple agonist peptide targeting multiple metabolic pathways, representing recent advances in peptide research. This 99%+ pure research-grade compound is designed for laboratory investigation of GLP-1, GIP, and glucagon receptor signaling. The peptide has generated significant interest in academic literature examining metabolic regulation mechanisms.",
+    "researchSummary": "Contemporary research in peer-reviewed journals examines Retatrutide's multi-receptor activation mechanisms. Studies explore its potential role in understanding complex metabolic signaling pathways and weight management-related biological processes."
+  },
+  {
+    "id": "10",
+    "name": "Bacteriostatic Water (30ml)",
+    "slug": "bacteriostatic-water-30ml",
+    "price": 9.99,
+    "category": "Accessories",
+    "purity": "99%+",
+    "inStock": true,
+    "description": "Research-grade bacteriostatic water (0.9% sodium chloride) sterile solution designed for peptide preparation and laboratory use. This 30ml vial is essential for proper reconstitution of lyophilized peptides. Manufactured to pharmaceutical standards with 99%+ purity for reliable laboratory applications.",
+    "researchSummary": "Bacteriostatic water is a standard laboratory reagent documented across countless academic research protocols. It is essential for maintaining sterility and proper osmotic balance in peptide research applications."
+  }
+]
