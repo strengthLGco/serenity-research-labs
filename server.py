@@ -11,11 +11,33 @@ SETUP:
 5. Run: python server.py
 """
 
+from __future__ import annotations
+
 import os
 import json
-import re
-from datetime import datetime, timezone
+import uuid
 from flask import Flask, send_from_directory, request, jsonify, redirect, make_response
+
+from serenity_lifecycle import (
+    EVENTS_FILE,
+    INTEREST_FILE,
+    LEADS_FILE,
+    append_jsonl,
+    build_consent_record,
+    build_event,
+    collect_attribution,
+    compact_cart_items,
+    get_request_ip,
+    iso_now,
+    looks_like_email,
+    looks_like_phone,
+    normalize_email,
+    normalize_phone,
+    normalize_phone_e164ish,
+    normalize_text,
+    SERENITY_BRAND_PROFILE,
+    sync_record_and_event,
+)
 
 try:
     import stripe
@@ -31,6 +53,15 @@ except ImportError:
 #
 # Get yours at: https://dashboard.stripe.com/apikeys
 # =============================================================================
+PAYMENT_PROVIDER = os.environ.get("PAYMENT_PROVIDER", "manual").strip().lower() or "manual"
+PAYMENT_PROVIDER_STATUS = os.environ.get(
+    "PAYMENT_PROVIDER_STATUS",
+    "Stripe intentionally disabled; use preorder/manual payment workflow until a peptide-friendly processor is approved.",
+).strip()
+MANUAL_PAYMENT_INSTRUCTIONS = os.environ.get(
+    "MANUAL_PAYMENT_INSTRUCTIONS",
+    "Capture preorder/checkout intent, then follow up manually with compliant invoice/payment instructions.",
+).strip()
 stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "sk_test_REPLACE_WITH_YOUR_SECRET_KEY")
 STRIPE_PUBLISHABLE_KEY = os.environ.get("STRIPE_PUBLISHABLE_KEY", "pk_test_REPLACE_WITH_YOUR_PUBLISHABLE_KEY")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "whsec_REPLACE_WITH_YOUR_WEBHOOK_SECRET")
@@ -41,7 +72,7 @@ YOUR_DOMAIN = os.environ.get("DOMAIN", "http://localhost:8080")
 # Promo code configuration
 PROMO_CODE = os.environ.get("PROMO_CODE", "SERENITY15")
 PROMO_DISCOUNT_PERCENT = int(os.environ.get("PROMO_DISCOUNT_PERCENT", "15"))
-LEADS_FILE = os.environ.get("SERENITY_LEADS_FILE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "leads.jsonl"))
+SERENITY_ADMIN_EXPORT_TOKEN = os.environ.get("SERENITY_ADMIN_EXPORT_TOKEN", "").strip()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
@@ -86,6 +117,251 @@ def serve_static(path):
     return send_from_directory(BASE_DIR, path)
 
 
+def log_lifecycle_event(record: dict, event_name: str, extra: dict | None = None) -> dict:
+    lifecycle_event = {**build_event(event_name, record, request), **(extra or {})}
+    append_jsonl(EVENTS_FILE, lifecycle_event)
+    try:
+        klaviyo = sync_record_and_event(record, event_name, event_properties=lifecycle_event)
+    except Exception as exc:
+        klaviyo = {"profile": {"ok": False, "error": str(exc)}, "event": {"ok": False, "error": str(exc)}}
+    return {"event": lifecycle_event, "klaviyo": klaviyo}
+
+
+def extract_checkout_identity(data: dict) -> dict:
+    return {
+        "name": normalize_text(data.get("name"), max_length=120),
+        "email": normalize_email(data.get("email")),
+        "phone": normalize_phone(data.get("phone")),
+        "address": normalize_text(data.get("address"), max_length=160),
+        "city": normalize_text(data.get("city"), max_length=120),
+        "state": normalize_text(data.get("state"), max_length=120),
+        "zip": normalize_text(data.get("zip"), max_length=40),
+    }
+
+def is_placeholder_secret(value: str) -> bool:
+    return not value or "REPLACE" in value or value.endswith("_your_key_here")
+
+
+def read_jsonl_tail(path: str, limit: int = 250) -> list[dict]:
+    if not os.path.exists(path):
+        return []
+    records = []
+    with open(path, "r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:
+                records.append({"_parse_error": True, "raw": line[:500]})
+    return records[-limit:]
+
+
+def require_admin_export_token() -> tuple[bool, str]:
+    if not SERENITY_ADMIN_EXPORT_TOKEN:
+        return False, "Admin export disabled. Set SERENITY_ADMIN_EXPORT_TOKEN to enable."
+    provided = request.headers.get("X-Serenity-Admin-Token") or request.args.get("token", "")
+    if provided != SERENITY_ADMIN_EXPORT_TOKEN:
+        return False, "Unauthorized."
+    return True, ""
+
+
+def build_checkout_record(data: dict, *, event_name: str, cart_items: list | None = None) -> dict:
+    identity = extract_checkout_identity(data)
+    attribution = collect_attribution(data, request)
+    record = {
+        "record_type": "checkout_event",
+        "created_at": iso_now(),
+        **identity,
+        "promo_code": normalize_text(data.get("promoCode") or PROMO_CODE, max_length=80),
+        "capture_context": normalize_text(data.get("captureContext") or data.get("capture_context") or "checkout", max_length=160),
+        "product_context": normalize_text(data.get("productContext") or data.get("product_context") or data.get("productId") or data.get("product_id"), max_length=160),
+        "product_id": normalize_text(data.get("productId") or data.get("product_id") or data.get("productContext") or data.get("product_context"), max_length=160),
+        "product_name": normalize_text(data.get("productName") or data.get("product_name"), max_length=160),
+        "cart_value": float(data.get("cartValue") or 0),
+        "subtotal": float(data.get("subtotal") or 0),
+        "shipping": float(data.get("shipping") or 0),
+        "discount": float(data.get("discount") or 0),
+        "total": float(data.get("total") or 0),
+        "cart_items": cart_items or compact_cart_items(data.get("cartItems")),
+        "payment_intent_id": normalize_text(data.get("paymentIntentId"), max_length=120),
+        "order_id": normalize_text(data.get("orderId"), max_length=120),
+        "failure_stage": normalize_text(data.get("failureStage"), max_length=120),
+        "failure_reason": normalize_text(data.get("failureReason"), max_length=300),
+        "ip": get_request_ip(request),
+        "user_agent": request.headers.get("User-Agent", "")[:500],
+        **attribution,
+    }
+    if event_name == "Started Checkout" and record["cart_items"]:
+        primary = record["cart_items"][0]
+        record["product_context"] = normalize_text(primary.get("id"), max_length=160)
+        record["product_name"] = normalize_text(primary.get("name"), max_length=160)
+    return record
+
+
+def build_payment_intent_event_record(payment_intent: dict, event_name: str) -> dict:
+    metadata = payment_intent.get("metadata") or {}
+    items = []
+    try:
+        items = json.loads(metadata.get("cart_items", "[]"))
+    except Exception:
+        items = []
+    receipt_email = normalize_email(payment_intent.get("receipt_email"))
+    shipping = payment_intent.get("shipping") or {}
+    shipping_address = shipping.get("address") or {}
+    amount = float((payment_intent.get("amount") or 0) / 100)
+    record = {
+        "record_type": "purchase_event",
+        "created_at": iso_now(),
+        "name": normalize_text(shipping.get("name"), max_length=120),
+        "email": receipt_email,
+        "phone": normalize_phone_e164ish(payment_intent.get("customer_phone") or metadata.get("phone")),
+        "promo_code": normalize_text(metadata.get("promo_code"), max_length=80),
+        "capture_context": "stripe_webhook",
+        "cart_value": float(metadata.get("cart_value") or 0),
+        "subtotal": float(metadata.get("subtotal") or 0),
+        "shipping": float(metadata.get("shipping_cents") or 0) / 100,
+        "discount": float(metadata.get("discount_cents") or 0) / 100,
+        "total": amount,
+        "cart_items": compact_cart_items(items),
+        "payment_intent_id": normalize_text(payment_intent.get("id"), max_length=120),
+        "order_id": normalize_text(payment_intent.get("id"), max_length=120),
+        "failure_stage": normalize_text(metadata.get("failure_stage"), max_length=120),
+        "failure_reason": normalize_text((payment_intent.get("last_payment_error") or {}).get("message"), max_length=300),
+        "source": normalize_text(metadata.get("source") or "/checkout/code.html", max_length=255),
+        "landing_path": normalize_text(metadata.get("landing_path") or "/checkout/code.html", max_length=500),
+        "page_title": normalize_text(metadata.get("page_title") or "Checkout", max_length=200),
+        "referrer": normalize_text(metadata.get("referrer"), max_length=500),
+        "referrer_domain": normalize_text(metadata.get("referrer_domain"), max_length=255),
+        "utm_source": normalize_text(metadata.get("utm_source"), max_length=120),
+        "utm_medium": normalize_text(metadata.get("utm_medium"), max_length=120),
+        "utm_campaign": normalize_text(metadata.get("utm_campaign"), max_length=120),
+        "utm_content": normalize_text(metadata.get("utm_content"), max_length=120),
+        "utm_term": normalize_text(metadata.get("utm_term"), max_length=120),
+        "address": normalize_text(shipping_address.get("line1"), max_length=160),
+        "city": normalize_text(shipping_address.get("city"), max_length=120),
+        "state": normalize_text(shipping_address.get("state"), max_length=120),
+        "zip": normalize_text(shipping_address.get("postal_code"), max_length=40),
+        "ip": "stripe_webhook",
+        "user_agent": "stripe_webhook",
+    }
+    if record["cart_items"]:
+        primary = record["cart_items"][0]
+        record["product_context"] = normalize_text(primary.get("id"), max_length=160)
+        record["product_name"] = normalize_text(primary.get("name"), max_length=160)
+    return record
+
+
+@app.route("/api/lifecycle-event", methods=["POST"])
+def lifecycle_event():
+    data = request.get_json(silent=True) or {}
+    event_name = normalize_text(data.get("event"), max_length=120)
+    allowed_events = {
+        "Viewed Product",
+        "Added To Cart",
+        "Started Checkout",
+        "Checkout Abandoned",
+        "Purchase Completed",
+        "Order Failed",
+        "Product Restocked",
+        "Promo Unlocked",
+    }
+    if event_name not in allowed_events:
+        return jsonify({"error": "Unsupported lifecycle event."}), 400
+
+    record = build_checkout_record(data, event_name=event_name)
+    extra = {
+        "email": record["email"],
+        "phone": record["phone"],
+        "product_context": record.get("product_context", ""),
+        "product_name": record.get("product_name", ""),
+        "capture_context": record["capture_context"],
+        "promo_code": record["promo_code"],
+        "cart_value": record["cart_value"],
+        "subtotal": record["subtotal"],
+        "shipping": record["shipping"],
+        "discount": record["discount"],
+        "total": record["total"],
+        "cart_items": record["cart_items"],
+        "payment_intent_id": record["payment_intent_id"],
+        "failure_stage": record["failure_stage"],
+        "failure_reason": record["failure_reason"],
+    }
+    result = log_lifecycle_event(record, event_name, extra=extra)
+    return jsonify({"ok": True, "event": result["event"], "klaviyo": result["klaviyo"]})
+
+
+# =============================================================================
+# READINESS + ADMIN EXPORT
+# =============================================================================
+
+@app.route("/api/readiness", methods=["GET"])
+def readiness():
+    """Non-secret launch-readiness snapshot for checkout, capture, and lifecycle wiring."""
+    data_dir_status = {}
+    for label, path in {"leads": LEADS_FILE, "interest": INTEREST_FILE, "events": EVENTS_FILE}.items():
+        parent = os.path.dirname(path)
+        data_dir_status[label] = {
+            "path": path,
+            "directory_exists": os.path.isdir(parent),
+            "directory_writable": os.access(parent if os.path.isdir(parent) else os.path.dirname(parent) or ".", os.W_OK),
+            "record_count": len(read_jsonl_tail(path, limit=100000)) if os.path.exists(path) else 0,
+        }
+    return jsonify({
+        "ok": True,
+        "domain": YOUR_DOMAIN,
+        "payment": {
+            "provider": PAYMENT_PROVIDER,
+            "provider_status": PAYMENT_PROVIDER_STATUS,
+            "manual_payment_instructions": MANUAL_PAYMENT_INSTRUCTIONS,
+            "stripe_required": PAYMENT_PROVIDER == "stripe",
+            "stripe_secret_key_set": not is_placeholder_secret(stripe.api_key),
+            "stripe_publishable_key_set": not is_placeholder_secret(STRIPE_PUBLISHABLE_KEY),
+            "stripe_webhook_secret_set": not is_placeholder_secret(STRIPE_WEBHOOK_SECRET),
+            "checkout_endpoint": "/api/create-payment-intent" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected",
+            "webhook_endpoint": "/api/webhook" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected",
+            "recommended_checkout_mode": "preorder_capture_then_manual_followup" if PAYMENT_PROVIDER != "stripe" else "stripe_payment_intent",
+        },
+        "capture": {
+            "lead_capture_endpoint": "/api/lead-capture",
+            "interest_capture_endpoint": "/api/interest-capture",
+            "email_required_for_interest": True,
+            "sms_requires_explicit_consent": True,
+            "local_jsonl_storage": data_dir_status,
+        },
+        "lifecycle": {
+            "klaviyo_api_key_set": bool(os.environ.get("KLAVIYO_PRIVATE_API_KEY", "").strip()),
+            "default_list_set": bool(os.environ.get("KLAVIYO_DEFAULT_LIST_ID", "").strip()),
+            "sms_list_set": bool(os.environ.get("KLAVIYO_SMS_LIST_ID", "").strip()),
+            "back_in_stock_list_set": bool(os.environ.get("KLAVIYO_BACK_IN_STOCK_LIST_ID", "").strip()),
+            "preorder_list_set": bool(os.environ.get("KLAVIYO_PREORDER_LIST_ID", "").strip()),
+            "purchasers_list_set": bool(os.environ.get("KLAVIYO_PURCHASERS_LIST_ID", "").strip()),
+            "high_intent_nonbuyers_list_set": bool(os.environ.get("KLAVIYO_HIGH_INTENT_NONBUYERS_LIST_ID", "").strip()),
+            "brand_profile": SERENITY_BRAND_PROFILE,
+            "sms_provider": "Klaviyo SMS list sync when configured",
+        },
+        "admin_export_enabled": bool(SERENITY_ADMIN_EXPORT_TOKEN),
+    })
+
+
+@app.route("/api/admin/lifecycle-export", methods=["GET"])
+def lifecycle_export():
+    """Token-gated JSON export for local leads, preorder/waitlist interest, and events."""
+    authorized, error = require_admin_export_token()
+    if not authorized:
+        status = 401 if SERENITY_ADMIN_EXPORT_TOKEN else 503
+        return jsonify({"error": error}), status
+    limit = min(int(request.args.get("limit", "500") or 500), 5000)
+    return jsonify({
+        "ok": True,
+        "generated_at": iso_now(),
+        "leads": read_jsonl_tail(LEADS_FILE, limit=limit),
+        "interest": read_jsonl_tail(INTEREST_FILE, limit=limit),
+        "events": read_jsonl_tail(EVENTS_FILE, limit=limit),
+    })
+
+
 # =============================================================================
 # AGE VERIFICATION
 # =============================================================================
@@ -117,42 +393,59 @@ def age_status():
 def lead_capture():
     """Capture contact info and optional SMS opt-ins, then unlock SERENITY15."""
     data = request.get_json(silent=True) or {}
-    name = (data.get("name") or "").strip()[:120]
-    email = (data.get("email") or "").strip().lower()
-    phone = (data.get("phone") or "").strip()
-    sms_consent = bool(data.get("smsConsent")) and bool(phone)
-    source = (data.get("source") or "").strip()[:300]
+    name = normalize_text(data.get("name"), max_length=120)
+    email = normalize_email(data.get("email"))
+    phone = normalize_phone(data.get("phone"))
 
     if not email and not phone:
         return jsonify({"error": "Add an email or phone number."}), 400
-    if email and not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+    if email and not looks_like_email(email):
         return jsonify({"error": "Enter a valid email address, or leave email blank."}), 400
-
-    # Keep phone capture flexible: no separate area-code field and no hard US-only
-    # formatting. We still reject obvious non-phone garbage so recurring messaging
-    # data stays clean enough to wire into Twilio/Klaviyo/Postscript later.
-    phone = re.sub(r"[^0-9+().\-\s]", "", phone).strip()
-    digits_only = re.sub(r"\D", "", phone)
-    if phone and (len(digits_only) < 7 or len(digits_only) > 15):
+    if phone and not looks_like_phone(phone):
         return jsonify({"error": "Enter a valid phone number, or leave phone blank."}), 400
 
-    os.makedirs(os.path.dirname(LEADS_FILE), exist_ok=True)
+    attribution = collect_attribution(data, request)
+    consent = build_consent_record(data, phone)
     lead = {
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "record_type": "lead_capture",
+        "created_at": iso_now(),
         "name": name,
         "email": email,
         "phone": phone,
-        "sms_consent": sms_consent,
-        "sms_consent_text": "Recurring availability, documentation, and offer reminders. Reply STOP to opt out." if sms_consent else "",
-        "source": source,
-        "promo_code": PROMO_CODE,
-        "ip": request.headers.get("X-Forwarded-For", request.remote_addr),
+        "promo_code": normalize_text(data.get("promoCode") or PROMO_CODE, max_length=80),
+        "product_context": normalize_text(data.get("productContext"), max_length=160),
+        "capture_context": normalize_text(data.get("captureContext"), max_length=160),
+        "quantity_intent": normalize_text(data.get("quantityIntent"), max_length=80),
+        "ip": get_request_ip(request),
         "user_agent": request.headers.get("User-Agent", "")[:500],
+        **attribution,
+        **consent,
     }
-    with open(LEADS_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(lead) + "\n")
+    append_jsonl(LEADS_FILE, lead)
+    lifecycle_result = log_lifecycle_event(
+        lead,
+        "Lead Captured",
+        extra={
+            "email": email,
+            "phone": phone,
+            "product_context": lead["product_context"],
+            "capture_context": lead["capture_context"],
+            "promo_code": lead["promo_code"],
+            "sms_consent": lead["sms_consent"],
+        },
+    )
+    log_lifecycle_event(
+        lead,
+        "Promo Unlocked",
+        extra={
+            "email": email,
+            "phone": phone,
+            "promo_code": lead["promo_code"],
+            "capture_context": lead["capture_context"],
+        },
+    )
 
-    resp = make_response(jsonify({"ok": True, "unlocked": True, "promoCode": PROMO_CODE}))
+    resp = make_response(jsonify({"ok": True, "unlocked": True, "promoCode": PROMO_CODE, "klaviyo": lifecycle_result["klaviyo"]}))
     secure_cookie = request.is_secure or os.environ.get("FLASK_ENV") == "production"
     resp.set_cookie(
         "serenity_promo_unlocked",
@@ -163,6 +456,82 @@ def lead_capture():
         samesite="Lax",
     )
     return resp
+
+
+@app.route("/api/interest-capture", methods=["POST"])
+def interest_capture():
+    """Capture sold-out waitlist or preorder demand with SMS/email consent metadata."""
+    data = request.get_json(silent=True) or {}
+    name = normalize_text(data.get("name"), max_length=120)
+    email = normalize_email(data.get("email"))
+    phone = normalize_phone(data.get("phone"))
+    capture_type = normalize_text(data.get("captureType") or data.get("interestType") or "back_in_stock", max_length=40).lower().replace("-", "_")
+    product_id = normalize_text(data.get("productId"), max_length=120)
+    product_name = normalize_text(data.get("productName"), max_length=160)
+
+    if capture_type not in {"back_in_stock", "preorder"}:
+        return jsonify({"error": "Invalid interest type."}), 400
+    if not product_id or not product_name:
+        return jsonify({"error": "Missing product context."}), 400
+    if not email:
+        return jsonify({"error": "Email is required for preorder/restock updates."}), 400
+    if not looks_like_email(email):
+        return jsonify({"error": "Enter a valid email address."}), 400
+    if phone and not looks_like_phone(phone):
+        return jsonify({"error": "Enter a valid phone number, or leave phone blank."}), 400
+
+    attribution = collect_attribution(data, request)
+    consent = build_consent_record(data, phone)
+    record = {
+        "record_type": "interest_capture",
+        "lead_id": str(uuid.uuid4()),
+        "created_at": iso_now(),
+        "status": "preorder" if capture_type == "preorder" else "waitlist",
+        "email_consent": True,
+        "name": name,
+        "email": email,
+        "phone": phone,
+        "capture_type": capture_type,
+        "interest_type": capture_type,
+        "product_id": product_id,
+        "product_context": product_id,
+        "product_name": product_name,
+        "product_sku": normalize_text(data.get("productSku") or product_id, max_length=120),
+        "sku": normalize_text(data.get("productSku") or product_id, max_length=120),
+        "product_desc": normalize_text(data.get("productDesc"), max_length=200),
+        "product_price": normalize_text(data.get("productPrice"), max_length=40),
+        "capture_context": normalize_text(data.get("captureContext") or f"product_detail_{capture_type}", max_length=160),
+        "quantity_intent": normalize_text(data.get("quantityIntent"), max_length=80),
+        "target_restock_eta": normalize_text(data.get("targetRestockEta"), max_length=120),
+        "promo_code": normalize_text(data.get("promoCode") or PROMO_CODE, max_length=80),
+        "ip": get_request_ip(request),
+        "user_agent": request.headers.get("User-Agent", "")[:500],
+        **attribution,
+        **consent,
+    }
+    append_jsonl(INTEREST_FILE, record)
+    event_name = "Back In Stock Requested" if capture_type == "back_in_stock" else "Preorder Interest Submitted"
+    lifecycle_result = log_lifecycle_event(
+        record,
+        event_name,
+        extra={
+            "lead_id": record["lead_id"],
+            "status": record["status"],
+            "capture_type": capture_type,
+            "interest_type": capture_type,
+            "product_id": product_id,
+            "product_context": product_id,
+            "product_name": product_name,
+            "email": email,
+            "phone": phone,
+            "sms_consent": record["sms_consent"],
+            "quantity_intent": record["quantity_intent"],
+            "promo_code": record["promo_code"],
+        },
+    )
+
+    message = "You’re on the list. We’ll reach out as soon as it’s available." if capture_type == "back_in_stock" else "Preorder request saved. We’ll follow up with next steps and availability updates."
+    return jsonify({"ok": True, "captureType": capture_type, "message": message, "promoCode": record["promo_code"], "klaviyo": lifecycle_result["klaviyo"]})
 
 
 # =============================================================================
@@ -279,9 +648,23 @@ def create_payment_intent():
             automatic_payment_methods={"enabled": True},
             metadata={
                 "items": json.dumps(line_items_description),
+                "cart_items": json.dumps(compact_cart_items(data.get("cartItems") or items)),
                 "promo_code": promo_code,
                 "discount_cents": str(discount),
                 "shipping_cents": str(shipping),
+                "cart_value": str(float(data.get("cartValue") or 0)),
+                "subtotal": str(float(data.get("subtotal") or 0)),
+                "source": normalize_text(data.get("source"), max_length=255),
+                "landing_path": normalize_text(data.get("landingPath"), max_length=500),
+                "page_title": normalize_text(data.get("pageTitle"), max_length=200),
+                "referrer": normalize_text(data.get("referrer"), max_length=500),
+                "referrer_domain": normalize_text(data.get("referrerDomain"), max_length=255),
+                "utm_source": normalize_text(data.get("utmSource"), max_length=120),
+                "utm_medium": normalize_text(data.get("utmMedium"), max_length=120),
+                "utm_campaign": normalize_text(data.get("utmCampaign"), max_length=120),
+                "utm_content": normalize_text(data.get("utmContent"), max_length=120),
+                "utm_term": normalize_text(data.get("utmTerm"), max_length=120),
+                "phone": normalize_phone(data.get("phone")),
             },
             # Shipping info from the form
             shipping={
@@ -351,11 +734,68 @@ def stripe_webhook():
         print(f"✅ Payment succeeded: ${payment_intent['amount'] / 100:.2f}")
         print(f"   Email: {payment_intent.get('receipt_email', 'N/A')}")
         print(f"   Items: {payment_intent['metadata'].get('items', 'N/A')}")
-        # TODO: Send confirmation email, update inventory, etc.
+        purchase_record = build_payment_intent_event_record(payment_intent, "Purchase Completed")
+        append_jsonl(EVENTS_FILE, {
+            "event": "Purchase Completed",
+            "created_at": purchase_record["created_at"],
+            "source": purchase_record["source"],
+            "landing_path": purchase_record["landing_path"],
+            "page_title": purchase_record["page_title"],
+            "referrer": purchase_record["referrer"],
+            "referrer_domain": purchase_record["referrer_domain"],
+            "utm_source": purchase_record["utm_source"],
+            "utm_medium": purchase_record["utm_medium"],
+            "utm_campaign": purchase_record["utm_campaign"],
+            "utm_content": purchase_record["utm_content"],
+            "utm_term": purchase_record["utm_term"],
+            "email": purchase_record["email"],
+            "payment_intent_id": purchase_record["payment_intent_id"],
+            "cart_items": purchase_record["cart_items"],
+            "total": purchase_record["total"],
+            "discount": purchase_record["discount"],
+            "shipping": purchase_record["shipping"],
+        })
+        try:
+            sync_record_and_event(purchase_record, "Purchase Completed", event_properties={
+                "payment_intent_id": purchase_record["payment_intent_id"],
+                "cart_items": purchase_record["cart_items"],
+                "total": purchase_record["total"],
+                "discount": purchase_record["discount"],
+                "shipping": purchase_record["shipping"],
+            })
+        except Exception as exc:
+            print(f"⚠️ Klaviyo purchase sync failed: {exc}")
 
     elif event["type"] == "payment_intent.payment_failed":
         payment_intent = event["data"]["object"]
         print(f"❌ Payment failed: {payment_intent.get('last_payment_error', {}).get('message', 'Unknown error')}")
+        failed_record = build_payment_intent_event_record(payment_intent, "Order Failed")
+        append_jsonl(EVENTS_FILE, {
+            "event": "Order Failed",
+            "created_at": failed_record["created_at"],
+            "source": failed_record["source"],
+            "landing_path": failed_record["landing_path"],
+            "page_title": failed_record["page_title"],
+            "referrer": failed_record["referrer"],
+            "referrer_domain": failed_record["referrer_domain"],
+            "utm_source": failed_record["utm_source"],
+            "utm_medium": failed_record["utm_medium"],
+            "utm_campaign": failed_record["utm_campaign"],
+            "utm_content": failed_record["utm_content"],
+            "utm_term": failed_record["utm_term"],
+            "email": failed_record["email"],
+            "payment_intent_id": failed_record["payment_intent_id"],
+            "failure_stage": "stripe_webhook",
+            "failure_reason": failed_record["failure_reason"],
+        })
+        try:
+            sync_record_and_event(failed_record, "Order Failed", event_properties={
+                "payment_intent_id": failed_record["payment_intent_id"],
+                "failure_stage": "stripe_webhook",
+                "failure_reason": failed_record["failure_reason"],
+            })
+        except Exception as exc:
+            print(f"⚠️ Klaviyo failure sync failed: {exc}")
 
     return jsonify({"received": True})
 
