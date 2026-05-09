@@ -146,7 +146,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 <section class="max-w-screen-2xl mx-auto px-8 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
   <!-- Left: Image -->
   <div class="relative aspect-square bg-surface-container-lowest flex items-center justify-center overflow-hidden rounded-xl">
-    <img alt="GHK-Cu Product Image" class="w-4/5 h-4/5 object-contain" src="../images/products/ghkcu.webp?v=4" loading="lazy"/>
+    <img alt="GHK-Cu Product Image" class="w-4/5 h-4/5 object-contain" src="../images/products/ghkcu.webp?v=6" loading="lazy"/>
     <div class="absolute top-6 left-6 flex flex-col gap-2">
       <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
         <span class="material-symbols-outlined text-xs" style="font-size:14px">verified</span> 99%+ Purity
@@ -160,7 +160,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   <div class="flex flex-col">
     <span class="text-primary font-bold tracking-widest text-xs uppercase mb-2">Copper-Binding Tripeptide Complex</span>
     <h1 class="text-5xl md:text-7xl font-bold tracking-tighter text-on-surface mb-4 leading-none">GHK-Cu</h1>
-    <p class="text-lg text-on-surface-variant font-medium mb-6 italic">Glycyl-L-Histidyl-L-Lysine · Research Grade</p>
+    <p class="text-lg text-on-surface-variant font-medium mb-6 italic">Copper-binding tripeptide · matrix signaling research</p>
     <div class="flex flex-wrap items-center gap-3 mb-8">
       <span class="px-3 py-1 border border-primary text-primary text-[10px] font-bold uppercase tracking-widest rounded-sm">99%+ Purity</span>
       <span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Research Grade</span>
@@ -210,7 +210,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       </div>
     </div>
     <!-- Add to Cart -->
-    <button data-add-to-cart data-product-id="ghk-cu" data-product-name="GHK-Cu" data-product-desc="50mg Lyophilized" data-product-price="39.99" data-product-icon="science" class="w-full bg-primary-container text-on-primary py-5 font-bold uppercase tracking-widest text-sm hover:brightness-110 active:scale-[0.98] transition-all rounded-xl mb-4" id="add-to-cart-btn">Add to Cart &mdash; $39.99</button>
+    <button data-add-to-cart data-product-id="ghk-cu" data-product-name="GHK-Cu" data-product-desc="50mg Lyophilized" data-product-price="39.99" data-product-icon="science" class="w-full bg-primary-container text-on-primary py-5 font-bold uppercase tracking-widest text-sm hover:brightness-110 active:scale-[0.98] transition-all rounded-xl mb-4" data-interest-state="in_stock" id="add-to-cart-btn">Add to Cart &mdash; $39.99</button>
     <!-- Trust Row -->
     <div class="flex flex-col gap-3 mt-2">
       <div class="flex items-center gap-2 text-on-surface-variant">
@@ -305,67 +305,67 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 </div>
 </section>
 
-<!-- Frequently Paired Together (Inline Cross-sell with Add to Cart) -->
+<!-- Frequently Paired Together (current stocked products only) -->
 <section class="py-24 px-8 bg-surface">
 <div class="max-w-7xl mx-auto">
   <h2 class="text-2xl font-bold tracking-tight text-on-surface mb-2">Frequently Paired Together</h2>
-  <p class="text-on-surface-variant text-sm mb-12">Researchers commonly pair GHK-Cu with these compounds for enhanced protocols.</p>
+  <p class="text-on-surface-variant text-sm mb-12">Researchers commonly pair this product with other currently stocked Serenity compounds.</p>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-    <!-- Cross-sell: MT-2 -->
+    <!-- Cross-sell: Semaglutide -->
     <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
-      <a href="../product_detail_mt2/code.html" class="flex-1">
+      <a href="../product_detail_semaglutide/code.html" class="flex-1">
         <div class="flex items-center gap-3 mb-3">
           <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">wb_sunny</span>
+            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
           </div>
           <div>
-            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">MT-2</h3>
+            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Semaglutide</h3>
             <p class="text-[10px] uppercase tracking-widest text-outline">10mg Lyophilized</p>
           </div>
         </div>
-        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Complementary peptide for integrated research protocols with GHK-Cu.</p>
+        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
       </a>
       <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$34.99</span>
-        <button data-add-to-cart data-product-id="mt-2" data-product-name="MT-2" data-product-desc="10mg Lyophilized" data-product-price="34.99" data-product-icon="wb_sunny" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+        <span class="text-lg font-semibold text-primary">$69.99</span>
+        <button data-add-to-cart data-product-id="semaglutide" data-product-name="Semaglutide" data-product-desc="10mg Lyophilized" data-product-price="69.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
       </div>
     </div>
-    <!-- Cross-sell: BPC-157 -->
+    <!-- Cross-sell: Tirzepatide -->
     <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
-      <a href="../product_detail_bpc_157/code.html" class="flex-1">
+      <a href="../product_detail_tirzepatide/code.html" class="flex-1">
         <div class="flex items-center gap-3 mb-3">
           <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">science</span>
+            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
           </div>
           <div>
-            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">BPC-157</h3>
+            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Tirzepatide</h3>
+            <p class="text-[10px] uppercase tracking-widest text-outline">10mg Lyophilized</p>
+          </div>
+        </div>
+        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
+      </a>
+      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
+        <span class="text-lg font-semibold text-primary">$79.99</span>
+        <button data-add-to-cart data-product-id="tirzepatide" data-product-name="Tirzepatide" data-product-desc="10mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+      </div>
+    </div>
+    <!-- Cross-sell: Retatrutide -->
+    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
+      <a href="../product_detail_retatrutide/code.html" class="flex-1">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Retatrutide</h3>
             <p class="text-[10px] uppercase tracking-widest text-outline">5mg Lyophilized</p>
           </div>
         </div>
-        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Specialized research peptide commonly paired with GHK-Cu in laboratory protocols.</p>
+        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
       </a>
       <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$44.99</span>
-        <button data-add-to-cart data-product-id="bpc-157" data-product-name="BPC-157" data-product-desc="5mg Lyophilized" data-product-price="44.99" data-product-icon="science" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
-      </div>
-    </div>
-    <!-- Cross-sell: Bac Water -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
-      <a href="../products_page/code.html" class="flex-1">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">water_drop</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Bacteriostatic Water</h3>
-            <p class="text-[10px] uppercase tracking-widest text-outline">30mL Vial</p>
-          </div>
-        </div>
-        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Required for reconstitution. USP-grade sterile water for all peptide research.</p>
-      </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$9.99</span>
-        <button data-add-to-cart data-product-id="bac-water" data-product-name="Bacteriostatic Water" data-product-desc="30mL Vial" data-product-price="9.99" data-product-icon="water_drop" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+        <span class="text-lg font-semibold text-primary">$79.99</span>
+        <button data-add-to-cart data-product-id="retatrutide" data-product-name="Retatrutide" data-product-desc="5mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
       </div>
     </div>
   </div>
@@ -589,4 +589,6 @@ function closeMobileMenu() {
 <script src="../js/cart.js"></script>
 
 <script src="../js/lead-capture.js"></script>
+<script src="../js/inventory-status.js"></script>
+<script src="../js/preorder-interest.js"></script>
 </body></html>
