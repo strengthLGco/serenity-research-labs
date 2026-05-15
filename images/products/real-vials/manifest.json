@@ -1,0 +1,47 @@
+{
+  "bpc-157-tb-500-stack": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/bpc-157-tb-500-stack.webp",
+    "png": "/images/products/real-vials/bpc-157-tb-500-stack.png"
+  },
+  "tirzepatide-5mg": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/tirzepatide-5mg.webp",
+    "png": "/images/products/real-vials/tirzepatide-5mg.png"
+  },
+  "semaglutide-5mg": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/semaglutide-5mg.webp",
+    "png": "/images/products/real-vials/semaglutide-5mg.png"
+  },
+  "mt-2-10mg": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/mt-2-10mg.webp",
+    "png": "/images/products/real-vials/mt-2-10mg.png"
+  },
+  "nad-plus-500mg": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/nad-plus-500mg.webp",
+    "png": "/images/products/real-vials/nad-plus-500mg.png"
+  },
+  "retatrutide-5mg": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/retatrutide-5mg.webp",
+    "png": "/images/products/real-vials/retatrutide-5mg.png"
+  },
+  "ghk-cu-50mg": {
+    "source": "img_e1987d329774.jpg",
+    "webp": "/images/products/real-vials/ghk-cu-50mg.webp",
+    "png": "/images/products/real-vials/ghk-cu-50mg.png"
+  },
+  "cjc-1295-ipamorelin-5mg": {
+    "source": "img_fe37ebb4c1b7.jpg",
+    "webp": "/images/products/real-vials/cjc-1295-ipamorelin-5mg.webp",
+    "png": "/images/products/real-vials/cjc-1295-ipamorelin-5mg.png"
+  },
+  "the-glow-stack": {
+    "source": "composite: ghk-cu-50mg + mt-2-10mg",
+    "webp": "/images/products/real-vials/the-glow-stack.webp",
+    "png": "/images/products/real-vials/the-glow-stack.png"
+  }
+}
