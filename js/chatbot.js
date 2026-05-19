@@ -78,7 +78,7 @@
     if (lower.includes("ship") || lower.includes("deliver")) return { title: "Shipping Info", text: "All orders ship within 24 hours in temperature-controlled packaging. Most US orders arrive in 2-4 business days. Flat rate shipping: $7.99.", recs: [] };
     if (lower.includes("payment") || lower.includes("pay") || lower.includes("card") || lower.includes("crypto")) return { title: "Payment Methods", text: "We accept Visa, Mastercard, Amex, Apple Pay, and select cryptocurrencies (BTC, ETH). All transactions are encrypted and PCI-compliant.", recs: [] };
     if (lower.includes("coa") || lower.includes("certificate") || lower.includes("test") || lower.includes("purity") || lower.includes("hplc") || lower.includes("lab")) return { title: "Purity & COAs", text: "Every batch is third-party tested via HPLC and Mass Spectrometry. Certificates of Analysis are included with every order and available on request for any batch.", recs: [] };
-    if (lower.includes("promo") || lower.includes("code") || lower.includes("discount") || lower.includes("coupon")) return { title: "Promo Codes", text: "Use code SERENITY15 at checkout for 15% off your order. Follow us on TikTok and Instagram for exclusive promotions.", recs: [] };
+    if (lower.includes("promo") || lower.includes("code") || lower.includes("discount") || lower.includes("coupon")) return { title: "Private SMS Offer", text: "Unlock the private 10% offer by opting in to Serenity SMS updates. The checkout applies it after your SMS consent is saved.", recs: [] };
     return RESPONSES.default;
   }
 

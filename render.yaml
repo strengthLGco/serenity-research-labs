@@ -38,9 +38,17 @@ services:
       - key: PAYMENT_PROVIDER
         value: "manual"
       - key: PAYMENT_PROVIDER_STATUS
-        value: "Stripe intentionally disabled; use preorder/manual payment workflow until a peptide-friendly processor is approved."
+        value: "PayPal is the preferred checkout provider because Stripe denied the account. Until PayPal API credentials are configured, capture checkout intent and follow up with a compliant PayPal invoice/payment link."
       - key: MANUAL_PAYMENT_INSTRUCTIONS
-        value: "Capture preorder/checkout intent, then follow up manually with compliant invoice/payment instructions."
+        value: "Capture checkout intent, then follow up manually with compliant PayPal invoice/payment instructions until live PayPal Checkout credentials are configured."
+      - key: PAYPAL_ENV
+        value: "sandbox"
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_WEBHOOK_ID
+        sync: false
       - key: STRIPE_SECRET_KEY
         sync: false
       - key: STRIPE_PUBLISHABLE_KEY
@@ -48,9 +56,9 @@ services:
       - key: STRIPE_WEBHOOK_SECRET
         sync: false
       - key: PROMO_CODE
-        value: "SERENITY15"
+        value: "SERENITY10"
       - key: PROMO_DISCOUNT_PERCENT
-        value: "15"
+        value: "10"
       - key: SERENITY_LEADS_FILE
         value: "/var/data/serenity/leads.jsonl"
       - key: SERENITY_INTEREST_FILE

@@ -4,6 +4,96 @@
 // Cart data lives in localStorage so it persists across pages.
 // =============================================================================
 
+
+const SerenityLifecycle = (() => {
+  const EMAIL_KEY = "serenity_lead_email";
+  const PHONE_KEY = "serenity_lead_phone";
+  const NAME_KEY = "serenity_lead_name";
+  const viewedProducts = new Set();
+
+  function safeStorageGet(key) {
+    try { return localStorage.getItem(key) || ""; } catch (_) { return ""; }
+  }
+
+  function getQueryParam(name) {
+    try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (_) { return ""; }
+  }
+
+  function getContact() {
+    return {
+      name: safeStorageGet(NAME_KEY),
+      email: safeStorageGet(EMAIL_KEY),
+      phone: safeStorageGet(PHONE_KEY),
+    };
+  }
+
+  function getAttribution() {
+    return {
+      source: window.location.pathname,
+      landingPath: `${window.location.pathname}${window.location.search}`,
+      pageTitle: document.title || "",
+      referrer: document.referrer || "",
+      referrerDomain: (() => {
+        try { return document.referrer ? new URL(document.referrer).hostname : ""; } catch (_) { return ""; }
+      })(),
+      utmSource: getQueryParam("utm_source"),
+      utmMedium: getQueryParam("utm_medium"),
+      utmCampaign: getQueryParam("utm_campaign"),
+      utmContent: getQueryParam("utm_content"),
+      utmTerm: getQueryParam("utm_term"),
+    };
+  }
+
+  function normalizeCartItems(items) {
+    return (items || []).map((item) => ({
+      id: item.id,
+      name: item.name,
+      quantity: item.qty || item.quantity || 1,
+      price: item.price || 0,
+      subscription: item.subscription || "one-time",
+    }));
+  }
+
+  async function track(event, payload = {}) {
+    try {
+      const body = {
+        event,
+        ...getContact(),
+        ...getAttribution(),
+        captureContext: payload.captureContext || payload.capture_context || "site_event",
+        ...payload,
+      };
+      await fetch("/api/lifecycle-event", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+    } catch (error) {
+      console.warn("Serenity lifecycle track failed", event, error);
+    }
+  }
+
+  function trackProductViewFromButton(addBtn) {
+    if (!addBtn || !addBtn.dataset.productId) return;
+    const viewKey = `${window.location.pathname}:${addBtn.dataset.productId}`;
+    if (viewedProducts.has(viewKey)) return;
+    viewedProducts.add(viewKey);
+    track("Viewed Product", {
+      productContext: addBtn.dataset.productId,
+      productId: addBtn.dataset.productId,
+      productName: addBtn.dataset.productName || "",
+      cartItems: normalizeCartItems(SerenityCart.getCart()),
+      cartValue: SerenityCart.getTotal(),
+      captureContext: "product_detail_view",
+    });
+  }
+
+  return { track, getContact, getAttribution, normalizeCartItems, trackProductViewFromButton };
+})();
+
+window.SerenityLifecycle = SerenityLifecycle;
+
 const SerenityCart = (() => {
   const STORAGE_KEY = "serenity_cart";
 
@@ -105,6 +195,8 @@ const SerenityCart = (() => {
 
     if (!addBtns.length) return; // not a commerce page
 
+    SerenityLifecycle.trackProductViewFromButton(addBtns[0]);
+
     if (minusBtn) {
       minusBtn.addEventListener("click", () => {
         qty = Math.max(1, qty - 1);
@@ -134,7 +226,15 @@ const SerenityCart = (() => {
           discount: parseInt(addBtn.dataset.discount || "0", 10),
         };
 
-        addItem(product);
+        const updatedCart = addItem(product);
+        SerenityLifecycle.track("Added To Cart", {
+          productContext: product.id,
+          productId: product.id,
+          productName: product.name,
+          cartItems: SerenityLifecycle.normalizeCartItems(updatedCart),
+          cartValue: SerenityCart.getTotal(),
+          captureContext: "product_detail_add_to_cart",
+        });
 
         // Visual feedback
         const origText = addBtn.textContent;
@@ -162,7 +262,15 @@ const SerenityCart = (() => {
           subscriptionLabel: btn.dataset.subscriptionLabel || "One-time purchase",
           discount: parseInt(btn.dataset.discount || "0", 10),
         };
-        addItem(product);
+        const updatedCart = addItem(product);
+        SerenityLifecycle.track("Added To Cart", {
+          productContext: product.id,
+          productId: product.id,
+          productName: product.name,
+          cartItems: SerenityLifecycle.normalizeCartItems(updatedCart),
+          cartValue: SerenityCart.getTotal(),
+          captureContext: "cross_sell_add_to_cart",
+        });
         btn.textContent = "✓ Added";
         btn.classList.add("!bg-green-600", "!text-white");
         setTimeout(() => {

@@ -214,7 +214,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 <!-- Promo Banner -->
 <div class="bg-sr-dark text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
   <div class="promo-shimmer absolute inset-0"></div>
-  <span class="relative z-10 opacity-90">Use code <span class="font-bold text-accent">SERENITY15</span> for 15% off your order</span>
+  <span class="relative z-10 opacity-90">Unlock private 10% SMS offer before checkout</span>
 </div>
 
 <!-- Navigation -->
@@ -420,7 +420,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
             <span id="subtotal-display" class="font-medium text-sr-text-primary">$0.00</span>
           </div>
           <div id="discount-row" class="flex justify-between text-sm hidden">
-            <span class="text-green-600">Discount (15%)</span>
+            <span class="text-green-600">Discount (10%)</span>
             <span id="discount-display" class="font-medium text-green-600">-$0.00</span>
           </div>
           <div class="flex justify-between text-sm">
@@ -534,6 +534,12 @@ try {
 
 let promoCode = "";
 let promoApplied = false;
+let subtotal = 0;
+let shipping = 0;
+let discountAmount = 0;
+let total = 0;
+let checkoutMode = "loading";
+let manualCheckoutMessage = "Capture preorder/checkout intent, then follow up manually with compliant invoice/payment instructions.";
 
 function escapeHtml(str) {
   const div = document.createElement('div');
@@ -596,11 +602,11 @@ function removeFromCart(productId) {
 }
 
 function updateTotals() {
-  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-  const discount = promoApplied ? subtotal * 0.15 : 0;
-  const afterDiscount = subtotal - discount;
-  const shipping = 7.99;
-  const total = afterDiscount + shipping;
+  subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  discountAmount = promoApplied ? subtotal * 0.10 : 0;
+  const afterDiscount = subtotal - discountAmount;
+  shipping = cart.length ? 7.99 : 0;
+  total = afterDiscount + shipping;
 
   document.getElementById("subtotal-display").textContent = `$${subtotal.toFixed(2)}`;
   document.getElementById("total-display").textContent = `$${total.toFixed(2)}`;
@@ -608,7 +614,7 @@ function updateTotals() {
   const discountRow = document.getElementById("discount-row");
   if (promoApplied) {
     discountRow.classList.remove("hidden");
-    document.getElementById("discount-display").textContent = `-$${discount.toFixed(2)}`;
+    document.getElementById("discount-display").textContent = `-$${discountAmount.toFixed(2)}`;
   } else {
     discountRow.classList.add("hidden");
   }
@@ -623,18 +629,18 @@ function hasPromoUnlock() {
 function lockPromoField(message) {
   const input = document.getElementById("promo");
   const status = document.getElementById("promo-status");
-  input.value = "SERENITY15";
+  input.value = "SERENITY10";
   input.disabled = true;
   input.classList.add("opacity-50");
   document.getElementById("apply-promo-btn").disabled = true;
   document.getElementById("apply-promo-btn").classList.add("opacity-50");
-  status.textContent = message || "SERENITY15 unlocked — 15% off applied.";
+  status.textContent = message || "Private SMS offer unlocked — 10% off applied.";
   status.className = "text-[11px] mt-2 font-semibold text-green-600";
 }
 
 function initializePromoUnlock() {
   if (!hasPromoUnlock()) return;
-  promoCode = "SERENITY15";
+  promoCode = "SERENITY10";
   promoApplied = true;
   lockPromoField();
 }
@@ -659,16 +665,16 @@ async function applyPromo() {
   const status = document.getElementById("promo-status");
   const code = input.value.trim().toUpperCase();
 
-  if (code === "SERENITY15") {
+  if (code === "SERENITY10") {
     if (!hasPromoUnlock()) {
-      status.textContent = "Enter your email first to unlock SERENITY15.";
+      status.textContent = "Opt in by SMS first to unlock the private 10% offer.";
       status.className = "text-[11px] mt-2 font-semibold text-amber-600";
       if (window.SerenityLeadCapture) window.SerenityLeadCapture.show();
       return;
     }
     promoCode = code;
     promoApplied = true;
-    lockPromoField("SERENITY15 applied — 15% off!");
+    lockPromoField("SERENITY10 applied — 10% off!");
     updateTotals();
     await rebuildPaymentIntent();
   } else {
@@ -680,13 +686,44 @@ async function applyPromo() {
 }
 
 window.addEventListener("serenity:promo-unlocked", async () => {
-  promoCode = "SERENITY15";
+  promoCode = "SERENITY10";
   promoApplied = true;
-  lockPromoField("SERENITY15 unlocked — 15% off applied.");
+  lockPromoField("Private SMS offer unlocked — 10% off applied.");
   updateTotals();
   await rebuildPaymentIntent();
 });
 
+
+
+function getCheckoutLifecyclePayload() {
+  const normalizedCart = (window.SerenityLifecycle && window.SerenityLifecycle.normalizeCartItems)
+    ? window.SerenityLifecycle.normalizeCartItems(cart)
+    : cart.map(item => ({ id: item.id, name: item.name, quantity: item.qty || 1, price: item.price || 0, subscription: item.subscription || "one-time" }));
+  return {
+    name: document.getElementById("name")?.value.trim() || "",
+    email: document.getElementById("email")?.value.trim().toLowerCase() || "",
+    address: document.getElementById("address")?.value.trim() || "",
+    city: document.getElementById("city")?.value.trim() || "",
+    state: document.getElementById("state")?.value.trim() || "",
+    zip: document.getElementById("zip")?.value.trim() || "",
+    promoCode: promoCode,
+    cartItems: normalizedCart,
+    cartValue: subtotal,
+    subtotal: subtotal,
+    shipping: shipping,
+    discount: discountAmount,
+    total: total,
+    captureContext: "checkout",
+  };
+}
+
+async function trackCheckoutLifecycle(eventName, extra = {}) {
+  if (!window.SerenityLifecycle || !window.SerenityLifecycle.track) return;
+  await window.SerenityLifecycle.track(eventName, {
+    ...getCheckoutLifecyclePayload(),
+    ...extra,
+  });
+}
 
 // =============================================================================
 // STRIPE INTEGRATION
@@ -696,16 +733,41 @@ let stripe, elements, paymentElement;
 async function initStripe() {
   try {
     const response = await fetch("/api/config");
-    const { publishableKey } = await response.json();
+    const config = await response.json();
+    checkoutMode = config.paymentProvider || "manual";
+    manualCheckoutMessage = config.manualPaymentInstructions || manualCheckoutMessage;
 
+    if (checkoutMode !== "stripe") {
+      const loading = document.getElementById("payment-loading");
+      loading.classList.remove("hidden");
+      loading.innerHTML = `
+        <div class="text-left py-4 space-y-3">
+          <div class="flex items-center gap-2 text-amber-600 font-semibold text-sm">
+            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+            Checkout intent capture active
+          </div>
+          <p class="text-xs text-sr-text-secondary leading-relaxed">${escapeHtml(config.paymentProviderStatus || "Payments are intentionally disabled until processor approval.")}</p>
+          <p class="text-xs text-sr-text-secondary leading-relaxed">${escapeHtml(manualCheckoutMessage)}</p>
+        </div>
+      `;
+      document.getElementById("submit-btn").disabled = cart.length === 0;
+      document.getElementById("btn-text").textContent = "Submit Preorder Intent";
+      return;
+    }
+
+    const { publishableKey } = config;
+    if (!publishableKey) {
+      showError("Stripe checkout selected but publishable key is not configured.");
+      return;
+    }
     stripe = Stripe(publishableKey);
 
     const intentResponse = await fetch("/api/create-payment-intent", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        items: cart.map(item => ({ id: item.id, quantity: item.qty })),
-        promoCode: promoCode,
+        items: cart.map(item => ({ id: item.id, quantity: item.qty, name: item.name, price: item.price, subscription: item.subscription || "one-time" })),
+        ...getCheckoutLifecyclePayload(),
       }),
     });
 
@@ -809,6 +871,31 @@ document.getElementById("payment-form").addEventListener("submit", async (e) => 
 
   setLoading(true);
 
+  if (checkoutMode !== "stripe") {
+    const payload = getCheckoutLifecyclePayload();
+    const response = await fetch("/api/create-payment-intent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...payload,
+        items: cart.map(item => ({ id: item.id, quantity: item.qty, name: item.name, price: item.price, subscription: item.subscription || "one-time" })),
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok || result.error) {
+      showError(result.error || "Could not capture checkout intent.");
+      setLoading(false);
+      return;
+    }
+    await trackCheckoutLifecycle("Started Checkout", { orderId: result.orderId, captureContext: "manual_checkout" });
+    showSuccess(result.orderId || "manual-checkout");
+    document.getElementById("success-message").querySelector("p").textContent = result.message || manualCheckoutMessage;
+    localStorage.removeItem("serenity_cart");
+    return;
+  }
+
+  await trackCheckoutLifecycle("Started Checkout");
+
   const { error, paymentIntent } = await stripe.confirmPayment({
     elements,
     confirmParams: {
@@ -829,9 +916,15 @@ document.getElementById("payment-form").addEventListener("submit", async (e) => 
   });
 
   if (error) {
+    await trackCheckoutLifecycle("Order Failed", {
+      paymentIntentId: paymentIntent?.id || "",
+      failureStage: "confirm_payment",
+      failureReason: error.message || "Unknown Stripe confirmation error",
+    });
     showError(error.message);
     setLoading(false);
   } else if (paymentIntent && paymentIntent.status === "succeeded") {
+    await trackCheckoutLifecycle("Purchase Completed", { paymentIntentId: paymentIntent.id });
     showSuccess(paymentIntent.id);
   }
 });
@@ -884,6 +977,7 @@ async function checkRedirectResult() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("success") === "true" && params.get("payment_intent")) {
     const piId = params.get("payment_intent");
+    await trackCheckoutLifecycle("Purchase Completed", { paymentIntentId: piId, captureContext: "checkout_redirect_success" });
     showSuccess(piId);
   }
 }

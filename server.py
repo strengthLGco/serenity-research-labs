@@ -70,9 +70,34 @@ STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "whsec_REPLACE_W
 YOUR_DOMAIN = os.environ.get("DOMAIN", "http://localhost:8080")
 
 # Promo code configuration
-PROMO_CODE = os.environ.get("PROMO_CODE", "SERENITY15")
-PROMO_DISCOUNT_PERCENT = int(os.environ.get("PROMO_DISCOUNT_PERCENT", "15"))
+PROMO_CODE = os.environ.get("PROMO_CODE", "SERENITY10")
+PROMO_DISCOUNT_PERCENT = int(os.environ.get("PROMO_DISCOUNT_PERCENT", "10"))
 SERENITY_ADMIN_EXPORT_TOKEN = os.environ.get("SERENITY_ADMIN_EXPORT_TOKEN", "").strip()
+
+# Server-side product catalog. Keep this as the single backend source of truth
+# for checkout totals; storefront prices must match these values until Joshua's
+# new price sheet is provided and approved for update.
+PRODUCT_CATALOG = {
+    "bac-water": {"name": "Bacteriostatic Water", "price": 999},
+    "bpc-157": {"name": "BPC-157", "price": 4499},
+    "bpc-tb-500": {"name": "BPC-157/TB-500", "price": 6999},
+    "cjc-ipa": {"name": "CJC-1295 / Ipamorelin", "price": 5499},
+    "ghk-cu": {"name": "GHK-Cu", "price": 3999},
+    "glow": {"name": "G-LOW", "price": 8999},
+    "glow-stack": {"name": "G-LOW", "price": 8999},
+    "gym-stack": {"name": "The Gym Stack (BPC-157 + TB-500 + CJC/Ipa)", "price": 11999},
+    "igf1-lr3": {"name": "IGF-1 LR3", "price": 6999},
+    "mt2": {"name": "Melanotan II", "price": 3499},
+    "retatrutide": {"name": "Retatrutide", "price": 7999},
+    "semaglutide": {"name": "Semaglutide", "price": 6999},
+    "tb-500": {"name": "TB-500", "price": 4999},
+    "tirzepatide": {"name": "Tirzepatide", "price": 7999},
+}
+
+
+def get_product_catalog() -> dict:
+    """Return a copy of the checkout product catalog without exposing secrets."""
+    return {key: value.copy() for key, value in PRODUCT_CATALOG.items()}
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
@@ -391,18 +416,21 @@ def age_status():
 
 @app.route("/api/lead-capture", methods=["POST"])
 def lead_capture():
-    """Capture contact info and optional SMS opt-ins, then unlock SERENITY15."""
+    """Capture SMS opt-ins, then unlock the private SERENITY10 offer."""
     data = request.get_json(silent=True) or {}
     name = normalize_text(data.get("name"), max_length=120)
     email = normalize_email(data.get("email"))
     phone = normalize_phone(data.get("phone"))
+    sms_consent_requested = bool(data.get("smsConsent") or data.get("sms_consent"))
 
-    if not email and not phone:
-        return jsonify({"error": "Add an email or phone number."}), 400
+    if not phone:
+        return jsonify({"error": "Add a mobile number to unlock the private SMS offer."}), 400
+    if not looks_like_phone(phone):
+        return jsonify({"error": "Enter a valid phone number."}), 400
+    if not sms_consent_requested:
+        return jsonify({"error": "SMS consent is required to unlock this private offer."}), 400
     if email and not looks_like_email(email):
         return jsonify({"error": "Enter a valid email address, or leave email blank."}), 400
-    if phone and not looks_like_phone(phone):
-        return jsonify({"error": "Enter a valid phone number, or leave phone blank."}), 400
 
     attribution = collect_attribution(data, request)
     consent = build_consent_record(data, phone)
@@ -541,9 +569,12 @@ def interest_capture():
 
 @app.route("/api/config", methods=["GET"])
 def get_config():
-    """Send publishable key to frontend so Stripe.js can initialize."""
+    """Send checkout configuration to frontend without exposing secrets."""
     return jsonify({
-        "publishableKey": STRIPE_PUBLISHABLE_KEY
+        "paymentProvider": PAYMENT_PROVIDER,
+        "paymentProviderStatus": PAYMENT_PROVIDER_STATUS,
+        "manualPaymentInstructions": MANUAL_PAYMENT_INSTRUCTIONS,
+        "publishableKey": STRIPE_PUBLISHABLE_KEY if PAYMENT_PROVIDER == "stripe" else "",
     })
 
 
@@ -557,52 +588,9 @@ def create_payment_intent():
     try:
         data = request.get_json()
 
-        # -----------------------------------------------------------
-        # PRODUCT CATALOG — define your real prices here (in cents)
-        # This ensures customers can't manipulate prices client-side
-        # -----------------------------------------------------------
-        PRODUCTS = {
-            "gym-stack": {
-                "name": "The Gym Stack (BPC-157 + TB-500 + CJC/Ipa)",
-                "price": 11999  # $119.99
-            },
-            "bac-water": {
-                "name": "Bacteriostatic Water 30ml",
-                "price": 999  # $9.99
-            },
-            "bpc-157": {
-                "name": "BPC-157",
-                "price": 4499  # $44.99
-            },
-            "tb-500": {
-                "name": "TB-500",
-                "price": 4999  # $49.99
-            },
-            "cjc-ipa": {
-                "name": "CJC-1295 / Ipamorelin",
-                "price": 5499  # $54.99
-            },
-            "ghk-cu": {
-                "name": "GHK-Cu",
-                "price": 3999  # $39.99
-            },
-            "mt2": {
-                "name": "Melanotan II",
-                "price": 3499  # $34.99
-            },
-            "igf1-lr3": {
-                "name": "IGF-1 LR3",
-                "price": 6999  # $69.99
-            },
-            "retatrutide": {
-                "name": "Retatrutide",
-                "price": 7999  # $79.99
-            },
-            "glow-stack": {
-                "name": "G-LOW (TB-500 + BPC-157 + GHK-Cu)",
-                "price": 8999  # $89.99
-            },
-        }
+        # Server-side product catalog validation. Prices live in PRODUCT_CATALOG
+        # so checkout, tests, and future price-sheet updates do not drift.
+        PRODUCTS = get_product_catalog()
 
         # Calculate total from cart items (server-side validation)
         items = data.get("items", [])
@@ -628,7 +616,7 @@ def create_payment_intent():
         discount = 0
         if promo_code == PROMO_CODE:
             if request.cookies.get("serenity_promo_unlocked") != "true":
-                return jsonify({"error": "SERENITY15 requires email signup before checkout."}), 403
+                return jsonify({"error": "SERENITY10 requires SMS opt-in before checkout."}), 403
             discount = int(total * PROMO_DISCOUNT_PERCENT / 100)
             total -= discount
 
@@ -639,6 +627,49 @@ def create_payment_intent():
         # Minimum charge is $0.50 (Stripe requirement)
         if total < 50:
             return jsonify({"error": "Order total too low"}), 400
+
+        checkout_record = build_checkout_record(
+            {
+                **data,
+                "cartValue": round((total - shipping + discount) / 100, 2),
+                "subtotal": round((total - shipping + discount) / 100, 2),
+                "shipping": round(shipping / 100, 2),
+                "discount": round(discount / 100, 2),
+                "total": round(total / 100, 2),
+                "orderId": f"manual_{uuid.uuid4().hex[:12]}",
+            },
+            event_name="Started Checkout",
+            cart_items=compact_cart_items(data.get("cartItems") or items),
+        )
+
+        if PAYMENT_PROVIDER != "stripe":
+            append_jsonl(EVENTS_FILE, build_event("Manual Checkout Intent Captured", checkout_record, request))
+            try:
+                klaviyo = sync_record_and_event(
+                    checkout_record,
+                    "Manual Checkout Intent Captured",
+                    event_properties={
+                        "order_id": checkout_record["order_id"],
+                        "total": checkout_record["total"],
+                        "cart_items": checkout_record["cart_items"],
+                        "payment_provider_status": PAYMENT_PROVIDER_STATUS,
+                    },
+                )
+            except Exception as exc:
+                klaviyo = {"profile": {"ok": False, "error": str(exc)}, "event": {"ok": False, "error": str(exc)}}
+            return jsonify({
+                "ok": True,
+                "manualCheckout": True,
+                "orderId": checkout_record["order_id"],
+                "total": total,
+                "discount": discount,
+                "shipping": shipping,
+                "message": MANUAL_PAYMENT_INSTRUCTIONS,
+                "klaviyo": klaviyo,
+            })
+
+        if is_placeholder_secret(stripe.api_key) or is_placeholder_secret(STRIPE_PUBLISHABLE_KEY):
+            return jsonify({"error": "Stripe is selected but API keys are not configured."}), 503
 
         # Create the PaymentIntent
         intent = stripe.PaymentIntent.create(

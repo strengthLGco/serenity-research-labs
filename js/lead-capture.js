@@ -1,14 +1,13 @@
 // =============================================================================
-// SERENITY RESEARCH LABS — CONTACT CAPTURE + SERENITY15 UNLOCK
-// Captures simple researcher contact info after age verification and unlocks SERENITY15.
+// SERENITY RESEARCH LABS — CONTACT CAPTURE + PRIVATE OFFER UNLOCK
+// Captures opted-in researcher SMS contacts after age verification and unlocks a private checkout offer.
 // =============================================================================
 (function () {
   const DISMISSED_KEY = "serenity_lead_capture_dismissed_at";
   const UNLOCK_KEY = "serenity_promo_unlocked";
-  const EMAIL_KEY = "serenity_lead_email";
   const PHONE_KEY = "serenity_lead_phone";
   const NAME_KEY = "serenity_lead_name";
-  const PROMO_CODE = "SERENITY15";
+  const PROMO_CODE = "SERENITY10";
   const DISMISS_DAYS = 7;
 
   function $(id) { return document.getElementById(id); }
@@ -30,8 +29,22 @@
     return safeStorageGet(UNLOCK_KEY) === "true";
   }
 
+  function hasPriorityInterestFlow() {
+    try {
+      const state = (new URLSearchParams(window.location.search).get("interest_state") || "")
+        .toLowerCase()
+        .replace(/-/g, "_");
+      return ["preorder", "back_in_stock", "sold_out"].includes(state);
+    } catch (_) {
+      return false;
+    }
+  }
+
   function shouldShow() {
     if (isUnlocked()) return false;
+    // Product-specific preorder/restock capture should not be blocked by the
+    // generic offer lead popup on paid-traffic or launch URLs.
+    if (hasPriorityInterestFlow()) return false;
     return daysSince(safeStorageGet(DISMISSED_KEY)) >= DISMISS_DAYS;
   }
 
@@ -77,23 +90,22 @@
       <div class="serenity-lead-card">
         <div class="serenity-lead-top">
           <div class="serenity-lead-kicker">Researcher Contact List</div>
-          <h2 id="serenity-lead-title" class="serenity-lead-title">Unlock 15% off your first order.</h2>
-          <p class="serenity-lead-copy">Leave your best contact info for inventory notes, documentation updates, and researcher-only offers.</p>
-          <div class="serenity-lead-pill">Code: ${PROMO_CODE}</div>
+          <h2 id="serenity-lead-title" class="serenity-lead-title">Unlock a private 10% SMS offer.</h2>
+          <p class="serenity-lead-copy">Opt in by text for inventory notes, documentation updates, and researcher-only offers. We keep the discount private instead of running a public sitewide banner.</p>
+          <div class="serenity-lead-pill">Private SMS-only offer</div>
         </div>
         <form id="serenity-lead-form" class="serenity-lead-body" novalidate>
           <input id="serenity-lead-name" class="serenity-lead-field" type="text" autocomplete="name" placeholder="Name (optional)" />
-          <input id="serenity-lead-email" class="serenity-lead-field" type="email" autocomplete="email" placeholder="Email address" />
-          <input id="serenity-lead-phone" class="serenity-lead-field" type="tel" autocomplete="tel" inputmode="tel" placeholder="Phone number (optional)" />
-          <p class="serenity-lead-helper">Email or phone is enough. No separate area-code field.</p>
+          <input id="serenity-lead-phone" class="serenity-lead-field" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile number for SMS opt-in" />
+          <p class="serenity-lead-helper">SMS opt-in is required to unlock this private offer. No separate area-code field.</p>
           <label class="serenity-lead-check">
             <input id="serenity-lead-sms-consent" type="checkbox" />
-            <span>Text me recurring availability, documentation, and offer reminders from Serenity Research Labs. Consent is not required to purchase. Msg/data rates may apply. Reply STOP to opt out.</span>
+            <span>Text me recurring availability, documentation, and private offer reminders from Serenity Research Labs. Consent is not required to purchase. Msg/data rates may apply. Reply STOP to opt out.</span>
           </label>
-          <button id="serenity-lead-submit" class="serenity-lead-submit" type="submit">Save contact & unlock ${PROMO_CODE}</button>
+          <button id="serenity-lead-submit" class="serenity-lead-submit" type="submit">Opt in by SMS & unlock 10% off</button>
           <button id="serenity-lead-skip" class="serenity-lead-secondary" type="button">Maybe later</button>
           <div id="serenity-lead-status" class="serenity-lead-status"></div>
-          <p class="serenity-lead-fine">For research purposes only. Not for human consumption. SMS reminders are sent only to opted-in contacts.</p>
+          <p class="serenity-lead-fine">For research purposes only. Not for human consumption. Discount unlock is SMS-only and sent only to opted-in contacts.</p>
         </form>
       </div>`;
     document.body.appendChild(modal);
@@ -113,8 +125,8 @@
       const modal = $("serenity-lead-modal");
       if (!modal) return;
       modal.classList.add("active");
-      const email = $("serenity-lead-email");
-      if (email && window.matchMedia("(min-width: 768px)").matches) email.focus({ preventScroll: true });
+      const phone = $("serenity-lead-phone");
+      if (phone && window.matchMedia("(min-width: 768px)").matches) phone.focus({ preventScroll: true });
     }, 250);
   }
 
@@ -126,38 +138,59 @@
 
   function unlock(contact) {
     safeStorageSet(UNLOCK_KEY, "true");
-    if (contact.email) safeStorageSet(EMAIL_KEY, contact.email);
     if (contact.phone) safeStorageSet(PHONE_KEY, contact.phone);
     if (contact.name) safeStorageSet(NAME_KEY, contact.name);
     window.dispatchEvent(new CustomEvent("serenity:promo-unlocked", { detail: { ...contact, promoCode: PROMO_CODE } }));
-  }
-
-  function looksLikeEmail(email) {
-    return !email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
   }
 
   function normalizePhone(phone) {
     return phone.replace(/[^0-9+().\-\s]/g, "").replace(/\s+/g, " ").trim();
   }
 
+  function getQueryParam(name) {
+    try {
+      return new URLSearchParams(window.location.search).get(name) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function getAttributionPayload() {
+    return {
+      source: window.location.pathname,
+      landingPath: `${window.location.pathname}${window.location.search}`,
+      pageTitle: document.title || "",
+      referrer: document.referrer || "",
+      utmSource: getQueryParam("utm_source"),
+      utmMedium: getQueryParam("utm_medium"),
+      utmCampaign: getQueryParam("utm_campaign"),
+      utmContent: getQueryParam("utm_content"),
+      utmTerm: getQueryParam("utm_term"),
+      captureContext: "general_lead_modal",
+    };
+  }
+
+  function getSmsConsentText() {
+    return "Text me recurring availability, documentation, and private offer reminders from Serenity Research Labs. Consent is not required to purchase. Msg/data rates may apply. Reply STOP to opt out.";
+  }
+
   async function submitLead(event) {
     event.preventDefault();
     const name = ($("serenity-lead-name")?.value || "").trim();
-    const email = ($("serenity-lead-email")?.value || "").trim().toLowerCase();
     const phone = normalizePhone(($("serenity-lead-phone")?.value || "").trim());
     const smsConsent = Boolean($("serenity-lead-sms-consent")?.checked && phone);
     const status = $("serenity-lead-status");
     const button = $("serenity-lead-submit");
-    const contact = { name, email, phone, smsConsent };
+    const contact = { name, phone, smsConsent };
 
-    if (!email && !phone) {
+    if (!phone) {
       status.style.color = "#ff3b30";
-      status.textContent = "Add an email or phone number so we can save your contact.";
+      status.textContent = "Add a mobile number to unlock the private SMS offer.";
       return;
     }
-    if (!looksLikeEmail(email)) {
+    if (!smsConsent) {
       status.style.color = "#ff3b30";
-      status.textContent = "Enter a valid email, or leave email blank and use phone.";
+      status.textContent = "Check the SMS consent box to unlock this private offer.";
       return;
     }
 
@@ -170,13 +203,19 @@
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contact, source: window.location.pathname, promoCode: PROMO_CODE }),
+        body: JSON.stringify({
+          ...contact,
+          ...getAttributionPayload(),
+          promoCode: PROMO_CODE,
+          smsConsentText: getSmsConsentText(),
+          smsConsentSource: window.location.pathname,
+        }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.error) throw new Error(data.error || "Could not save contact");
       unlock(contact);
       status.style.color = "#16a34a";
-      status.textContent = `${PROMO_CODE} unlocked — applying it at checkout.`;
+      status.textContent = `Private SMS offer unlocked — applying it at checkout.`;
       setTimeout(() => {
         const modal = $("serenity-lead-modal");
         if (modal) modal.classList.remove("active");
