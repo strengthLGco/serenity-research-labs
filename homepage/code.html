@@ -87,6 +87,8 @@
 </div>
 <script>
 function verifyAge() {
+  var AGE_STORAGE_KEY = 'serenity_age_verified';
+  function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
   var mm = parseInt(document.getElementById('age-mm').value);
   var dd = parseInt(document.getElementById('age-dd').value);
   var yyyy = parseInt(document.getElementById('age-yyyy').value);
@@ -100,6 +102,7 @@ function verifyAge() {
   var m = today.getMonth() - birth.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
   if (age >= 18) {
+    saveAgeProof();
     document.getElementById('age-gate').style.display = 'none';
     document.body.style.overflow = '';
     fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
@@ -108,16 +111,25 @@ function verifyAge() {
     alert('You must be 18 or older to access this site.');
   }
 }
-fetch('/api/age-status', { credentials: 'same-origin' })
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    if (d.verified) {
-      document.getElementById('age-gate').style.display = 'none';
-    } else {
-      document.body.style.overflow = 'hidden';
-    }
-  })
-  .catch(function() { document.body.style.overflow = 'hidden'; });
+(function initInlineAgeGate() {
+  var AGE_STORAGE_KEY = 'serenity_age_verified';
+  var gate = document.getElementById('age-gate');
+  function hasAgeProof(){ try { return localStorage.getItem(AGE_STORAGE_KEY) === 'true'; } catch(e) { return false; } }
+  function hideGate(){ if (gate) gate.style.display = 'none'; document.body.style.overflow = ''; }
+  function showGate(){ if (gate) gate.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  if (hasAgeProof()) { hideGate(); return; }
+  fetch('/api/age-status', { credentials: 'same-origin' })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.verified) {
+        try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {}
+        hideGate();
+      } else {
+        showGate();
+      }
+    })
+    .catch(function() { if (!hasAgeProof()) showGate(); });
+})();
 </script>
 
 <!-- Compliance Banner -->
@@ -172,9 +184,9 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   <!-- ============================================================ -->
   <section class="relative bg-sr-dark min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
     <div class="max-w-5xl z-10 sr-fade-up">
-      <p class="sr-label text-accent/80 mb-6 tracking-[0.2em]">US-Based Research Brand • Qualified Research Use Only</p>
+      <p class="sr-label text-accent/80 mb-6 tracking-[0.2em]">Science-first • Faith-driven • Founder-led</p>
       <h1 class="sr-display text-5xl sm:text-7xl md:text-[92px] text-white mb-8">
-        Research-Only<br/>Peptides, Verified.
+        Research-Only Peptides,<br/>Built With Conviction.
       </h1>
       <p class="font-body text-lg md:text-xl text-white/70 font-light mb-8 max-w-3xl mx-auto leading-relaxed tracking-[-0.01em]">
         99%+ purity peptides for <em>in vitro</em> research, backed by clear COAs, batch documentation pathway, responsive support, and clear fulfillment communication.

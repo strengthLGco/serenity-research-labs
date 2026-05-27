@@ -547,6 +547,8 @@
 <script>
 // Age verification
 function verifyAge() {
+  var AGE_STORAGE_KEY = 'serenity_age_verified';
+  function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
   var mm = parseInt(document.getElementById('age-mm').value);
   var dd = parseInt(document.getElementById('age-dd').value);
   var yyyy = parseInt(document.getElementById('age-yyyy').value);
@@ -560,20 +562,34 @@ function verifyAge() {
   var m = today.getMonth() - birth.getMonth();
   if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
   if (age >= 18) {
+    saveAgeProof();
     fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
     window.dispatchEvent(new CustomEvent('serenity:age-verified'));
     document.getElementById('age-gate').style.display = 'none';
+    document.body.style.overflow = '';
   } else {
     alert('You must be 18 or older to access this site.');
   }
 }
-fetch('/api/age-status', { credentials: 'same-origin' })
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    if (d.verified) {
-      document.getElementById('age-gate').style.display = 'none';
-    }
-  });
+(function initInlineAgeGate() {
+  var AGE_STORAGE_KEY = 'serenity_age_verified';
+  var gate = document.getElementById('age-gate');
+  function hasAgeProof(){ try { return localStorage.getItem(AGE_STORAGE_KEY) === 'true'; } catch(e) { return false; } }
+  function hideGate(){ if (gate) gate.style.display = 'none'; document.body.style.overflow = ''; }
+  function showGate(){ if (gate) gate.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  if (hasAgeProof()) { hideGate(); return; }
+  fetch('/api/age-status', { credentials: 'same-origin' })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.verified) {
+        try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {}
+        hideGate();
+      } else {
+        showGate();
+      }
+    })
+    .catch(function() { if (!hasAgeProof()) showGate(); });
+})();
 
 // Mobile menu
 function openMobileMenu() {

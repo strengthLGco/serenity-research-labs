@@ -106,9 +106,9 @@ body {
   border-bottom: 1px solid var(--sr-border);
 }
 
-/* Shared nav polish. Desktop nav gets more breathing room; mobile remains tight. */
+/* Shared nav polish. Desktop nav gets enough room without spreading links off-center. */
 .sr-desktop-nav {
-  gap: clamp(2.75rem, 5vw, 5.75rem) !important;
+  gap: clamp(2rem, 3.2vw, 3.75rem) !important;
 }
 
 /* Age gate: visible by default for first-time visitors; page scripts hide it after verified. */
@@ -279,7 +279,7 @@ body {
 .hidden.md\:flex.items-center.gap-8,
 .hidden.md\:flex.items-center.gap-10,
 .hidden.md\:flex.gap-10.items-center {
-  gap: clamp(2.75rem, 5vw, 5.75rem) !important;
+  gap: clamp(2rem, 3.2vw, 3.75rem) !important;
 }
 .material-symbols-outlined[role="button"] { cursor: pointer; }
 .material-symbols-outlined[role="button"]:focus-visible {
