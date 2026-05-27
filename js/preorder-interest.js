@@ -34,9 +34,31 @@
     }
   }
 
+  const AFFILIATE_ATTRIBUTION_KEY = "serenity_affiliate_attribution";
+
+  function getStoredAffiliateAttribution() {
+    try { return JSON.parse(localStorage.getItem(AFFILIATE_ATTRIBUTION_KEY) || "{}"); } catch (_) { return {}; }
+  }
+
+  function storeAffiliateAttribution(values) {
+    if (!values.affiliateCode && !values.affiliateSource) return values;
+    try { localStorage.setItem(AFFILIATE_ATTRIBUTION_KEY, JSON.stringify(values)); } catch (_) {}
+    return values;
+  }
+
+  function getAffiliateAttributionPayload() {
+    const stored = getStoredAffiliateAttribution();
+    const values = {
+      affiliateCode: getQueryParam("affiliate_code") || getQueryParam("aff") || getQueryParam("ref") || stored.affiliateCode || "",
+      affiliateSource: getQueryParam("affiliate_source") || getQueryParam("partner") || stored.affiliateSource || "",
+    };
+    return storeAffiliateAttribution(values);
+  }
+
   function getAttributionPayload() {
     return {
       source: window.location.pathname,
+      sourceTag: `product_detail_${captureType}`,
       landingPath: `${window.location.pathname}${window.location.search}`,
       pageTitle: document.title || "",
       referrer: document.referrer || "",
@@ -45,6 +67,7 @@
       utmCampaign: getQueryParam("utm_campaign"),
       utmContent: getQueryParam("utm_content"),
       utmTerm: getQueryParam("utm_term"),
+      ...getAffiliateAttributionPayload(),
     };
   }
 
@@ -93,6 +116,10 @@
               <input type="tel" name="phone" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="(555) 555-5555" />
             </label>
           </div>
+          <label class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4">
+            <input type="checkbox" name="emailConsent" class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span class="text-xs leading-relaxed text-slate-600">Email me documentation, availability, and Serenity Research Labs updates for this product. I can unsubscribe any time.</span>
+          </label>
           <label class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-4">
             <input type="checkbox" name="smsConsent" class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
             <span class="text-xs leading-relaxed text-slate-600">${smsConsentText()}</span>
@@ -177,6 +204,9 @@
       email: String(formData.get("email") || "").trim(),
       phone: String(formData.get("phone") || "").trim(),
       quantityIntent: String(formData.get("quantityIntent") || "1"),
+      emailConsent: formData.get("emailConsent") === "on",
+      emailConsentText: "Email me documentation, availability, and Serenity Research Labs updates for this product. I can unsubscribe any time.",
+      emailConsentSource: window.location.pathname,
       smsConsent: formData.get("smsConsent") === "on",
       smsConsentText: smsConsentText(),
       smsConsentSource: window.location.pathname,

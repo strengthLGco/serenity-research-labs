@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT_DETAIL_FILES = [
+    ROOT / "product_detail_bpc_157" / "code.html",
     ROOT / "product_detail_bpc_tb500" / "code.html",
     ROOT / "product_detail_tirzepatide" / "code.html",
     ROOT / "product_detail_semaglutide" / "code.html",
@@ -11,6 +12,8 @@ PRODUCT_DETAIL_FILES = [
     ROOT / "product_detail_glow" / "code.html",
     ROOT / "product_detail_cjcipa" / "code.html",
     ROOT / "product_detail_igf1lr3" / "code.html",
+    ROOT / "product_detail_mt2" / "code.html",
+    ROOT / "product_detail_nad_plus" / "code.html",
     ROOT / "product_detail_tb500" / "code.html",
     ROOT / "product_detail_bacwater" / "code.html",
     ROOT / "product_detail_ghkcu" / "code.html",
@@ -35,6 +38,21 @@ EXPECTED_PRODUCT_IDS = {
 }
 
 EXPECTED_COA_PAGE_IDS = EXPECTED_PRODUCT_IDS
+EXPECTED_STOREFRONT_GRID_IDS = {
+    "bac-water",
+    "bpc-157",
+    "bpc-tb-500",
+    "cjc-ipa",
+    "ghk-cu",
+    "glow",
+    "igf1-lr3",
+    "mt2",
+    "nad-plus",
+    "retatrutide",
+    "semaglutide",
+    "tb-500",
+    "tirzepatide",
+}
 
 
 def load_server_module():
@@ -66,6 +84,42 @@ def test_product_detail_price_markers_match_server_catalog():
             expected_price = f'{product["price"] / 100:.2f}'
             assert f'data-product-id="{product_id}"' in html
             assert f'data-product-price="{expected_price}"' in html
+
+
+def test_products_page_exposes_current_sellable_grid_ids():
+    html = (ROOT / "products_page" / "code.html").read_text(encoding="utf-8")
+    product_ids = set(re.findall(r'data-product-id="([^"]+)"', html))
+
+    assert EXPECTED_STOREFRONT_GRID_IDS.issubset(product_ids)
+
+
+def test_products_page_referenced_images_exist():
+    html = (ROOT / "products_page" / "code.html").read_text(encoding="utf-8")
+
+    for src in re.findall(r'src="\.\./images/products/([^"?]+)', html):
+        assert (ROOT / "images" / "products" / src).exists(), f"missing product image {src}"
+
+
+def test_product_detail_pages_do_not_advertise_unsupported_checkout_promises():
+    blocked_phrases = [
+        "Every 30 days",
+        "Save 20%",
+        "Stripe encrypted",
+        "Secure checkout &middot; 256-bit SSL",
+    ]
+
+    for path in PRODUCT_DETAIL_FILES:
+        html = path.read_text(encoding="utf-8")
+        for phrase in blocked_phrases:
+            assert phrase not in html, f"{path} still includes unsupported promise: {phrase}"
+
+
+def test_frontend_affiliate_attribution_persistence_hooks_exist():
+    for relative_path in ["js/lead-capture.js", "js/preorder-interest.js", "js/cart.js"]:
+        source = (ROOT / relative_path).read_text(encoding="utf-8")
+        assert "serenity_affiliate_attribution" in source
+        assert "affiliateCode" in source
+        assert "affiliateSource" in source
 
 
 def test_coa_library_has_page_for_each_catalog_product():

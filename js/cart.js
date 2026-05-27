@@ -9,6 +9,7 @@ const SerenityLifecycle = (() => {
   const EMAIL_KEY = "serenity_lead_email";
   const PHONE_KEY = "serenity_lead_phone";
   const NAME_KEY = "serenity_lead_name";
+  const AFFILIATE_ATTRIBUTION_KEY = "serenity_affiliate_attribution";
   const viewedProducts = new Set();
 
   function safeStorageGet(key) {
@@ -17,6 +18,25 @@ const SerenityLifecycle = (() => {
 
   function getQueryParam(name) {
     try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (_) { return ""; }
+  }
+
+  function getStoredAffiliateAttribution() {
+    try { return JSON.parse(localStorage.getItem(AFFILIATE_ATTRIBUTION_KEY) || "{}"); } catch (_) { return {}; }
+  }
+
+  function storeAffiliateAttribution(values) {
+    if (!values.affiliateCode && !values.affiliateSource) return values;
+    try { localStorage.setItem(AFFILIATE_ATTRIBUTION_KEY, JSON.stringify(values)); } catch (_) {}
+    return values;
+  }
+
+  function getAffiliateAttributionPayload() {
+    const stored = getStoredAffiliateAttribution();
+    const values = {
+      affiliateCode: getQueryParam("affiliate_code") || getQueryParam("aff") || getQueryParam("ref") || stored.affiliateCode || "",
+      affiliateSource: getQueryParam("affiliate_source") || getQueryParam("partner") || stored.affiliateSource || "",
+    };
+    return storeAffiliateAttribution(values);
   }
 
   function getContact() {
@@ -41,6 +61,7 @@ const SerenityLifecycle = (() => {
       utmCampaign: getQueryParam("utm_campaign"),
       utmContent: getQueryParam("utm_content"),
       utmTerm: getQueryParam("utm_term"),
+      ...getAffiliateAttributionPayload(),
     };
   }
 

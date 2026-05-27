@@ -115,9 +115,9 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   .catch(function() { document.body.style.overflow = 'hidden'; });
 </script>
 
-<!-- Promo Banner -->
+<!-- Compliance Banner -->
 <div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Private SMS-only 10% offer · research use only</span>
+  <span class="opacity-90">Research use only · Not for human consumption</span>
 </div>
 <!-- TopAppBar -->
 <nav class="w-full bg-white/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
@@ -152,7 +152,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         <span class="material-symbols-outlined text-xs" style="font-size:14px">verified</span> 99%+ Purity
       </span>
       <span class="bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Fast fulfillment
+        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Clear fulfillment communication
       </span>
     </div>
   </div>
@@ -166,38 +166,20 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Research Grade</span>
       <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">500mg Lyophilized</span>
     </div>
-    <!-- Subscription Options -->
+    <!-- Purchase Options -->
     <div class="mb-6">
       <label class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3 block">Purchase Type</label>
-      <div class="grid grid-cols-2 gap-3" id="sub-options">
-        <div class="sub-option active border border-outline-variant/30 rounded-lg p-4 relative" data-sub="one-time" data-discount="0" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">One-Time</p>
-          <p class="text-[10px] text-outline mt-0.5">No commitment</p>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="monthly" data-discount="20" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Monthly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 30 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 20%</span>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="bi-monthly" data-discount="15" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Bi-Monthly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 60 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 15%</span>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="quarterly" data-discount="10" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Quarterly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 90 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 10%</span>
+      <div class="border border-primary/30 bg-primary/5 rounded-xl p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-primary mt-0.5" style="font-size:20px">check_circle</span>
+        <div>
+          <p class="text-sm font-bold text-on-surface">One-time purchase</p>
+          <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Recurring billing stays hidden until a peptide-friendly payment processor and backend renewal logic are live-tested. No fake subscription promise on this page.</p>
         </div>
       </div>
     </div>
     <!-- Price -->
     <div class="mb-6">
-      <p class="text-4xl font-light tracking-tight text-on-surface"><span id="display-price">$39.99</span> <span class="text-sm text-outline uppercase tracking-wider ml-2 font-medium">USD</span></p>
+      <p class="text-4xl font-light tracking-tight text-on-surface"><span id="display-price">$49.99</span> <span class="text-sm text-outline uppercase tracking-wider ml-2 font-medium">USD</span></p>
       <p id="sub-savings" class="text-xs text-green-600 font-medium mt-1 hidden"></p>
     </div>
     <!-- Quantity Selector -->
@@ -215,11 +197,11 @@ fetch('/api/age-status', { credentials: 'same-origin' })
     <div class="flex flex-col gap-3 mt-2">
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">verified</span>
-        <span class="text-xs font-medium">COA included with every order</span>
+        <span class="text-xs font-medium">COA library/status available for review</span>
       </div>
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">lock</span>
-        <span class="text-xs font-medium">Secure checkout &middot; 256-bit SSL</span>
+        <span class="text-xs font-medium">Secure order intent capture; manual payment follow-up</span>
       </div>
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">undo</span>
@@ -235,27 +217,27 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
     <div class="text-center p-6">
       <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">science</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">1,942</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Genes Upregulated</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">In vitro fibroblast studies</p>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">NAD+</p>
+      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Oxidized Form</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">Redox cofactor research</p>
     </div>
     <div class="text-center p-6">
       <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">science</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">762</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Genes Suppressed</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Gene expression profiling</p>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">500mg</p>
+      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Vial Format</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">Lyophilized research material</p>
     </div>
     <div class="text-center p-6">
       <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">science</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">49557-75-7</p>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">53-84-9</p>
       <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">CAS Number</p>
       <p class="text-[10px] text-on-surface-variant mt-1">Chemical identifier</p>
     </div>
     <div class="text-center p-6">
       <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">science</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">401.91</p>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">663.43</p>
       <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Molecular Weight</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Cu-complex g/mol</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">g/mol</p>
     </div>
   </div>
   <p class="text-[10px] text-outline text-center mt-6 italic">Data from peer-reviewed research. For research use only.</p>
@@ -273,32 +255,32 @@ fetch('/api/age-status', { credentials: 'same-origin' })
     <div class="space-y-8">
       <div>
         <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Molecular Structure</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light"><strong>NAD+</strong> — C₁₄H₂₄CuN₆O₄ · MW 403.92 Da · CAS 49557-75-7. A naturally occurring copper-binding tripeptide composed of glycyl-L-histidyl-L-lysine complexed with a Cu²⁺ ion, where the histidine imidazole nitrogen and the terminal amino group serve as primary coordination sites. NAD+ has been investigated in the context of gene expression modulation — microarray analysis has documented upregulation of 1,942 genes and suppression of 762 genes in human dermal fibroblasts. Research applications include collagen and glycosaminoglycan biosynthesis studies, superoxide dismutase (SOD) activity assays, and extracellular matrix remodeling investigations.</p>
+        <p class="text-on-surface-variant leading-relaxed font-light"><strong>NAD+</strong> — nicotinamide adenine dinucleotide, oxidized form · MW 663.43 Da · CAS 53-84-9. NAD+ is a central redox cofactor used in controlled cellular metabolism, mitochondrial function, and enzymatic pathway research. This page is written for qualified in vitro research purchasing only and intentionally avoids clinical, diagnostic, human-use, animal-use, or therapeutic claims.</p>
       </div>
       <div>
         <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Documented Research Observations</h3>
         <ul class="space-y-4 text-on-surface-variant font-light">
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Extracellular-matrix signaling changes observed in fibroblast cultures in vitro.</span>
+            <span>NAD+/NADH redox-pair behavior is commonly studied in cellular metabolism models.</span>
           </li>
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Enhanced extracellular matrix remodeling documented in tissue models.</span>
+            <span>Used in laboratory assays involving mitochondrial and oxidative phosphorylation pathway analysis.</span>
           </li>
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Modulation of fibroblast proliferation and migration in controlled experiments.</span>
+            <span>Relevant to enzyme/cofactor workflow design where oxidized NAD+ is specified.</span>
           </li>
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>1,942 genes upregulated and 762 genes suppressed in human fibroblasts observed in microarray analysis.</span>
+            <span>Batch documentation and supplier/lab paperwork should be reviewed before research use.</span>
           </li>
         </ul>
       </div>
       <div>
         <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Applications</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light">Extracellular matrix remodeling studies, copper-peptide signaling research, fibroblast proliferation assays, and connective tissue accumulation investigations. Applications focus on in vitro research and laboratory experimentation of cellular pathways and biochemical mechanisms.</p>
+        <p class="text-on-surface-variant leading-relaxed font-light">Cellular metabolism research, redox-state assay development, mitochondrial pathway studies, and enzyme/cofactor workflows. Applications focus on in vitro research and laboratory experimentation of cellular pathways and biochemical mechanisms.</p>
       </div>
     </div>
   </div>
@@ -385,11 +367,11 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <div class="space-y-4">
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
           <span class="text-xs text-on-surface-variant">Structure Type</span>
-          <span class="text-xs font-semibold text-on-surface">Copper-peptide complex</span>
+          <span class="text-xs font-semibold text-on-surface">Dinucleotide cofactor</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
-          <span class="text-xs text-on-surface-variant">Copper Chelation</span>
-          <span class="text-xs font-semibold text-on-surface">Histidine binding</span>
+          <span class="text-xs text-on-surface-variant">Research Category</span>
+          <span class="text-xs font-semibold text-on-surface">Cellular metabolism</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
           <span class="text-xs text-on-surface-variant">Solubility</span>
@@ -414,27 +396,27 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <div class="space-y-4">
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
           <span class="text-xs text-on-surface-variant">Type</span>
-          <span class="text-xs font-semibold text-on-surface">Copper-peptide complex</span>
+          <span class="text-xs font-semibold text-on-surface">Oxidized NAD cofactor</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
           <span class="text-xs text-on-surface-variant">CAS Number</span>
-          <span class="text-xs font-semibold text-on-surface font-mono">49557-75-7</span>
+          <span class="text-xs font-semibold text-on-surface font-mono">53-84-9</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
           <span class="text-xs text-on-surface-variant">Molecular Weight</span>
-          <span class="text-xs font-semibold text-on-surface">340.38 g/mol</span>
+          <span class="text-xs font-semibold text-on-surface">663.43 g/mol</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
-          <span class="text-xs text-on-surface-variant">MW (with Copper)</span>
-          <span class="text-xs font-semibold text-on-surface">401.91 g/mol</span>
+          <span class="text-xs text-on-surface-variant">Physical Form</span>
+          <span class="text-xs font-semibold text-on-surface">Lyophilized powder</span>
         </div>
         <div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
-          <span class="text-xs text-on-surface-variant">Sequence</span>
-          <span class="text-xs font-semibold text-on-surface font-mono">Gly-His-Lys</span>
+          <span class="text-xs text-on-surface-variant">Identifier</span>
+          <span class="text-xs font-semibold text-on-surface font-mono">NAD+ oxidized form</span>
         </div>
         <div class="flex justify-between items-center py-2">
           <span class="text-xs text-on-surface-variant">Formula</span>
-          <span class="text-xs font-semibold text-on-surface font-mono">C&#8321;&#8326;H&#8322;&#8328;CuN&#8326;O&#8326;</span>
+          <span class="text-xs font-semibold text-on-surface font-mono">C&#8322;&#8321;H&#8322;&#8327;N&#8327;O&#8321;&#8324;P&#8322;</span>
         </div>
       </div>
       <!-- Storage -->
@@ -466,22 +448,22 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         <div class="border-b border-outline-variant/10 pb-4">
           <a href="https://pubmed.ncbi.nlm.nih.gov/3169264/" target="_blank" class="hover:text-primary transition-colors" rel="noopener noreferrer" target="_blank">
             <p class="text-xs font-semibold text-on-surface mb-1">FEBS Letters, 1988</p>
-            <p class="text-[11px] text-on-surface-variant leading-relaxed">Collagen synthesis fibroblast cultures tripeptide-copper complex</p>
+            <p class="text-[11px] text-on-surface-variant leading-relaxed">NAD+ metabolism and cellular redox research reference</p>
             <p class="text-[10px] text-outline mt-1">PubMed: 3169264</p>
           </a>
         </div>
         <div class="border-b border-outline-variant/10 pb-4">
-          <a href="https://pubmed.ncbi.nlm.nih.gov/8227353/" target="_blank" class="hover:text-primary transition-colors" rel="noopener noreferrer" target="_blank">
-            <p class="text-xs font-semibold text-on-surface mb-1">J Clinical Investigation, 1993</p>
-            <p class="text-[11px] text-on-surface-variant leading-relaxed">In vivo connective tissue accumulation NAD+2+</p>
-            <p class="text-[10px] text-outline mt-1">PubMed: 8227353</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=NAD%2B+redox+cofactor+cellular+metabolism" target="_blank" class="hover:text-primary transition-colors" rel="noopener noreferrer">
+            <p class="text-xs font-semibold text-on-surface mb-1">NAD+ redox / metabolism literature</p>
+            <p class="text-[11px] text-on-surface-variant leading-relaxed">Search reference for NAD+/NADH redox cofactor and cellular metabolism research.</p>
+            <p class="text-[10px] text-outline mt-1">PubMed search</p>
           </a>
         </div>
         <div class="border-b border-outline-variant/10 pb-4">
-          <a href="https://pubmed.ncbi.nlm.nih.gov/18644225/" target="_blank" class="hover:text-primary transition-colors" rel="noopener noreferrer" target="_blank">
-            <p class="text-xs font-semibold text-on-surface mb-1">J Biomaterials Science, 2008</p>
-            <p class="text-[11px] text-on-surface-variant leading-relaxed">Human tri-peptide GHK tissue remodeling</p>
-            <p class="text-[10px] text-outline mt-1">PubMed: 18644225</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/?term=nicotinamide+adenine+dinucleotide+mitochondrial+research" target="_blank" class="hover:text-primary transition-colors" rel="noopener noreferrer">
+            <p class="text-xs font-semibold text-on-surface mb-1">Nicotinamide adenine dinucleotide research</p>
+            <p class="text-[11px] text-on-surface-variant leading-relaxed">Search reference for NAD+ cofactor, mitochondrial pathway, and enzyme workflow literature.</p>
+            <p class="text-[10px] text-outline mt-1">PubMed search</p>
           </a>
         </div>
       </div>
@@ -494,7 +476,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 <section class="py-12 px-8 bg-surface-container-low border-t border-outline-variant/10">
 <div class="max-w-3xl mx-auto text-center">
   <p class="text-xs text-on-surface-variant leading-relaxed">
-    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
+    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, lawful in vitro laboratory experimentation only.
   </p>
 </div>
 </section>

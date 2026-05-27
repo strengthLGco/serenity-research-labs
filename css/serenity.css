@@ -111,10 +111,7 @@ body {
   gap: clamp(2.75rem, 5vw, 5.75rem) !important;
 }
 
-/* Age gate defaults hidden so verified users never see a page-switch flash. */
-#age-gate:not(.active) {
-  display: none !important;
-}
+/* Age gate: visible by default for first-time visitors; page scripts hide it after verified. */
 #age-gate.active {
   display: flex !important;
 }

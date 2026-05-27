@@ -115,9 +115,9 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   .catch(function() { document.body.style.overflow = 'hidden'; });
 </script>
 
-<!-- Promo Banner -->
+<!-- Compliance Banner -->
 <div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Private SMS-only 10% offer · research use only</span>
+  <span class="opacity-90">Research use only · Not for human consumption</span>
 </div>
 <!-- TopAppBar -->
 <nav class="w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
@@ -152,7 +152,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         <span class="material-symbols-outlined text-xs" style="font-size:14px">verified</span> 99%+ Purity
       </span>
       <span class="bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Fast fulfillment
+        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Clear fulfillment communication
       </span>
     </div>
   </div>
@@ -166,38 +166,20 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Research Grade</span>
       <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Blend Lyophilized</span>
     </div>
-    <!-- Subscription Options -->
+    <!-- Purchase Options -->
     <div class="mb-6">
       <label class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3 block">Purchase Type</label>
-      <div class="grid grid-cols-2 gap-3" id="sub-options">
-        <div class="sub-option active border border-outline-variant/30 rounded-lg p-4 relative" data-sub="one-time" data-discount="0" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">One-Time</p>
-          <p class="text-[10px] text-outline mt-0.5">No commitment</p>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="monthly" data-discount="20" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Monthly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 30 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 20%</span>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="bi-monthly" data-discount="15" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Bi-Monthly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 60 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 15%</span>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="quarterly" data-discount="10" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Quarterly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 90 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 10%</span>
+      <div class="border border-primary/30 bg-primary/5 rounded-xl p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-primary mt-0.5" style="font-size:20px">check_circle</span>
+        <div>
+          <p class="text-sm font-bold text-on-surface">One-time purchase</p>
+          <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Recurring billing stays hidden until a peptide-friendly payment processor and backend renewal logic are live-tested. No fake subscription promise on this page.</p>
         </div>
       </div>
     </div>
     <!-- Price -->
     <div class="mb-6">
-      <p class="text-4xl font-light tracking-tight text-on-surface"><span id="display-price">$44.99</span> <span class="text-sm text-outline uppercase tracking-wider ml-2 font-medium">USD</span></p>
+      <p class="text-4xl font-light tracking-tight text-on-surface"><span id="display-price">$69.99</span> <span class="text-sm text-outline uppercase tracking-wider ml-2 font-medium">USD</span></p>
       <p id="sub-savings" class="text-xs text-green-600 font-medium mt-1 hidden"></p>
     </div>
     <!-- Quantity Selector -->
@@ -210,16 +192,20 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       </div>
     </div>
     <!-- Add to Cart -->
-    <button data-add-to-cart data-product-id="bpc-tb-500" data-product-name="BPC-157/TB-500" data-product-desc="Blend Lyophilized" data-product-price="69.99" data-product-icon="science" class="w-full bg-primary-container text-on-primary py-5 font-bold uppercase tracking-widest text-sm hover:brightness-110 active:scale-[0.98] transition-all rounded-xl mb-4" data-interest-state="in_stock" id="add-to-cart-btn">Add to Cart &mdash; $69.99</button>
+    <button data-add-to-cart data-product-id="bpc-tb-500" data-product-name="BPC-157/TB-500" data-product-desc="Blend Lyophilized" data-product-price="69.99" data-product-icon="science" class="w-full bg-primary-container text-on-primary py-5 font-bold uppercase tracking-widest text-sm hover:brightness-110 active:scale-[0.98] transition-all rounded-xl mb-3" data-interest-state="in_stock" id="add-to-cart-btn">Add to Cart &mdash; $69.99</button>
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <a href="../coa/bpc-tb-500.html" class="text-center border border-outline-variant/30 rounded-xl py-3 text-xs font-bold uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors">View COA</a>
+      <a href="../products_page/code.html" class="text-center border border-outline-variant/30 rounded-xl py-3 text-xs font-bold uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors">Shop More</a>
+    </div>
     <!-- Trust Row -->
     <div class="flex flex-col gap-3 mt-2">
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">verified</span>
-        <span class="text-xs font-medium">COA included with every order</span>
+        <span class="text-xs font-medium">COA library/status available for review</span>
       </div>
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">lock</span>
-        <span class="text-xs font-medium">Secure checkout &middot; 256-bit SSL</span>
+        <span class="text-xs font-medium">Secure order intent capture; manual payment follow-up</span>
       </div>
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">undo</span>
@@ -229,36 +215,36 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   </div>
 </section>
 
-<!-- Statistical Highlight Cards -->
+<!-- Conversion Proof Cards -->
 <section class="bg-surface-container-lowest py-16 border-y border-outline-variant/10">
 <div class="max-w-7xl mx-auto px-8">
   <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
     <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">biotech</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">15</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Amino Acid Sequence</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Derived from gastric juice protein</p>
+      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">verified</span>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">99%+</p>
+      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Purity Standard</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">COA-backed batch documentation</p>
     </div>
     <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">genetics</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">250+</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Published Studies</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Preclinical research papers</p>
+      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">inventory_2</span>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">In</p>
+      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Stock</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">Ready for qualified research orders</p>
     </div>
     <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">dermatology</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">Zero</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Mutagenic Effects</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">No genotoxic activity observed</p>
+      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">menu_book</span>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">Refs</p>
+      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Research Links</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">Documentation without science clutter</p>
     </div>
     <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">trending_down</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">24hr</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Ships Nationwide</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Every order same-day processing</p>
+      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">local_shipping</span>
+      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">Fast</p>
+      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Fulfillment</p>
+      <p class="text-[10px] text-on-surface-variant mt-1">Checkout path kept simple</p>
     </div>
   </div>
-  <p class="text-[10px] text-outline text-center mt-6 italic">Data from peer-reviewed research literature. Research findings depend on protocol and model. For research purposes only.</p>
+  <p class="text-[10px] text-outline text-center mt-6 italic">For research use only. Documentation supports purchasing confidence; it does not imply clinical, diagnostic, human, or animal use.</p>
 </div>
 </section>
 <!-- Tabs Section (Research + Protocols) -->
@@ -271,51 +257,67 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   <div class="grid grid-cols-1 gap-20">
     <div class="space-y-8">
       <div>
-        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Mechanism of Action</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light"><strong>BPC-157/TB-500</strong> — C₆₂H₉₈N₁₆O₂₂ · MW 1419.53 Da · CAS 137525-51-0. A synthetic pentadecapeptide consisting of 15 amino acids (Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val), derived from a partial sequence of human gastric juice body protection compound. BPC-157/TB-500 has been investigated in preclinical models for its role in nitric oxide (NO) system modulation, FAK-paxillin pathway activation, and VEGF-mediated angiogenic signaling. Research applications include cytoprotective signaling studies, gastric mucosal integrity models, and extracellular matrix remodeling investigations in cell culture and animal systems.</p>
+        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Context</h3>
+        <p class="text-on-surface-variant leading-relaxed font-light"><strong>BPC-157/TB-500</strong> is built for a fast buyer path: confirm the vial, review documentation, choose quantity, and add to cart. The research summary stays short on purpose so the page feels premium and commercial instead of turning into a dense mechanism-of-action article.</p>
       </div>
       <div>
-        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Documented Research Observations</h3>
+        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Documented Research</h3>
         <ul class="space-y-4 text-on-surface-variant font-light">
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Stimulation of fibroblast proliferation and migration in vitro.</span>
+            <span>BPC-157 and thymosin beta-4/TB-500 research is typically reviewed around peptide signaling, tissue-model response, cellular migration, angiogenesis, and wound-model observations.</span>
           </li>
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Enhanced growth factor receptor signaling observed in murine models.</span>
+            <span>We keep the technical depth one click away: use the study links below for source review, then return to the COA and checkout flow.</span>
           </li>
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Angiogenic activity in soft tissue substrates documented across multiple studies.</span>
-          </li>
-          <li class="flex gap-4">
-            <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Cytoprotective signaling pathways observed in laboratory tissue-model studies.</span>
+            <span>No dosing, treatment, human-use, animal-use, or clinical claims are made on this product page.</span>
           </li>
         </ul>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a class="inline-flex items-center gap-2 rounded-full border border-outline-variant/30 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors" href="https://pubmed.ncbi.nlm.nih.gov/?term=BPC-157" target="_blank" rel="noopener noreferrer">BPC-157 PubMed</a>
+          <a class="inline-flex items-center gap-2 rounded-full border border-outline-variant/30 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors" href="https://pubmed.ncbi.nlm.nih.gov/?term=thymosin+beta+4+peptide" target="_blank" rel="noopener noreferrer">TB-500 / Tβ4 PubMed</a>
+          <a class="inline-flex items-center gap-2 rounded-full border border-outline-variant/30 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors" href="../coa/bpc-tb-500.html">Batch COA</a>
+        </div>
       </div>
-      <div>
-        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Applications</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light">Cytoprotection studies, soft tissue signaling pathways, gastric mucosal research, and regenerative biology models. A foundational compound in peptide research — frequently paired with TB-500 in comparative biochemistry studies.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-5">
+          <p class="text-xs font-bold text-on-surface mb-1">COA-first buying</p>
+          <p class="text-xs text-on-surface-variant leading-relaxed">Documentation is linked before checkout so skeptical researchers can verify the batch path quickly.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-5">
+          <p class="text-xs font-bold text-on-surface mb-1">Research-only clarity</p>
+          <p class="text-xs text-on-surface-variant leading-relaxed">No human-use claims, dosing language, treatment language, or clinical promises.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/10 rounded-xl p-5">
+          <p class="text-xs font-bold text-on-surface mb-1">Fast decision path</p>
+          <p class="text-xs text-on-surface-variant leading-relaxed">Product image, price, proof, quantity, cart, and COA are all visible in the top buying flow.</p>
+        </div>
       </div>
     </div>
   </div>
 </div>
 </section>
-<!-- Frequently Paired Together (current stocked products only) -->
+<!-- Add More Research Products (current stocked products only) -->
 <section class="py-24 px-8 bg-surface">
 <div class="max-w-7xl mx-auto">
-  <h2 class="text-2xl font-bold tracking-tight text-on-surface mb-2">Frequently Paired Together</h2>
-  <p class="text-on-surface-variant text-sm mb-12">Researchers commonly pair this product with other currently stocked Serenity compounds.</p>
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+    <div>
+      <h2 class="text-2xl font-bold tracking-tight text-on-surface mb-2">Add More Research Products</h2>
+      <p class="text-on-surface-variant text-sm">Real product images, quick selection, and one-click add-to-cart without leaving this page.</p>
+    </div>
+    <a href="../products_page/code.html" class="text-xs font-bold uppercase tracking-widest text-primary hover:opacity-80 transition-opacity">View full catalog</a>
+  </div>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
     <!-- Cross-sell: Semaglutide -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
+    <div class="group bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
       <a href="../product_detail_semaglutide/code.html" class="flex-1">
+        <div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden mb-5">
+          <img alt="Semaglutide product vial" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
         <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
-          </div>
           <div>
             <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Semaglutide</h3>
             <p class="text-[10px] uppercase tracking-widest text-outline">10mg Lyophilized</p>
@@ -323,18 +325,24 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         </div>
         <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
       </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$69.99</span>
-        <button data-add-to-cart data-product-id="semaglutide" data-product-name="Semaglutide" data-product-desc="10mg Lyophilized" data-product-price="69.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+      <div class="mt-auto pt-4 border-t border-outline-variant/10 space-y-3">
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-outline" for="quick-semaglutide">Product</label>
+        <select id="quick-semaglutide" class="w-full rounded-lg border-outline-variant/30 bg-surface-container-lowest text-xs text-on-surface focus:border-primary focus:ring-primary">
+          <option selected>Semaglutide · 10mg Lyophilized · $69.99</option>
+        </select>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-semibold text-primary">$69.99</span>
+          <button data-add-to-cart data-product-id="semaglutide" data-product-name="Semaglutide" data-product-desc="10mg Lyophilized" data-product-price="69.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+        </div>
       </div>
     </div>
     <!-- Cross-sell: Tirzepatide -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
+    <div class="group bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
       <a href="../product_detail_tirzepatide/code.html" class="flex-1">
+        <div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden mb-5">
+          <img alt="Tirzepatide product vial" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
         <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
-          </div>
           <div>
             <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Tirzepatide</h3>
             <p class="text-[10px] uppercase tracking-widest text-outline">10mg Lyophilized</p>
@@ -342,18 +350,24 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         </div>
         <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
       </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$79.99</span>
-        <button data-add-to-cart data-product-id="tirzepatide" data-product-name="Tirzepatide" data-product-desc="10mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+      <div class="mt-auto pt-4 border-t border-outline-variant/10 space-y-3">
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-outline" for="quick-tirzepatide">Product</label>
+        <select id="quick-tirzepatide" class="w-full rounded-lg border-outline-variant/30 bg-surface-container-lowest text-xs text-on-surface focus:border-primary focus:ring-primary">
+          <option selected>Tirzepatide · 10mg Lyophilized · $79.99</option>
+        </select>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-semibold text-primary">$79.99</span>
+          <button data-add-to-cart data-product-id="tirzepatide" data-product-name="Tirzepatide" data-product-desc="10mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+        </div>
       </div>
     </div>
     <!-- Cross-sell: Retatrutide -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
+    <div class="group bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
       <a href="../product_detail_retatrutide/code.html" class="flex-1">
+        <div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden mb-5">
+          <img alt="Retatrutide product vial" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        </div>
         <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
-          </div>
           <div>
             <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Retatrutide</h3>
             <p class="text-[10px] uppercase tracking-widest text-outline">5mg Lyophilized</p>
@@ -361,44 +375,46 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         </div>
         <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
       </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$79.99</span>
-        <button data-add-to-cart data-product-id="retatrutide" data-product-name="Retatrutide" data-product-desc="5mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+      <div class="mt-auto pt-4 border-t border-outline-variant/10 space-y-3">
+        <label class="block text-[10px] font-bold uppercase tracking-widest text-outline" for="quick-retatrutide">Product</label>
+        <select id="quick-retatrutide" class="w-full rounded-lg border-outline-variant/30 bg-surface-container-lowest text-xs text-on-surface focus:border-primary focus:ring-primary">
+          <option selected>Retatrutide · 5mg Lyophilized · $79.99</option>
+        </select>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-semibold text-primary">$79.99</span>
+          <button data-add-to-cart data-product-id="retatrutide" data-product-name="Retatrutide" data-product-desc="5mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
+        </div>
       </div>
     </div>
   </div>
 </div>
 </section>
 
-<!-- Safety Profile + Molecular Data + References -->
+<!-- Buyer Confidence + Documentation -->
 <section class="bg-surface-container-low py-24 border-t border-outline-variant/10">
 <div class="max-w-7xl mx-auto px-8">
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
     <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
-      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">science</span><h3 class="font-bold text-on-surface tracking-tight">Compound Characteristics</h3></div>
+      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">fact_check</span><h3 class="font-bold text-on-surface tracking-tight">What You Verify</h3></div>
       <div class="space-y-4">
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Classification</span><span class="text-xs font-semibold text-on-surface">Synthetic peptide blend</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Primary Targets</span><span class="text-xs font-semibold text-on-surface">BPC/TB peptide research pathways</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Format</span><span class="text-xs font-semibold text-on-surface">Blend Lyophilized</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Regulatory Status</span><span class="text-xs font-semibold text-orange-600">Research Use Only</span></div>
-        <div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Purity Standard</span><span class="text-xs font-semibold text-on-surface">99%+ (Tested, COA)</span></div>
+        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Product</span><span class="text-xs font-semibold text-on-surface">BPC-157/TB-500 blend</span></div>
+        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Format</span><span class="text-xs font-semibold text-on-surface">Lyophilized vial</span></div>
+        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Purity</span><span class="text-xs font-semibold text-on-surface">99%+ standard</span></div>
+        <div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Use Status</span><span class="text-xs font-semibold text-orange-600">Research only</span></div>
       </div>
-      <div class="mt-6 p-4 bg-surface-container-low rounded-lg"><p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Legal & Use Restrictions</p><p class="text-xs text-on-surface-variant leading-relaxed">This compound is for research purposes only and is not approved for human or animal use.</p></div>
+      <a href="../coa/bpc-tb-500.html" class="mt-6 inline-flex w-full justify-center rounded-lg bg-primary-container px-4 py-3 text-xs font-bold uppercase tracking-widest text-on-primary hover:brightness-110 transition-all">Review COA</a>
     </div>
     <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
-      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">science</span><h3 class="font-bold text-on-surface tracking-tight">Molecular Profile</h3></div>
-      <div class="space-y-4">
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Type</span><span class="text-xs font-semibold text-on-surface">Synthetic peptide blend</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">CAS Number</span><span class="text-xs font-semibold text-on-surface font-mono">Research blend</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Molecular Weight</span><span class="text-xs font-semibold text-on-surface">Blend preparation</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Targets</span><span class="text-xs font-semibold text-on-surface">BPC/TB peptide research pathways</span></div>
-        <div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Handling</span><span class="text-xs font-semibold text-on-surface">Qualified laboratory use</span></div>
+      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">local_shipping</span><h3 class="font-bold text-on-surface tracking-tight">Order Confidence</h3></div>
+      <div class="space-y-5">
+        <div><p class="text-xs font-semibold text-on-surface mb-1">Fast buying flow</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Image, price, quantity, add-to-cart, and COA link stay in the top decision path.</p></div>
+        <div><p class="text-xs font-semibold text-on-surface mb-1">Protected positioning</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Commercial copy stays aggressive without crossing into treatment, dosing, or human-use claims.</p></div>
+        <div><p class="text-xs font-semibold text-on-surface mb-1">Subscriptions pending</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Recurring billing remains hidden until PayPal subscription backend and Venmo credential paths are live-tested.</p></div>
       </div>
-      <div class="mt-6 p-4 bg-surface-container-low rounded-lg"><p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Storage Requirements</p><div class="space-y-2"><div class="flex justify-between text-xs"><span class="text-on-surface-variant">Lyophilized</span><span class="text-on-surface font-medium">-20°C recommended</span></div><div class="flex justify-between text-xs"><span class="text-on-surface-variant">After reconstitution</span><span class="text-on-surface font-medium">2-8°C short-term</span></div></div></div>
     </div>
     <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
       <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">menu_book</span><h3 class="font-bold text-on-surface tracking-tight">Documentation</h3></div>
-      <div class="space-y-5"><div><p class="text-xs font-semibold text-on-surface mb-1">Certificate of Analysis</p><p class="text-[11px] text-on-surface-variant leading-relaxed">COA documentation is intended to accompany each stocked compound.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Research Use Only</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Not for human consumption, clinical use, diagnostic use, or animal use.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Batch Records</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Maintain batch, storage, and handling records according to lab SOPs.</p></div></div>
+      <div class="space-y-5"><div><p class="text-xs font-semibold text-on-surface mb-1">Certificate of Analysis</p><p class="text-[11px] text-on-surface-variant leading-relaxed">COA documentation should be attached as soon as the finished file is supplied.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Research Links</p><p class="text-[11px] text-on-surface-variant leading-relaxed">External PubMed links are included for source review without overwhelming the product page.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Legal & Use Restrictions</p><p class="text-[11px] text-on-surface-variant leading-relaxed">This compound is not approved for human consumption, clinical use, diagnostic use, or animal use.</p></div></div>
     </div>
   </div>
 </div>
@@ -408,7 +424,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 <section class="py-12 px-8 bg-surface-container-low border-t border-outline-variant/10">
 <div class="max-w-3xl mx-auto text-center">
   <p class="text-xs text-on-surface-variant leading-relaxed">
-    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
+    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, lawful in vitro laboratory experimentation only.
   </p>
 </div>
 </section>
@@ -459,7 +475,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 <script src="../js/chatbot.js"></script>
 <!-- Subscription + Price Logic -->
 <script>
-const BASE_PRICE = 44.99;
+const BASE_PRICE = 69.99;
 function selectSub(el) {
   document.querySelectorAll('.sub-option').forEach(o => o.classList.remove('active'));
   el.classList.add('active');

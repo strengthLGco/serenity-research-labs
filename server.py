@@ -37,6 +37,7 @@ from serenity_lifecycle import (
     normalize_text,
     SERENITY_BRAND_PROFILE,
     sync_record_and_event,
+    truthy,
 )
 
 try:
@@ -88,6 +89,7 @@ PRODUCT_CATALOG = {
     "gym-stack": {"name": "The Gym Stack (BPC-157 + TB-500 + CJC/Ipa)", "price": 11999},
     "igf1-lr3": {"name": "IGF-1 LR3", "price": 6999},
     "mt2": {"name": "Melanotan II", "price": 3499},
+    "nad-plus": {"name": "NAD+", "price": 4999},
     "retatrutide": {"name": "Retatrutide", "price": 7999},
     "semaglutide": {"name": "Semaglutide", "price": 6999},
     "tb-500": {"name": "TB-500", "price": 4999},
@@ -156,7 +158,7 @@ def extract_checkout_identity(data: dict) -> dict:
     return {
         "name": normalize_text(data.get("name"), max_length=120),
         "email": normalize_email(data.get("email")),
-        "phone": normalize_phone(data.get("phone")),
+        "phone": normalize_phone_e164ish(data.get("phone")),
         "address": normalize_text(data.get("address"), max_length=160),
         "city": normalize_text(data.get("city"), max_length=120),
         "state": normalize_text(data.get("state"), max_length=120),
@@ -195,6 +197,7 @@ def require_admin_export_token() -> tuple[bool, str]:
 def build_checkout_record(data: dict, *, event_name: str, cart_items: list | None = None) -> dict:
     identity = extract_checkout_identity(data)
     attribution = collect_attribution(data, request)
+    consent = build_consent_record(data, identity["phone"])
     record = {
         "record_type": "checkout_event",
         "created_at": iso_now(),
@@ -217,6 +220,7 @@ def build_checkout_record(data: dict, *, event_name: str, cart_items: list | Non
         "ip": get_request_ip(request),
         "user_agent": request.headers.get("User-Agent", "")[:500],
         **attribution,
+        **consent,
     }
     if event_name == "Started Checkout" and record["cart_items"]:
         primary = record["cart_items"][0]
@@ -264,6 +268,8 @@ def build_payment_intent_event_record(payment_intent: dict, event_name: str) -> 
         "utm_campaign": normalize_text(metadata.get("utm_campaign"), max_length=120),
         "utm_content": normalize_text(metadata.get("utm_content"), max_length=120),
         "utm_term": normalize_text(metadata.get("utm_term"), max_length=120),
+        "affiliate_code": normalize_text(metadata.get("affiliate_code"), max_length=120),
+        "affiliate_source": normalize_text(metadata.get("affiliate_source"), max_length=120),
         "address": normalize_text(shipping_address.get("line1"), max_length=160),
         "city": normalize_text(shipping_address.get("city"), max_length=120),
         "state": normalize_text(shipping_address.get("state"), max_length=120),
@@ -291,6 +297,7 @@ def lifecycle_event():
         "Order Failed",
         "Product Restocked",
         "Promo Unlocked",
+        "Checkout Inquiry Prepared",
     }
     if event_name not in allowed_events:
         return jsonify({"error": "Unsupported lifecycle event."}), 400
@@ -312,6 +319,16 @@ def lifecycle_event():
         "payment_intent_id": record["payment_intent_id"],
         "failure_stage": record["failure_stage"],
         "failure_reason": record["failure_reason"],
+        "email_consent": record["email_consent"],
+        "email_consent_text": record["email_consent_text"],
+        "email_consent_timestamp": record["email_consent_timestamp"],
+        "email_consent_source": record["email_consent_source"],
+        "sms_consent": record["sms_consent"],
+        "sms_consent_text": record["sms_consent_text"],
+        "sms_consent_timestamp": record["sms_consent_timestamp"],
+        "sms_consent_source": record["sms_consent_source"],
+        "affiliate_code": record.get("affiliate_code", ""),
+        "affiliate_source": record.get("affiliate_source", ""),
     }
     result = log_lifecycle_event(record, event_name, extra=extra)
     return jsonify({"ok": True, "event": result["event"], "klaviyo": result["klaviyo"]})
@@ -416,31 +433,40 @@ def age_status():
 
 @app.route("/api/lead-capture", methods=["POST"])
 def lead_capture():
-    """Capture SMS opt-ins, then unlock the private SERENITY10 offer."""
+    """Capture email and/or SMS opt-ins with attribution; SMS unlocks the private offer."""
     data = request.get_json(silent=True) or {}
     name = normalize_text(data.get("name"), max_length=120)
     email = normalize_email(data.get("email"))
     phone = normalize_phone(data.get("phone"))
-    sms_consent_requested = bool(data.get("smsConsent") or data.get("sms_consent"))
+    email_consent_requested = truthy(data.get("emailConsent") if data.get("emailConsent") is not None else data.get("email_consent"))
+    sms_consent_requested = truthy(data.get("smsConsent") if data.get("smsConsent") is not None else data.get("sms_consent"))
 
-    if not phone:
-        return jsonify({"error": "Add a mobile number to unlock the private SMS offer."}), 400
-    if not looks_like_phone(phone):
-        return jsonify({"error": "Enter a valid phone number."}), 400
-    if not sms_consent_requested:
-        return jsonify({"error": "SMS consent is required to unlock this private offer."}), 400
+    if not email and not phone:
+        return jsonify({"error": "Add an email or mobile number before submitting."}), 400
     if email and not looks_like_email(email):
         return jsonify({"error": "Enter a valid email address, or leave email blank."}), 400
+    if not looks_like_phone(phone):
+        return jsonify({"error": "Enter a valid phone number."}), 400
+    if email and not email_consent_requested and not sms_consent_requested:
+        return jsonify({"error": "Choose email updates or SMS updates before submitting."}), 400
+    if phone and sms_consent_requested is False and not email_consent_requested:
+        return jsonify({"error": "Choose email updates or SMS updates before submitting."}), 400
+    if email_consent_requested and not email:
+        return jsonify({"error": "Email consent requires a valid email address."}), 400
+    if sms_consent_requested and not phone:
+        return jsonify({"error": "SMS consent requires a valid mobile number."}), 400
 
     attribution = collect_attribution(data, request)
     consent = build_consent_record(data, phone)
+    email_for_record = email if consent["email_consent"] else ""
     lead = {
         "record_type": "lead_capture",
         "created_at": iso_now(),
         "name": name,
-        "email": email,
+        "email": email_for_record,
         "phone": phone,
         "promo_code": normalize_text(data.get("promoCode") or PROMO_CODE, max_length=80),
+        "source_tag": normalize_text(data.get("sourceTag") or data.get("source_tag") or data.get("captureContext") or data.get("capture_context"), max_length=120),
         "product_context": normalize_text(data.get("productContext"), max_length=160),
         "capture_context": normalize_text(data.get("captureContext"), max_length=160),
         "quantity_intent": normalize_text(data.get("quantityIntent"), max_length=80),
@@ -454,35 +480,45 @@ def lead_capture():
         lead,
         "Lead Captured",
         extra={
-            "email": email,
+            "email": email_for_record,
             "phone": phone,
+            "email_consent": lead["email_consent"],
+            "source_tag": lead["source_tag"],
             "product_context": lead["product_context"],
             "capture_context": lead["capture_context"],
             "promo_code": lead["promo_code"],
             "sms_consent": lead["sms_consent"],
+            "affiliate_code": lead.get("affiliate_code", ""),
+            "affiliate_source": lead.get("affiliate_source", ""),
         },
     )
-    log_lifecycle_event(
-        lead,
-        "Promo Unlocked",
-        extra={
-            "email": email,
-            "phone": phone,
-            "promo_code": lead["promo_code"],
-            "capture_context": lead["capture_context"],
-        },
-    )
+    unlocked = bool(lead["sms_consent"])
+    if unlocked:
+        log_lifecycle_event(
+            lead,
+            "Promo Unlocked",
+            extra={
+                "email": email_for_record,
+                "phone": phone,
+                "promo_code": lead["promo_code"],
+                "capture_context": lead["capture_context"],
+                "source_tag": lead["source_tag"],
+                "affiliate_code": lead.get("affiliate_code", ""),
+                "affiliate_source": lead.get("affiliate_source", ""),
+            },
+        )
 
-    resp = make_response(jsonify({"ok": True, "unlocked": True, "promoCode": PROMO_CODE, "klaviyo": lifecycle_result["klaviyo"]}))
+    resp = make_response(jsonify({"ok": True, "unlocked": unlocked, "emailCaptured": bool(lead["email_consent"]), "smsCaptured": bool(lead["sms_consent"]), "promoCode": PROMO_CODE if unlocked else "", "klaviyo": lifecycle_result["klaviyo"]}))
     secure_cookie = request.is_secure or os.environ.get("FLASK_ENV") == "production"
-    resp.set_cookie(
-        "serenity_promo_unlocked",
-        "true",
-        max_age=86400 * 90,
-        httponly=True,
-        secure=secure_cookie,
-        samesite="Lax",
-    )
+    if unlocked:
+        resp.set_cookie(
+            "serenity_promo_unlocked",
+            "true",
+            max_age=86400 * 90,
+            httponly=True,
+            secure=secure_cookie,
+            samesite="Lax",
+        )
     return resp
 
 
@@ -555,6 +591,8 @@ def interest_capture():
             "sms_consent": record["sms_consent"],
             "quantity_intent": record["quantity_intent"],
             "promo_code": record["promo_code"],
+            "affiliate_code": record.get("affiliate_code", ""),
+            "affiliate_source": record.get("affiliate_source", ""),
         },
     )
 
@@ -695,6 +733,8 @@ def create_payment_intent():
                 "utm_campaign": normalize_text(data.get("utmCampaign"), max_length=120),
                 "utm_content": normalize_text(data.get("utmContent"), max_length=120),
                 "utm_term": normalize_text(data.get("utmTerm"), max_length=120),
+                "affiliate_code": normalize_text(data.get("affiliateCode") or data.get("affiliate_code"), max_length=120),
+                "affiliate_source": normalize_text(data.get("affiliateSource") or data.get("affiliate_source"), max_length=120),
                 "phone": normalize_phone(data.get("phone")),
             },
             # Shipping info from the form
@@ -779,6 +819,8 @@ def stripe_webhook():
             "utm_campaign": purchase_record["utm_campaign"],
             "utm_content": purchase_record["utm_content"],
             "utm_term": purchase_record["utm_term"],
+            "affiliate_code": purchase_record.get("affiliate_code", ""),
+            "affiliate_source": purchase_record.get("affiliate_source", ""),
             "email": purchase_record["email"],
             "payment_intent_id": purchase_record["payment_intent_id"],
             "cart_items": purchase_record["cart_items"],
@@ -814,6 +856,8 @@ def stripe_webhook():
             "utm_campaign": failed_record["utm_campaign"],
             "utm_content": failed_record["utm_content"],
             "utm_term": failed_record["utm_term"],
+            "affiliate_code": failed_record.get("affiliate_code", ""),
+            "affiliate_source": failed_record.get("affiliate_source", ""),
             "email": failed_record["email"],
             "payment_intent_id": failed_record["payment_intent_id"],
             "failure_stage": "stripe_webhook",

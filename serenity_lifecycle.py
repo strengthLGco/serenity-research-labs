@@ -26,6 +26,10 @@ DEFAULT_SMS_CONSENT_TEXT = (
     "Recurring availability, documentation, and offer reminders. "
     "Reply STOP to opt out."
 )
+DEFAULT_EMAIL_CONSENT_TEXT = (
+    "Email me about research-use order status, availability, documentation, "
+    "and Serenity Research Labs updates."
+)
 KLAVIYO_API_BASE = os.environ.get("KLAVIYO_API_BASE", "https://a.klaviyo.com")
 KLAVIYO_PRIVATE_API_KEY = os.environ.get("KLAVIYO_PRIVATE_API_KEY", "").strip()
 KLAVIYO_DEFAULT_LIST_ID = os.environ.get("KLAVIYO_DEFAULT_LIST_ID", "").strip()
@@ -169,20 +173,52 @@ def collect_attribution(payload: dict[str, Any], request: Any) -> dict[str, str]
         "utm_campaign": clean_utm(first_present(payload, "utmCampaign", "utm_campaign") or query_value(landing_path, "utm_campaign") or query_value(referrer, "utm_campaign")),
         "utm_content": clean_utm(first_present(payload, "utmContent", "utm_content") or query_value(landing_path, "utm_content") or query_value(referrer, "utm_content")),
         "utm_term": clean_utm(first_present(payload, "utmTerm", "utm_term") or query_value(landing_path, "utm_term") or query_value(referrer, "utm_term")),
+        "affiliate_code": clean_utm(
+            first_present(payload, "affiliateCode", "affiliate_code", "referralCode", "referral_code", "partnerCode", "partner_code")
+            or query_value(landing_path, "affiliate_code")
+            or query_value(landing_path, "aff")
+            or query_value(landing_path, "ref")
+            or query_value(referrer, "affiliate_code")
+            or query_value(referrer, "aff")
+            or query_value(referrer, "ref")
+        ),
+        "affiliate_source": clean_utm(
+            first_present(payload, "affiliateSource", "affiliate_source")
+            or query_value(landing_path, "affiliate_source")
+            or query_value(landing_path, "partner")
+            or query_value(referrer, "affiliate_source")
+            or query_value(referrer, "partner")
+        ),
     }
 
 
 def build_consent_record(payload: dict[str, Any], phone: str) -> dict[str, Any]:
-    sms_consent = truthy(payload.get("smsConsent")) and bool(phone)
-    consent_text = normalize_text(
-        payload.get("smsConsentText") or DEFAULT_SMS_CONSENT_TEXT,
+    email = normalize_email(payload.get("email"))
+    email_consent = truthy(first_present(payload, "emailConsent", "email_consent")) and bool(email)
+    email_consent_text = normalize_text(
+        first_present(payload, "emailConsentText", "email_consent_text") or DEFAULT_EMAIL_CONSENT_TEXT,
         max_length=500,
     )
+    email_consent_source = normalize_text(
+        first_present(payload, "emailConsentSource", "email_consent_source") or payload.get("source")
+    )
+    sms_consent = truthy(first_present(payload, "smsConsent", "sms_consent")) and bool(phone)
+    consent_text = normalize_text(
+        first_present(payload, "smsConsentText", "sms_consent_text") or DEFAULT_SMS_CONSENT_TEXT,
+        max_length=500,
+    )
+    sms_consent_source = normalize_text(
+        first_present(payload, "smsConsentSource", "sms_consent_source") or payload.get("source")
+    )
     return {
+        "email_consent": email_consent,
+        "email_consent_text": email_consent_text if email_consent else "",
+        "email_consent_timestamp": iso_now() if email_consent else "",
+        "email_consent_source": email_consent_source if email_consent else "",
         "sms_consent": sms_consent,
         "sms_consent_text": consent_text if sms_consent else "",
         "sms_consent_timestamp": iso_now() if sms_consent else "",
-        "sms_consent_source": normalize_text(payload.get("smsConsentSource") or payload.get("source")),
+        "sms_consent_source": sms_consent_source if sms_consent else "",
     }
 
 
@@ -246,8 +282,11 @@ def build_profile_properties(record: dict[str, Any]) -> dict[str, Any]:
         "serenity_referrer_domain": normalize_text(record.get("referrer_domain"), max_length=255),
         "serenity_last_product_context": product_context,
         "serenity_last_interest_type": normalize_text(record.get("capture_type") or record.get("interest_type"), max_length=80),
+        "serenity_email_consent": bool(record.get("email_consent")),
+        "serenity_email_consent_timestamp": normalize_text(record.get("email_consent_timestamp"), max_length=64),
         "serenity_sms_consent": bool(record.get("sms_consent")),
         "serenity_sms_consent_timestamp": normalize_text(record.get("sms_consent_timestamp"), max_length=64),
+        "serenity_source_tag": normalize_text(record.get("source_tag"), max_length=120),
         "serenity_promo_unlocked": bool(promo_code),
         "serenity_last_promo_code": promo_code,
         "serenity_capture_context": normalize_text(record.get("capture_context"), max_length=160),
@@ -259,6 +298,8 @@ def build_profile_properties(record: dict[str, Any]) -> dict[str, Any]:
         "serenity_utm_campaign": normalize_text(record.get("utm_campaign"), max_length=120),
         "serenity_utm_content": normalize_text(record.get("utm_content"), max_length=120),
         "serenity_utm_term": normalize_text(record.get("utm_term"), max_length=120),
+        "serenity_affiliate_code": normalize_text(record.get("affiliate_code"), max_length=120),
+        "serenity_affiliate_source": normalize_text(record.get("affiliate_source"), max_length=120),
     }
     if record.get("record_type"):
         properties["serenity_last_record_type"] = normalize_text(record.get("record_type"), max_length=80)
@@ -346,9 +387,9 @@ def sync_klaviyo_profile(record: dict[str, Any], extra_list_ids: list[str] | Non
     profile_id = create_or_find_klaviyo_profile(record)
 
     desired_list_ids = []
-    if KLAVIYO_DEFAULT_LIST_ID:
+    if bool(record.get("email_consent")) and normalize_email(record.get("email")) and KLAVIYO_DEFAULT_LIST_ID:
         desired_list_ids.append(KLAVIYO_DEFAULT_LIST_ID)
-    if bool(record.get("sms_consent")) and KLAVIYO_SMS_LIST_ID:
+    if bool(record.get("sms_consent")) and normalize_phone(record.get("phone")) and KLAVIYO_SMS_LIST_ID:
         desired_list_ids.append(KLAVIYO_SMS_LIST_ID)
     desired_list_ids.extend([list_id for list_id in (extra_list_ids or []) if list_id])
 

@@ -115,9 +115,9 @@ fetch('/api/age-status', { credentials: 'same-origin' })
   .catch(function() { document.body.style.overflow = 'hidden'; });
 </script>
 
-<!-- Promo Banner -->
+<!-- Compliance Banner -->
 <div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Private SMS-only 10% offer · research use only</span>
+  <span class="opacity-90">Research use only · Not for human consumption</span>
 </div>
 <!-- TopAppBar -->
 <nav class="w-full bg-white/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
@@ -153,7 +153,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         <span class="material-symbols-outlined text-xs" style="font-size:14px">verified</span> 99%+ Purity
       </span>
       <span class="bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Fast fulfillment
+        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Clear fulfillment communication
       </span>
     </div>
   </div>
@@ -167,32 +167,14 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Research Grade</span>
       <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">5mg Blend Lyophilized</span>
     </div>
-    <!-- Subscription Options -->
+    <!-- Purchase Options -->
     <div class="mb-6">
       <label class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3 block">Purchase Type</label>
-      <div class="grid grid-cols-2 gap-3" id="sub-options">
-        <div class="sub-option active border border-outline-variant/30 rounded-lg p-4 relative" data-sub="one-time" data-discount="0" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">One-Time</p>
-          <p class="text-[10px] text-outline mt-0.5">No commitment</p>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="monthly" data-discount="20" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Monthly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 30 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 20%</span>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="bi-monthly" data-discount="15" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Bi-Monthly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 60 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 15%</span>
-        </div>
-        <div class="sub-option border border-outline-variant/30 rounded-lg p-4 relative" data-sub="quarterly" data-discount="10" onclick="selectSub(this)">
-          <div class="sub-check absolute top-3 right-3 w-5 h-5 rounded-full bg-primary items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:14px">check</span></div>
-          <p class="text-sm font-semibold text-on-surface">Quarterly</p>
-          <p class="text-[10px] text-outline mt-0.5">Every 90 days</p>
-          <span class="sub-badge mt-2 text-[9px] font-bold uppercase tracking-wider bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Save 10%</span>
+      <div class="border border-primary/30 bg-primary/5 rounded-xl p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-primary mt-0.5" style="font-size:20px">check_circle</span>
+        <div>
+          <p class="text-sm font-bold text-on-surface">One-time purchase</p>
+          <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Recurring billing stays hidden until a peptide-friendly payment processor and backend renewal logic are live-tested. No fake subscription promise on this page.</p>
         </div>
       </div>
     </div>
@@ -216,11 +198,11 @@ fetch('/api/age-status', { credentials: 'same-origin' })
     <div class="flex flex-col gap-3 mt-2">
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">verified</span>
-        <span class="text-xs font-medium">COA included with every order</span>
+        <span class="text-xs font-medium">COA library/status available for review</span>
       </div>
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">lock</span>
-        <span class="text-xs font-medium">Secure checkout &middot; 256-bit SSL</span>
+        <span class="text-xs font-medium">Secure order intent capture; manual payment follow-up</span>
       </div>
       <div class="flex items-center gap-2 text-on-surface-variant">
         <span class="material-symbols-outlined text-sm text-green-600">undo</span>
@@ -282,7 +264,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
         <ul class="space-y-4 text-on-surface-variant font-light">
           <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
-            <span>Documented endocrine marker elevation observed in pituitary cell culture systems and animal model studies.</span>
+            <span>Documented endocrine marker elevation observed in pituitary cell culture systems and controlled laboratory literature.</span>
           </li>
 <li class="flex gap-4">
             <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
@@ -297,7 +279,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       </div>
       <div>
         <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Applications</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light">GHRH receptor activation studies, ghrelin receptor signaling (GHS-R1a) research, pulsatile secretion pattern analysis, dual-pathway secretagogue mechanism validation, neuroendocrine pathway investigation, and growth-factor axis modeling in laboratory and animal model systems.</p>
+        <p class="text-on-surface-variant leading-relaxed font-light">GHRH receptor activation studies, ghrelin receptor signaling (GHS-R1a) research, pulsatile secretion pattern analysis, dual-pathway secretagogue mechanism validation, neuroendocrine pathway investigation, and growth-factor axis modeling in laboratory and controlled laboratory systems.</p>
       </div>
     </div>
   </div>
@@ -405,7 +387,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       </div>
       <div class="mt-6 p-4 bg-surface-container-low rounded-lg">
         <p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Research Specifications</p>
-        <p class="text-xs text-on-surface-variant leading-relaxed">This compound is supplied for in vitro research, laboratory experimentation, and animal model studies only. Not for human consumption, human or veterinary use, or pharmaceutical application.</p>
+        <p class="text-xs text-on-surface-variant leading-relaxed">This compound is supplied for in vitro research, laboratory experimentation, and lawful in vitro laboratory research only. Not for human consumption, human or veterinary use, or pharmaceutical application.</p>
       </div>
     </div>
     <!-- Molecular Profile -->
@@ -491,7 +473,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 <section class="py-12 px-8 bg-surface-container-low border-t border-outline-variant/10">
 <div class="max-w-3xl mx-auto text-center">
   <p class="text-xs text-on-surface-variant leading-relaxed">
-    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
+    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, lawful in vitro laboratory experimentation only.
   </p>
 </div>
 </section>

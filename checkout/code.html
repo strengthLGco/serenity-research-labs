@@ -6,7 +6,6 @@
 <title>Serenity Research Labs - Checkout</title>
 <meta name="theme-color" content="#000000"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="https://js.stripe.com/v3/"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -58,8 +57,8 @@
     transform-origin: left top;
   }
 
-  /* Stripe Elements styling */
-  #payment-element { min-height: 200px; }
+  /* Inquiry-only checkout state */
+  #payment-unavailable { min-height: 200px; }
 
   /* Loading spinner */
   .spinner {
@@ -211,10 +210,10 @@ fetch('/api/age-status', { credentials: 'same-origin' })
 </script>
 
 
-<!-- Promo Banner -->
+<!-- Compliance Banner -->
 <div class="bg-sr-dark text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
   <div class="promo-shimmer absolute inset-0"></div>
-  <span class="relative z-10 opacity-90">Private SMS-only 10% offer requires opt-in before checkout</span>
+  <span class="relative z-10 opacity-90">Research use only · Not for human consumption</span>
 </div>
 
 <!-- Navigation -->
@@ -283,6 +282,10 @@ fetch('/api/age-status', { credentials: 'same-origin' })
             <label class="text-sr-text-tertiary text-sm font-medium" for="email">Email Address</label>
           </div>
           <div class="floating-label-group">
+            <input class="sr-input" id="phone" placeholder=" " type="tel" autocomplete="tel"/>
+            <label class="text-sr-text-tertiary text-sm font-medium" for="phone">Mobile Phone (optional for SMS updates)</label>
+          </div>
+          <div class="floating-label-group">
             <input class="sr-input" id="address" placeholder=" " type="text" required autocomplete="street-address"/>
             <label class="text-sr-text-tertiary text-sm font-medium" for="address">Street Address</label>
           </div>
@@ -314,18 +317,21 @@ fetch('/api/age-status', { credentials: 'same-origin' })
           <div class="flex items-center justify-between mb-5">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-accent" style="font-size:18px; font-variation-settings: 'FILL' 1;">lock</span>
-              <span class="text-[11px] font-semibold text-sr-text-tertiary tracking-wide uppercase">Secured by Stripe</span>
+              <span class="text-[11px] font-semibold text-sr-text-tertiary tracking-wide uppercase">Inquiry-only checkout</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-bold text-sr-text-tertiary bg-white px-2 py-1 rounded-md">VISA</span>
-              <span class="text-[10px] font-bold text-sr-text-tertiary bg-white px-2 py-1 rounded-md">MC</span>
-              <span class="text-[10px] font-bold text-sr-text-tertiary bg-white px-2 py-1 rounded-md">AMEX</span>
-              <span class="text-[10px] font-bold text-sr-text-tertiary bg-white px-2 py-1 rounded-md hidden sm:inline-block">APPLE PAY</span>
+              <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md">CARD ENTRY DISABLED</span>
             </div>
           </div>
 
-          <!-- Stripe Payment Element -->
-          <div id="payment-element"></div>
+          <!-- Inquiry-only payment unavailable state -->
+          <div id="payment-unavailable" class="rounded-xl bg-white border border-amber-200 p-5 text-sm text-sr-text-secondary leading-relaxed">
+            <div class="flex items-center gap-2 text-amber-700 font-semibold mb-2">
+              <span class="material-symbols-outlined text-[20px]">info</span>
+              Payment collection unavailable
+            </div>
+            <p>No card details are collected on this page while processor/category approval is pending. Submit an inquiry and the team will follow up with compliant ordering instructions once an approved payment rail is available.</p>
+          </div>
 
           <!-- Payment errors -->
           <div id="payment-errors" class="mt-4 text-sm text-red-500 font-medium hidden"></div>
@@ -333,7 +339,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
           <!-- Loading state -->
           <div id="payment-loading" class="flex items-center justify-center py-12 gap-3">
             <div class="spinner" style="border-top-color: #0a84ff; border-color: rgba(10,132,255,0.2);"></div>
-            <span class="text-sm text-sr-text-tertiary font-medium">Loading secure payment...</span>
+            <span class="text-sm text-sr-text-tertiary font-medium">Preparing inquiry-only checkout...</span>
           </div>
         </div>
       </section>
@@ -357,12 +363,24 @@ fetch('/api/age-status', { credentials: 'same-origin' })
               I acknowledge these products are strictly for <strong class="text-sr-text-primary">laboratory research use only</strong> and are not for human consumption.
             </span>
           </label>
+          <label class="flex gap-3 items-start cursor-pointer group" for="email-consent">
+            <input class="sr-checkbox" id="email-consent" type="checkbox" required/>
+            <span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
+              I agree to receive email updates about this research-use inquiry, availability, documentation, and order follow-up.
+            </span>
+          </label>
+          <label class="flex gap-3 items-start cursor-pointer group" for="sms-consent">
+            <input class="sr-checkbox" id="sms-consent" type="checkbox"/>
+            <span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
+              Optional: text me checkout/order status and availability updates. Message/data rates may apply; reply STOP to opt out.
+            </span>
+          </label>
         </div>
       </section>
 
       <!-- Submit Button -->
       <button id="submit-btn" class="w-full py-4 bg-sr-text-primary text-white font-display font-bold text-[15px] tracking-[-0.01em] hover:bg-black transition-all rounded-2xl flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed" type="submit" disabled>
-        <span id="btn-text">Complete Order</span>
+        <span id="btn-text">Submit Inquiry</span>
         <span id="btn-spinner" class="hidden"><span class="spinner"></span></span>
         <span id="btn-arrow" class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
       </button>
@@ -370,11 +388,11 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <!-- Security row -->
       <div class="flex items-center justify-center gap-4 text-sr-text-tertiary">
         <span class="material-symbols-outlined" style="font-size:16px; font-variation-settings:'FILL' 1;" data-icon="lock">lock</span>
-        <span class="text-[10px] font-medium tracking-wider uppercase">256-bit SSL</span>
+        <span class="text-[10px] font-medium tracking-wider uppercase">No card entry</span>
         <span class="text-[10px]">|</span>
-        <span class="text-[10px] font-medium tracking-wider uppercase">PCI Compliant</span>
+        <span class="text-[10px] font-medium tracking-wider uppercase">Inquiry only</span>
         <span class="text-[10px]">|</span>
-        <span class="text-[10px] font-medium tracking-wider uppercase">Secure Checkout</span>
+        <span class="text-[10px] font-medium tracking-wider uppercase">Research-use review</span>
       </div>
     </form>
 
@@ -383,9 +401,9 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <div class="success-check inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-50">
         <span class="material-symbols-outlined text-green-500" style="font-size: 40px; font-variation-settings: 'FILL' 1;">check_circle</span>
       </div>
-      <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-sr-text-primary">Order Confirmed</h2>
-      <p class="text-sr-text-secondary text-[15px] max-w-md mx-auto leading-relaxed">A confirmation email with tracking details will be sent to your inbox shortly.</p>
-      <p class="text-[11px] text-sr-text-tertiary uppercase tracking-widest font-semibold">Order ID: <span id="order-id" class="text-accent font-bold">---</span></p>
+      <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-sr-text-primary">Inquiry Prepared</h2>
+      <p class="text-sr-text-secondary text-[15px] max-w-md mx-auto leading-relaxed">Your inquiry is ready. Use the email draft that opened to contact Serenity Research Labs; no payment has been collected.</p>
+      <p class="text-[11px] text-sr-text-tertiary uppercase tracking-widest font-semibold">Inquiry Ref: <span id="order-id" class="text-accent font-bold">---</span></p>
       <a href="../products_page/code.html" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all">
         Continue Shopping <span class="material-symbols-outlined text-sm">arrow_forward</span>
       </a>
@@ -438,7 +456,7 @@ fetch('/api/age-status', { credentials: 'same-origin' })
       <div class="space-y-4 px-2">
         <div class="flex gap-3 items-center">
           <span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="lock">lock</span>
-          <p class="text-[12px] text-sr-text-secondary leading-relaxed">End-to-end encrypted via Stripe Secure</p>
+          <p class="text-[12px] text-sr-text-secondary leading-relaxed">Payments disabled pending approved processor/category evidence.</p>
         </div>
         <div class="flex gap-3 items-center">
           <span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="verified_user">verified_user</span>
@@ -538,8 +556,8 @@ let subtotal = 0;
 let shipping = 0;
 let discountAmount = 0;
 let total = 0;
-let checkoutMode = "loading";
-let manualCheckoutMessage = "Capture preorder/checkout intent, then follow up manually with compliant invoice/payment instructions.";
+let checkoutMode = "inquiry";
+let manualCheckoutMessage = "No card details are collected while processor/category approval is pending. Serenity will follow up with compliant ordering instructions once an approved payment rail is available.";
 
 function escapeHtml(str) {
   const div = document.createElement('div');
@@ -645,19 +663,8 @@ function initializePromoUnlock() {
   lockPromoField();
 }
 
-async function rebuildPaymentIntent() {
-  if (!cart.length) return;
-  const loading = document.getElementById("payment-loading");
-  const submit = document.getElementById("submit-btn");
-  if (paymentElement) {
-    try { paymentElement.unmount(); } catch (e) {}
-  }
-  if (loading) {
-    loading.classList.remove("hidden");
-    loading.innerHTML = `<div class="text-center py-8"><div class="spinner mx-auto mb-3"></div><p class="text-sm text-sr-text-secondary font-medium">Updating secure checkout...</p></div>`;
-  }
-  if (submit) submit.disabled = true;
-  await initStripe();
+async function renderCheckoutPaymentState() {
+  renderInquiryOnlyPaymentState();
 }
 
 async function applyPromo() {
@@ -676,7 +683,7 @@ async function applyPromo() {
     promoApplied = true;
     lockPromoField("SERENITY10 applied — 10% off!");
     updateTotals();
-    await rebuildPaymentIntent();
+    renderCheckoutPaymentState();
   } else {
     status.textContent = "Invalid promo code";
     status.className = "text-[11px] mt-2 font-semibold text-red-500";
@@ -690,7 +697,7 @@ window.addEventListener("serenity:promo-unlocked", async () => {
   promoApplied = true;
   lockPromoField("Private SMS offer unlocked — 10% off applied.");
   updateTotals();
-  await rebuildPaymentIntent();
+  renderCheckoutPaymentState();
 });
 
 
@@ -702,10 +709,17 @@ function getCheckoutLifecyclePayload() {
   return {
     name: document.getElementById("name")?.value.trim() || "",
     email: document.getElementById("email")?.value.trim().toLowerCase() || "",
+    phone: document.getElementById("phone")?.value.trim() || "",
     address: document.getElementById("address")?.value.trim() || "",
     city: document.getElementById("city")?.value.trim() || "",
     state: document.getElementById("state")?.value.trim() || "",
     zip: document.getElementById("zip")?.value.trim() || "",
+    emailConsent: document.getElementById("email-consent")?.checked || false,
+    emailConsentText: "I agree to receive email updates about this research-use inquiry, availability, documentation, and order follow-up.",
+    emailConsentSource: "checkout_form",
+    smsConsent: document.getElementById("sms-consent")?.checked || false,
+    smsConsentText: "Text me checkout/order status and availability updates. Message/data rates may apply; reply STOP to opt out.",
+    smsConsentSource: "checkout_form",
     promoCode: promoCode,
     cartItems: normalizedCart,
     cartValue: subtotal,
@@ -726,127 +740,46 @@ async function trackCheckoutLifecycle(eventName, extra = {}) {
 }
 
 // =============================================================================
-// STRIPE INTEGRATION
+// INQUIRY-ONLY CHECKOUT STATE
 // =============================================================================
-let stripe, elements, paymentElement;
-
-async function initStripe() {
-  try {
-    const response = await fetch("/api/config");
-    const config = await response.json();
-    checkoutMode = config.paymentProvider || "manual";
-    manualCheckoutMessage = config.manualPaymentInstructions || manualCheckoutMessage;
-
-    if (checkoutMode !== "stripe") {
-      const loading = document.getElementById("payment-loading");
-      loading.classList.remove("hidden");
-      loading.innerHTML = `
-        <div class="text-left py-4 space-y-3">
-          <div class="flex items-center gap-2 text-amber-600 font-semibold text-sm">
-            <span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
-            Checkout intent capture active
-          </div>
-          <p class="text-xs text-sr-text-secondary leading-relaxed">${escapeHtml(config.paymentProviderStatus || "Payments are intentionally disabled until processor approval.")}</p>
-          <p class="text-xs text-sr-text-secondary leading-relaxed">${escapeHtml(manualCheckoutMessage)}</p>
-        </div>
-      `;
-      document.getElementById("submit-btn").disabled = cart.length === 0;
-      document.getElementById("btn-text").textContent = "Submit Preorder Intent";
-      return;
-    }
-
-    const { publishableKey } = config;
-    if (!publishableKey) {
-      showError("Stripe checkout selected but publishable key is not configured.");
-      return;
-    }
-    stripe = Stripe(publishableKey);
-
-    const intentResponse = await fetch("/api/create-payment-intent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        items: cart.map(item => ({ id: item.id, quantity: item.qty, name: item.name, price: item.price, subscription: item.subscription || "one-time" })),
-        ...getCheckoutLifecyclePayload(),
-      }),
-    });
-
-    const intentData = await intentResponse.json();
-
-    if (intentData.error) {
-      showError(intentData.error);
-      return;
-    }
-
-    elements = stripe.elements({
-      clientSecret: intentData.clientSecret,
-      appearance: {
-        theme: "stripe",
-        variables: {
-          colorPrimary: "#0a84ff",
-          colorBackground: "#ffffff",
-          colorText: "#1d1d1f",
-          colorDanger: "#ff3b30",
-          fontFamily: "Inter, system-ui, sans-serif",
-          spacingUnit: "4px",
-          borderRadius: "12px",
-        },
-        rules: {
-          ".Input": {
-            border: "1.5px solid rgba(0,0,0,0.08)",
-            boxShadow: "none",
-            backgroundColor: "#ffffff",
-          },
-          ".Input:focus": {
-            border: "1.5px solid #0a84ff",
-            boxShadow: "0 0 0 3px rgba(10,132,255,0.1)",
-          },
-          ".Label": {
-            fontWeight: "500",
-            fontSize: "13px",
-            color: "#6e6e73",
-          },
-        },
-      },
-    });
-
-    paymentElement = elements.create("payment", {
-      layout: {
-        type: "tabs",
-        defaultCollapsed: false,
-      },
-      wallets: {
-        applePay: "auto",
-        googlePay: "auto",
-      },
-    });
-
-    paymentElement.mount("#payment-element");
-
-    paymentElement.on("ready", () => {
-      document.getElementById("payment-loading").classList.add("hidden");
-      document.getElementById("submit-btn").disabled = false;
-    });
-
-    paymentElement.on("change", (event) => {
-      if (event.error) {
-        showError(event.error.message);
-      } else {
-        hideError();
-      }
-    });
-
-  } catch (err) {
-    console.error("Stripe init error:", err);
-    document.getElementById("payment-loading").innerHTML = `
-      <div class="text-center py-8 space-y-3">
-        <span class="material-symbols-outlined text-amber-500" style="font-size:32px;">warning</span>
-        <p class="text-sm text-sr-text-secondary font-medium">Payment system loading...</p>
-        <p class="text-xs text-sr-text-tertiary">Make sure the server is running (python server.py)</p>
-        <button onclick="initStripe()" class="text-xs text-accent font-semibold hover:underline">Retry</button>
-      </div>
-    `;
+function renderInquiryOnlyPaymentState() {
+  checkoutMode = "inquiry";
+  const loading = document.getElementById("payment-loading");
+  const submit = document.getElementById("submit-btn");
+  if (loading) {
+    loading.classList.add("hidden");
+    loading.innerHTML = "";
   }
+  if (submit) {
+    submit.disabled = cart.length === 0;
+    document.getElementById("btn-text").textContent = "Submit Inquiry";
+  }
+}
+
+function buildInquiryEmail() {
+  const payload = getCheckoutLifecyclePayload();
+  const itemLines = payload.cartItems.map(item => `- ${item.name || item.id} x${item.quantity || 1} ($${Number(item.price || 0).toFixed(2)})`).join("%0D%0A");
+  const subject = encodeURIComponent("Serenity Research Labs inquiry-only checkout");
+  const body = encodeURIComponent([
+    "Payment collection is currently unavailable on the website. Please follow up with compliant ordering instructions once an approved payment rail is available.",
+    "",
+    `Name: ${payload.name}`,
+    `Email: ${payload.email}`,
+    `Phone: ${payload.phone || "not provided"}`,
+    `Address: ${payload.address}, ${payload.city}, ${payload.state} ${payload.zip}`,
+    `Email consent: ${payload.emailConsent ? "yes" : "no"}`,
+    `SMS consent: ${payload.smsConsent ? "yes" : "no"}`,
+    "",
+    "Requested research-use items:",
+    decodeURIComponent(itemLines),
+    "",
+    `Subtotal: $${subtotal.toFixed(2)}`,
+    `Shipping estimate: $${shipping.toFixed(2)}`,
+    `Total estimate: $${total.toFixed(2)}`,
+    "",
+    "I acknowledge these products are strictly for laboratory research use only and not for human consumption.",
+  ].join("\n"));
+  return `mailto:support@serenityresearchlabs.com?subject=${subject}&body=${body}`;
 }
 
 // =============================================================================
@@ -860,8 +793,14 @@ document.getElementById("payment-form").addEventListener("submit", async (e) => 
     return;
   }
 
+  if (!document.getElementById("email-consent").checked) {
+    showError("Email consent is required so Serenity can follow up on this inquiry.");
+    return;
+  }
+
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
   const address = document.getElementById("address").value.trim();
 
   if (!name || !email || !address) {
@@ -869,64 +808,18 @@ document.getElementById("payment-form").addEventListener("submit", async (e) => 
     return;
   }
 
-  setLoading(true);
-
-  if (checkoutMode !== "stripe") {
-    const payload = getCheckoutLifecyclePayload();
-    const response = await fetch("/api/create-payment-intent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...payload,
-        items: cart.map(item => ({ id: item.id, quantity: item.qty, name: item.name, price: item.price, subscription: item.subscription || "one-time" })),
-      }),
-    });
-    const result = await response.json();
-    if (!response.ok || result.error) {
-      showError(result.error || "Could not capture checkout intent.");
-      setLoading(false);
-      return;
-    }
-    await trackCheckoutLifecycle("Started Checkout", { orderId: result.orderId, captureContext: "manual_checkout" });
-    showSuccess(result.orderId || "manual-checkout");
-    document.getElementById("success-message").querySelector("p").textContent = result.message || manualCheckoutMessage;
-    localStorage.removeItem("serenity_cart");
+  if (document.getElementById("sms-consent").checked && !phone) {
+    showError("Add a mobile number or uncheck SMS updates.");
     return;
   }
 
-  await trackCheckoutLifecycle("Started Checkout");
+  setLoading(true);
 
-  const { error, paymentIntent } = await stripe.confirmPayment({
-    elements,
-    confirmParams: {
-      return_url: window.location.origin + "/checkout/code.html?success=true",
-      receipt_email: email,
-      shipping: {
-        name: name,
-        address: {
-          line1: address,
-          city: document.getElementById("city").value.trim(),
-          state: document.getElementById("state").value.trim(),
-          postal_code: document.getElementById("zip").value.trim(),
-          country: "US",
-        },
-      },
-    },
-    redirect: "if_required",
-  });
-
-  if (error) {
-    await trackCheckoutLifecycle("Order Failed", {
-      paymentIntentId: paymentIntent?.id || "",
-      failureStage: "confirm_payment",
-      failureReason: error.message || "Unknown Stripe confirmation error",
-    });
-    showError(error.message);
-    setLoading(false);
-  } else if (paymentIntent && paymentIntent.status === "succeeded") {
-    await trackCheckoutLifecycle("Purchase Completed", { paymentIntentId: paymentIntent.id });
-    showSuccess(paymentIntent.id);
-  }
+  await trackCheckoutLifecycle("Started Checkout", { captureContext: "checkout_submit" });
+  await trackCheckoutLifecycle("Checkout Inquiry Prepared", { captureContext: "inquiry_only_no_payment" });
+  window.location.href = buildInquiryEmail();
+  showSuccess(`inquiry-${Date.now().toString(36)}`);
+  localStorage.removeItem("serenity_cart");
 });
 
 // =============================================================================
@@ -958,28 +851,23 @@ function setLoading(isLoading) {
     arrow.classList.add("hidden");
   } else {
     btn.disabled = false;
-    text.textContent = "Complete Order";
+    text.textContent = "Submit Inquiry";
     spinner.classList.add("hidden");
     arrow.classList.remove("hidden");
   }
 }
 
-function showSuccess(paymentIntentId) {
+function showSuccess(inquiryRef) {
   document.getElementById("payment-form").classList.add("hidden");
   const success = document.getElementById("success-message");
   success.classList.remove("hidden");
   success.classList.add("fade-in");
-  document.getElementById("order-id").textContent = paymentIntentId.slice(-8).toUpperCase();
+  document.getElementById("order-id").textContent = inquiryRef.slice(-8).toUpperCase();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function checkRedirectResult() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("success") === "true" && params.get("payment_intent")) {
-    const piId = params.get("payment_intent");
-    await trackCheckoutLifecycle("Purchase Completed", { paymentIntentId: piId, captureContext: "checkout_redirect_success" });
-    showSuccess(piId);
-  }
+  // No payment redirect handling in inquiry-only mode.
 }
 
 // =============================================================================
@@ -1009,7 +897,7 @@ function closeMobileMenu() {
 initializePromoUnlock();
 renderCart();
 checkRedirectResult();
-initStripe();
+renderInquiryOnlyPaymentState();
 </script>
 <script src="../js/cart.js"></script>
 
