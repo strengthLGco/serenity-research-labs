@@ -569,6 +569,7 @@ let shipping = 0;
 let discountAmount = 0;
 let total = 0;
 let checkoutMode = "inquiry";
+let checkoutConfig = null;
 let manualCheckoutMessage = "No card details are collected while processor/category approval is pending. Serenity will follow up with compliant ordering instructions once an approved payment rail is available.";
 
 function escapeHtml(str) {
@@ -676,6 +677,25 @@ function initializePromoUnlock() {
 }
 
 async function renderCheckoutPaymentState() {
+  try {
+    const response = await fetch("/api/config");
+    checkoutConfig = response.ok ? await response.json() : null;
+  } catch (error) {
+    checkoutConfig = null;
+  }
+
+  if (
+    checkoutConfig &&
+    checkoutConfig.paymentProvider === "paypal" &&
+    checkoutConfig.paypal &&
+    checkoutConfig.paypal.environment === "sandbox" &&
+    checkoutConfig.paypal.clientIdSet &&
+    checkoutConfig.paypal.checkoutEndpoint
+  ) {
+    renderPayPalSandboxPaymentState();
+    return;
+  }
+
   renderInquiryOnlyPaymentState();
 }
 
@@ -768,6 +788,42 @@ function renderInquiryOnlyPaymentState() {
   }
 }
 
+function renderPayPalSandboxPaymentState() {
+  checkoutMode = "paypal-sandbox";
+  const loading = document.getElementById("payment-loading");
+  const submit = document.getElementById("submit-btn");
+  if (loading) {
+    loading.classList.remove("hidden");
+    loading.innerHTML = `
+      <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[12px] leading-relaxed text-amber-800">
+        PayPal sandbox checkout is enabled for QA only. No live money. Purchase tracking fires only after PayPal webhook confirms capture.
+      </div>
+    `;
+  }
+  if (submit) {
+    submit.disabled = cart.length === 0;
+    document.getElementById("btn-text").textContent = "Continue to PayPal Sandbox";
+  }
+}
+
+function buildServerCheckoutItems() {
+  return cart.map(item => ({ id: item.id, quantity: parseInt(item.qty, 10) || 1 }));
+}
+
+async function startPayPalSandboxCheckout() {
+  const payload = getCheckoutLifecyclePayload();
+  const response = await fetch("/api/create-paypal-order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...payload, items: buildServerCheckoutItems() }),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.approvalUrl) {
+    throw new Error(result.error || "PayPal sandbox checkout could not be created.");
+  }
+  window.location.href = result.approvalUrl;
+}
+
 function buildInquiryEmail() {
   const payload = getCheckoutLifecyclePayload();
   const itemLines = payload.cartItems.map(item => `- ${item.name || item.id} x${item.quantity || 1} ($${Number(item.price || 0).toFixed(2)})`).join("%0D%0A");
@@ -827,11 +883,20 @@ document.getElementById("payment-form").addEventListener("submit", async (e) => 
 
   setLoading(true);
 
-  await trackCheckoutLifecycle("Started Checkout", { captureContext: "checkout_submit" });
-  await trackCheckoutLifecycle("Checkout Inquiry Prepared", { captureContext: "inquiry_only_no_payment" });
-  window.location.href = buildInquiryEmail();
-  showSuccess(`inquiry-${Date.now().toString(36)}`);
-  localStorage.removeItem("serenity_cart");
+  try {
+    await trackCheckoutLifecycle("Started Checkout", { captureContext: "checkout_submit" });
+    if (checkoutMode === "paypal-sandbox") {
+      await startPayPalSandboxCheckout();
+      return;
+    }
+    await trackCheckoutLifecycle("Checkout Inquiry Prepared", { captureContext: "inquiry_only_no_payment" });
+    window.location.href = buildInquiryEmail();
+    showSuccess(`inquiry-${Date.now().toString(36)}`);
+    localStorage.removeItem("serenity_cart");
+  } catch (error) {
+    setLoading(false);
+    showError(error.message || "Checkout could not be started.");
+  }
 });
 
 // =============================================================================
@@ -909,7 +974,7 @@ function closeMobileMenu() {
 initializePromoUnlock();
 renderCart();
 checkRedirectResult();
-renderInquiryOnlyPaymentState();
+renderCheckoutPaymentState();
 </script>
 <script src="../js/cart.js"></script>
 

@@ -16,6 +16,9 @@ from __future__ import annotations
 import os
 import json
 import uuid
+import base64
+import urllib.error
+import urllib.request
 from flask import Flask, send_from_directory, request, jsonify, redirect, make_response
 
 from serenity_lifecycle import (
@@ -35,6 +38,7 @@ from serenity_lifecycle import (
     normalize_phone,
     normalize_phone_e164ish,
     normalize_text,
+    query_value,
     SERENITY_BRAND_PROFILE,
     sync_record_and_event,
     truthy,
@@ -63,9 +67,15 @@ MANUAL_PAYMENT_INSTRUCTIONS = os.environ.get(
     "MANUAL_PAYMENT_INSTRUCTIONS",
     "Capture preorder/checkout intent, then follow up manually with compliant invoice/payment instructions.",
 ).strip()
-stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "sk_test_REPLACE_WITH_YOUR_SECRET_KEY")
+stripe.api_key = os.environ.get("STRIPE_SECRET_KEY", "sk_tes..._KEY")
 STRIPE_PUBLISHABLE_KEY = os.environ.get("STRIPE_PUBLISHABLE_KEY", "pk_test_REPLACE_WITH_YOUR_PUBLISHABLE_KEY")
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "whsec_REPLACE_WITH_YOUR_WEBHOOK_SECRET")
+PAYPAL_ENV = os.environ.get("PAYPAL_ENV", "sandbox").strip().lower() or "sandbox"
+PAYPAL_CLIENT_ID = os.environ.get("PAYPAL_CLIENT_ID", "").strip()
+PAYPAL_CLIENT_SECRET = os.environ.get("PAYPAL_CLIENT_SECRET", "").strip()
+PAYPAL_WEBHOOK_ID = os.environ.get("PAYPAL_WEBHOOK_ID", "").strip()
+PAYPAL_LIVE_ENABLED = truthy(os.environ.get("PAYPAL_LIVE_ENABLED"))
+META_EVENT_MAP_ENABLED = truthy(os.environ.get("META_EVENT_MAP_ENABLED"))
 
 # Your domain — update this when you deploy
 YOUR_DOMAIN = os.environ.get("DOMAIN", "http://localhost:8080")
@@ -100,6 +110,28 @@ PRODUCT_CATALOG = {
 def get_product_catalog() -> dict:
     """Return a copy of the checkout product catalog without exposing secrets."""
     return {key: value.copy() for key, value in PRODUCT_CATALOG.items()}
+
+
+def get_paypal_api_base() -> str:
+    """Return the PayPal API base. Live stays approval-gated elsewhere."""
+    if PAYPAL_ENV == "live":
+        return "https://api-m.paypal.com"
+    return "https://api-m.sandbox.paypal.com"
+
+
+def get_paypal_checkout_base() -> str:
+    if PAYPAL_ENV == "live":
+        return "https://www.paypal.com"
+    return "https://www.sandbox.paypal.com"
+
+
+def paypal_credentials_configured() -> bool:
+    return not any(is_placeholder_secret(value) for value in (PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET))
+
+
+def paypal_live_checkout_allowed() -> bool:
+    return PAYPAL_ENV == "sandbox" or PAYPAL_LIVE_ENABLED
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
@@ -167,6 +199,178 @@ def extract_checkout_identity(data: dict) -> dict:
 
 def is_placeholder_secret(value: str) -> bool:
     return not value or "REPLACE" in value or value.endswith("_your_key_here")
+
+
+def calculate_checkout_totals(data: dict) -> dict:
+    """Calculate checkout totals server-side from PRODUCT_CATALOG."""
+    products = get_product_catalog()
+    items = data.get("items", [])
+    total = 0
+    line_items_description = []
+    cart_items = []
+
+    for item in items:
+        product_id = item.get("id")
+        quantity = int(item.get("quantity", 1) or 1)
+        if quantity < 1:
+            return {"error": "Quantity must be at least 1."}
+        if product_id not in products:
+            return {"error": f"Unknown product: {product_id}"}
+        product = products[product_id]
+        total += product["price"] * quantity
+        line_items_description.append(f"{product['name']} x{quantity}")
+        cart_items.append({"id": product_id, "name": product["name"], "price": round(product["price"] / 100, 2), "quantity": quantity})
+
+    if total == 0:
+        return {"error": "Cart is empty"}
+
+    promo_code = str(data.get("promoCode", "")).strip().upper()
+    discount = 0
+    if promo_code == PROMO_CODE:
+        if request.cookies.get("serenity_promo_unlocked") != "true":
+            return {"error": "SERENITY10 requires SMS opt-in before checkout.", "status": 403}
+        discount = int(total * PROMO_DISCOUNT_PERCENT / 100)
+        total -= discount
+
+    shipping = 799
+    total += shipping
+    if total < 50:
+        return {"error": "Order total too low"}
+
+    frontend_cart_items = compact_cart_items(data.get("cartItems"))
+    return {
+        "total": total,
+        "discount": discount,
+        "shipping": shipping,
+        "promo_code": promo_code,
+        "line_items_description": line_items_description,
+        "cart_items": frontend_cart_items or compact_cart_items(cart_items),
+        "subtotal": total - shipping + discount,
+    }
+
+
+def get_paypal_access_token() -> str:
+    credentials = f"{PAYPAL_CLIENT_ID}:{PAYPAL_CLIENT_SECRET}".encode("utf-8")
+    auth = base64.b64encode(credentials).decode("ascii")
+    req = urllib.request.Request(
+        f"{get_paypal_api_base()}/v1/oauth2/token",
+        data=b"grant_type=client_credentials",
+        headers={"Authorization": f"Basic {auth}", "Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    return payload["access_token"]
+
+
+def paypal_api_request(method: str, path: str, payload: dict | None = None) -> dict:
+    token = get_paypal_access_token()
+    body = json.dumps(payload or {}).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(
+        f"{get_paypal_api_base()}{path}",
+        data=body,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method=method,
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as response:
+            raw = response.read().decode("utf-8")
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"PayPal API error {exc.code}: {raw[:500]}") from exc
+
+
+def verify_paypal_webhook(headers: dict, payload: dict) -> bool:
+    if not PAYPAL_WEBHOOK_ID or is_placeholder_secret(PAYPAL_WEBHOOK_ID):
+        return False
+    verification_payload = {
+        "auth_algo": headers.get("Paypal-Auth-Algo") or headers.get("PAYPAL-AUTH-ALGO", ""),
+        "cert_url": headers.get("Paypal-Cert-Url") or headers.get("PAYPAL-CERT-URL", ""),
+        "transmission_id": headers.get("Paypal-Transmission-Id") or headers.get("PAYPAL-TRANSMISSION-ID", ""),
+        "transmission_sig": headers.get("Paypal-Transmission-Sig") or headers.get("PAYPAL-TRANSMISSION-SIG", ""),
+        "transmission_time": headers.get("Paypal-Transmission-Time") or headers.get("PAYPAL-TRANSMISSION-TIME", ""),
+        "webhook_id": PAYPAL_WEBHOOK_ID,
+        "webhook_event": payload,
+    }
+    result = paypal_api_request("POST", "/v1/notifications/verify-webhook-signature", verification_payload)
+    return result.get("verification_status") == "SUCCESS"
+
+
+def extract_paypal_custom_data(resource: dict) -> dict:
+    raw = resource.get("custom_id") or "{}"
+    try:
+        parsed = json.loads(raw)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def find_paypal_checkout_event(order_id: str) -> dict:
+    if not order_id:
+        return {}
+    for event in reversed(read_jsonl_tail(EVENTS_FILE, limit=1000)):
+        if event.get("paypal_order_id") == order_id:
+            return event
+    return {}
+
+
+def build_paypal_capture_event_record(resource: dict) -> dict:
+    custom = extract_paypal_custom_data(resource)
+    amount = resource.get("amount") or {}
+    related_ids = (resource.get("supplementary_data") or {}).get("related_ids") or {}
+    order_id = normalize_text(related_ids.get("order_id") or custom.get("paypal_order_id"), max_length=120)
+    checkout_event = find_paypal_checkout_event(order_id)
+    merged = {**checkout_event, **custom}
+    total = float(amount.get("value") or checkout_event.get("total") or 0)
+    cart_items = compact_cart_items(merged.get("cart_items"))
+    primary = cart_items[0] if cart_items else {}
+    return {
+        "record_type": "checkout_event",
+        "created_at": iso_now(),
+        "email": normalize_email(merged.get("email")),
+        "phone": normalize_phone_e164ish(merged.get("phone")),
+        "capture_context": "paypal_webhook",
+        "product_context": normalize_text(primary.get("id"), max_length=160),
+        "product_name": normalize_text(primary.get("name"), max_length=160),
+        "cart_items": cart_items,
+        "total": total,
+        "subtotal": float(merged.get("subtotal") or 0),
+        "shipping": float(merged.get("shipping") or 0),
+        "discount": float(merged.get("discount") or 0),
+        "payment_provider": "paypal",
+        "payment_environment": PAYPAL_ENV,
+        "paypal_capture_id": normalize_text(resource.get("id"), max_length=120),
+        "paypal_order_id": order_id,
+        "purchase_confirmation_source": "paypal_webhook",
+        "source": normalize_text(merged.get("source") or "/checkout/code.html", max_length=255),
+        "landing_path": normalize_text(merged.get("landing_path") or "/checkout/code.html", max_length=500),
+        "page_title": normalize_text(merged.get("page_title") or "Checkout", max_length=200),
+        "referrer": normalize_text(merged.get("referrer"), max_length=500),
+        "referrer_domain": normalize_text(merged.get("referrer_domain"), max_length=255),
+        "utm_source": normalize_text(merged.get("utm_source"), max_length=120),
+        "utm_medium": normalize_text(merged.get("utm_medium"), max_length=120),
+        "utm_campaign": normalize_text(merged.get("utm_campaign"), max_length=120),
+        "utm_content": normalize_text(merged.get("utm_content"), max_length=120),
+        "utm_term": normalize_text(merged.get("utm_term"), max_length=120),
+        "affiliate_code": normalize_text(merged.get("affiliate_code"), max_length=120),
+        "affiliate_source": normalize_text(merged.get("affiliate_source"), max_length=120),
+        "ip": "paypal_webhook",
+        "user_agent": "paypal_webhook",
+    }
+
+
+def build_meta_event_map() -> dict:
+    return {
+        "enabled": META_EVENT_MAP_ENABLED,
+        "dispatchMode": "server_dispatch_ready" if META_EVENT_MAP_ENABLED else "disabled_review_only",
+        "approvalRequired": True,
+        "note": "No Meta events are sent unless META_EVENT_MAP_ENABLED=true after QA and Joshua approval.",
+        "events": {
+            "Started Checkout": {"metaEventName": "InitiateCheckout", "sendToMeta": META_EVENT_MAP_ENABLED, "source": "checkout_start"},
+            "Purchase Completed": {"metaEventName": "Purchase", "sendToMeta": META_EVENT_MAP_ENABLED, "confirmationRequired": "paypal_webhook"},
+        },
+    }
 
 
 def read_jsonl_tail(path: str, limit: int = 250) -> list[dict]:
@@ -361,10 +565,17 @@ def readiness():
             "stripe_secret_key_set": not is_placeholder_secret(stripe.api_key),
             "stripe_publishable_key_set": not is_placeholder_secret(STRIPE_PUBLISHABLE_KEY),
             "stripe_webhook_secret_set": not is_placeholder_secret(STRIPE_WEBHOOK_SECRET),
-            "checkout_endpoint": "/api/create-payment-intent" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected",
-            "webhook_endpoint": "/api/webhook" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected",
-            "recommended_checkout_mode": "preorder_capture_then_manual_followup" if PAYMENT_PROVIDER != "stripe" else "stripe_payment_intent",
+            "paypal_required": PAYMENT_PROVIDER == "paypal",
+            "paypal_environment": PAYPAL_ENV,
+            "paypal_sandbox_only_until_approval": not PAYPAL_LIVE_ENABLED,
+            "paypal_client_id_set": bool(PAYPAL_CLIENT_ID) and not is_placeholder_secret(PAYPAL_CLIENT_ID),
+            "paypal_client_secret_set": bool(PAYPAL_CLIENT_SECRET) and not is_placeholder_secret(PAYPAL_CLIENT_SECRET),
+            "paypal_webhook_id_set": bool(PAYPAL_WEBHOOK_ID) and not is_placeholder_secret(PAYPAL_WEBHOOK_ID),
+            "checkout_endpoint": "/api/create-paypal-order" if PAYMENT_PROVIDER == "paypal" else ("/api/create-payment-intent" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected"),
+            "webhook_endpoint": "/api/paypal/webhook" if PAYMENT_PROVIDER == "paypal" else ("/api/webhook" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected"),
+            "recommended_checkout_mode": "paypal_sandbox_checkout" if PAYMENT_PROVIDER == "paypal" and PAYPAL_ENV == "sandbox" else ("preorder_capture_then_manual_followup" if PAYMENT_PROVIDER != "stripe" else "stripe_payment_intent"),
         },
+        "meta_event_map": build_meta_event_map(),
         "capture": {
             "lead_capture_endpoint": "/api/lead-capture",
             "interest_capture_endpoint": "/api/interest-capture",
@@ -613,7 +824,156 @@ def get_config():
         "paymentProviderStatus": PAYMENT_PROVIDER_STATUS,
         "manualPaymentInstructions": MANUAL_PAYMENT_INSTRUCTIONS,
         "publishableKey": STRIPE_PUBLISHABLE_KEY if PAYMENT_PROVIDER == "stripe" else "",
+        "paypal": {
+            "environment": PAYPAL_ENV,
+            "clientIdSet": bool(PAYPAL_CLIENT_ID) and not is_placeholder_secret(PAYPAL_CLIENT_ID),
+            "checkoutEndpoint": "/api/create-paypal-order" if PAYMENT_PROVIDER == "paypal" else "",
+            "sandboxOnlyUntilApproval": not PAYPAL_LIVE_ENABLED,
+        },
+        "metaEventMap": build_meta_event_map(),
     })
+
+
+@app.route("/api/meta-event-map", methods=["GET"])
+def meta_event_map():
+    """Review-only Meta event mapping. Does not dispatch to Meta by default."""
+    return jsonify(build_meta_event_map())
+
+
+@app.route("/api/create-paypal-order", methods=["POST"])
+def create_paypal_order():
+    """Create a PayPal sandbox Checkout order; live mode is disabled until explicit approval."""
+    if PAYMENT_PROVIDER != "paypal":
+        return jsonify({"error": "PayPal checkout is not the selected payment provider."}), 409
+    if not paypal_live_checkout_allowed():
+        return jsonify({"error": "Live PayPal checkout is disabled until QA is complete and Joshua explicitly approves live money."}), 403
+    if not paypal_credentials_configured():
+        return jsonify({"error": "PayPal sandbox credentials are not configured."}), 503
+
+    data = request.get_json(silent=True) or {}
+    totals = calculate_checkout_totals(data)
+    if "error" in totals:
+        return jsonify({"error": totals["error"]}), totals.get("status", 400)
+
+    custom_data = {
+        "email": normalize_email(data.get("email")),
+        "phone": normalize_phone(data.get("phone")),
+        "cart_items": totals["cart_items"],
+        "subtotal": round(totals["subtotal"] / 100, 2),
+        "shipping": round(totals["shipping"] / 100, 2),
+        "discount": round(totals["discount"] / 100, 2),
+        "source": normalize_text(data.get("source"), max_length=255),
+        "landing_path": normalize_text(data.get("landingPath"), max_length=500),
+        "page_title": normalize_text(data.get("pageTitle"), max_length=200),
+        "referrer": normalize_text(data.get("referrer"), max_length=500),
+        "referrer_domain": normalize_text(data.get("referrerDomain"), max_length=255),
+        "utm_source": normalize_text(data.get("utmSource") or query_value(data.get("landingPath", ""), "utm_source"), max_length=120),
+        "utm_medium": normalize_text(data.get("utmMedium") or query_value(data.get("landingPath", ""), "utm_medium"), max_length=120),
+        "utm_campaign": normalize_text(data.get("utmCampaign") or query_value(data.get("landingPath", ""), "utm_campaign"), max_length=120),
+        "utm_content": normalize_text(data.get("utmContent") or query_value(data.get("landingPath", ""), "utm_content"), max_length=120),
+        "utm_term": normalize_text(data.get("utmTerm") or query_value(data.get("landingPath", ""), "utm_term"), max_length=120),
+        "affiliate_code": normalize_text(data.get("affiliateCode") or data.get("affiliate_code"), max_length=120),
+        "affiliate_source": normalize_text(data.get("affiliateSource") or data.get("affiliate_source"), max_length=120),
+    }
+    paypal_reference_id = f"sr_{uuid.uuid4().hex[:24]}"
+    order_payload = {
+        "intent": "CAPTURE",
+        "purchase_units": [{
+            "description": "Serenity Research Labs research-use checkout",
+            "custom_id": paypal_reference_id,
+            "amount": {
+                "currency_code": "USD",
+                "value": f"{totals['total'] / 100:.2f}",
+                "breakdown": {
+                    "item_total": {"currency_code": "USD", "value": f"{totals['subtotal'] / 100:.2f}"},
+                    "shipping": {"currency_code": "USD", "value": f"{totals['shipping'] / 100:.2f}"},
+                    "discount": {"currency_code": "USD", "value": f"{totals['discount'] / 100:.2f}"},
+                },
+            },
+        }],
+        "application_context": {
+            "brand_name": "Serenity Research Labs",
+            "landing_page": "NO_PREFERENCE",
+            "user_action": "PAY_NOW",
+            "return_url": f"{YOUR_DOMAIN}/checkout/success.html",
+            "cancel_url": f"{YOUR_DOMAIN}/checkout/code.html?paypal_cancelled=1",
+        },
+    }
+
+    try:
+        order = paypal_api_request("POST", "/v2/checkout/orders", order_payload)
+    except Exception as exc:
+        return jsonify({"error": str(exc)}), 502
+
+    order_id = order.get("id", "")
+    approval_url = next((link.get("href") for link in order.get("links", []) if link.get("rel") == "approve"), "")
+    checkout_record = build_checkout_record(
+        {
+            **data,
+            "cartValue": round(totals["subtotal"] / 100, 2),
+            "subtotal": round(totals["subtotal"] / 100, 2),
+            "shipping": round(totals["shipping"] / 100, 2),
+            "discount": round(totals["discount"] / 100, 2),
+            "total": round(totals["total"] / 100, 2),
+            "orderId": order_id,
+        },
+        event_name="Started Checkout",
+        cart_items=totals["cart_items"],
+    )
+    event = build_event("PayPal Sandbox Checkout Started", checkout_record, request)
+    event.update({
+        "paypal_order_id": order_id,
+        "paypal_reference_id": paypal_reference_id,
+        "payment_provider": "paypal",
+        "payment_environment": PAYPAL_ENV,
+        "total": checkout_record["total"],
+        "cart_items": checkout_record["cart_items"],
+        "email": checkout_record["email"],
+        "utm_source": checkout_record.get("utm_source", ""),
+        "utm_campaign": checkout_record.get("utm_campaign", ""),
+        **custom_data,
+    })
+    append_jsonl(EVENTS_FILE, event)
+
+    return jsonify({
+        "ok": True,
+        "sandbox": PAYPAL_ENV == "sandbox",
+        "orderId": order_id,
+        "approvalUrl": approval_url,
+        "total": totals["total"],
+        "discount": totals["discount"],
+        "shipping": totals["shipping"],
+        "message": "PayPal sandbox order created. No Purchase event fires until PayPal webhook confirms capture.",
+    })
+
+
+@app.route("/api/paypal/webhook", methods=["POST"])
+def paypal_webhook():
+    """Handle PayPal webhooks. Purchase only fires after verified PAYMENT.CAPTURE.COMPLETED."""
+    payload = request.get_json(silent=True) or {}
+    if not verify_paypal_webhook(request.headers, payload):
+        return jsonify({"error": "Invalid PayPal webhook signature."}), 400
+
+    if payload.get("event_type") == "PAYMENT.CAPTURE.COMPLETED":
+        resource = payload.get("resource") or {}
+        purchase_record = build_paypal_capture_event_record(resource)
+        event = {
+            "event": "Purchase Completed",
+            "created_at": purchase_record["created_at"],
+            **{key: purchase_record.get(key, "") for key in (
+                "source", "landing_path", "page_title", "referrer", "referrer_domain", "utm_source", "utm_medium",
+                "utm_campaign", "utm_content", "utm_term", "affiliate_code", "affiliate_source", "email",
+                "cart_items", "total", "discount", "shipping", "payment_provider", "payment_environment",
+                "paypal_capture_id", "paypal_order_id", "purchase_confirmation_source",
+            )},
+        }
+        append_jsonl(EVENTS_FILE, event)
+        try:
+            sync_record_and_event(purchase_record, "Purchase Completed", event_properties=event)
+        except Exception as exc:
+            print(f"⚠️ Klaviyo PayPal purchase sync failed: {exc}")
+
+    return jsonify({"received": True})
 
 
 @app.route("/api/create-payment-intent", methods=["POST"])
