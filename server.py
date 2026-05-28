@@ -360,6 +360,45 @@ def build_paypal_capture_event_record(resource: dict) -> dict:
     }
 
 
+def paypal_purchase_already_recorded(capture_id: str = "", order_id: str = "") -> bool:
+    """Prevent duplicate Purchase Completed events from capture-return + webhook retries."""
+    for event in reversed(read_jsonl_tail(EVENTS_FILE, limit=1000)):
+        if event.get("event") != "Purchase Completed":
+            continue
+        if capture_id and event.get("paypal_capture_id") == capture_id:
+            return True
+        if order_id and event.get("paypal_order_id") == order_id:
+            return True
+    return False
+
+
+def record_paypal_purchase(resource: dict, confirmation_source: str) -> tuple[dict, bool]:
+    """Write a server-confirmed PayPal Purchase event once; return record + created flag."""
+    purchase_record = build_paypal_capture_event_record(resource)
+    purchase_record["purchase_confirmation_source"] = confirmation_source
+    capture_id = purchase_record.get("paypal_capture_id", "")
+    order_id = purchase_record.get("paypal_order_id", "")
+    if paypal_purchase_already_recorded(capture_id=capture_id, order_id=order_id):
+        return purchase_record, False
+
+    event = {
+        "event": "Purchase Completed",
+        "created_at": purchase_record["created_at"],
+        **{key: purchase_record.get(key, "") for key in (
+            "source", "landing_path", "page_title", "referrer", "referrer_domain", "utm_source", "utm_medium",
+            "utm_campaign", "utm_content", "utm_term", "affiliate_code", "affiliate_source", "email",
+            "cart_items", "total", "discount", "shipping", "payment_provider", "payment_environment",
+            "paypal_capture_id", "paypal_order_id", "purchase_confirmation_source",
+        )},
+    }
+    append_jsonl(EVENTS_FILE, event)
+    try:
+        sync_record_and_event(purchase_record, "Purchase Completed", event_properties=event)
+    except Exception as exc:
+        print(f"⚠️ Klaviyo PayPal purchase sync failed: {exc}")
+    return purchase_record, True
+
+
 def build_meta_event_map() -> dict:
     return {
         "enabled": META_EVENT_MAP_ENABLED,
@@ -642,10 +681,10 @@ def age_status():
     return jsonify({"verified": verified})
 
 
-@app.route("/api/lead-capture", methods=["POST"])
+@app.route("/api/lead-capture", methods=["GET", "POST"])
 def lead_capture():
     """Capture email and/or SMS opt-ins with attribution; SMS unlocks the private offer."""
-    data = request.get_json(silent=True) or {}
+    data = request.args.to_dict(flat=True) if request.method == "GET" else (request.get_json(silent=True) or {})
     name = normalize_text(data.get("name"), max_length=120)
     email = normalize_email(data.get("email"))
     phone = normalize_phone(data.get("phone"))
@@ -943,7 +982,53 @@ def create_paypal_order():
         "total": totals["total"],
         "discount": totals["discount"],
         "shipping": totals["shipping"],
-        "message": "PayPal sandbox order created. No Purchase event fires until PayPal webhook confirms capture.",
+        "message": "PayPal sandbox order created. Purchase only records after server-side capture or verified PayPal webhook confirmation.",
+    })
+
+
+@app.route("/api/capture-paypal-order", methods=["POST"])
+def capture_paypal_order():
+    """Capture an approved PayPal sandbox order and record server-confirmed Purchase once."""
+    if PAYMENT_PROVIDER != "paypal":
+        return jsonify({"error": "PayPal checkout is not the selected payment provider."}), 409
+    if not paypal_live_checkout_allowed():
+        return jsonify({"error": "Live PayPal checkout is disabled until QA is complete and Joshua explicitly approves live money."}), 403
+    if not paypal_credentials_configured():
+        return jsonify({"error": "PayPal sandbox credentials are not configured."}), 503
+
+    data = request.get_json(silent=True) or {}
+    order_id = normalize_text(data.get("orderId") or data.get("token"), max_length=120)
+    if not order_id:
+        return jsonify({"error": "Missing PayPal order id."}), 400
+
+    checkout_event = find_paypal_checkout_event(order_id)
+    if not checkout_event:
+        return jsonify({"error": "PayPal checkout event not found for this order id."}), 404
+
+    try:
+        capture = paypal_api_request("POST", f"/v2/checkout/orders/{order_id}/capture", {})
+    except Exception as exc:
+        return jsonify({"error": str(exc)}), 502
+
+    captures = []
+    for unit in capture.get("purchase_units", []) or []:
+        payments = unit.get("payments") or {}
+        captures.extend(payments.get("captures") or [])
+    completed_capture = next((item for item in captures if item.get("status") == "COMPLETED"), captures[0] if captures else {})
+    if not completed_capture:
+        return jsonify({"error": "PayPal order capture response did not include a capture."}), 502
+    completed_capture.setdefault("supplementary_data", {}).setdefault("related_ids", {})["order_id"] = order_id
+    purchase_record, created = record_paypal_purchase(completed_capture, "paypal_capture_api")
+
+    return jsonify({
+        "ok": True,
+        "purchaseRecorded": created,
+        "alreadyRecorded": not created,
+        "sandbox": PAYPAL_ENV == "sandbox",
+        "orderId": order_id,
+        "captureId": purchase_record.get("paypal_capture_id", ""),
+        "total": purchase_record.get("total", 0),
+        "message": "PayPal order captured server-side. Purchase event is recorded once after server confirmation.",
     })
 
 
@@ -956,22 +1041,7 @@ def paypal_webhook():
 
     if payload.get("event_type") == "PAYMENT.CAPTURE.COMPLETED":
         resource = payload.get("resource") or {}
-        purchase_record = build_paypal_capture_event_record(resource)
-        event = {
-            "event": "Purchase Completed",
-            "created_at": purchase_record["created_at"],
-            **{key: purchase_record.get(key, "") for key in (
-                "source", "landing_path", "page_title", "referrer", "referrer_domain", "utm_source", "utm_medium",
-                "utm_campaign", "utm_content", "utm_term", "affiliate_code", "affiliate_source", "email",
-                "cart_items", "total", "discount", "shipping", "payment_provider", "payment_environment",
-                "paypal_capture_id", "paypal_order_id", "purchase_confirmation_source",
-            )},
-        }
-        append_jsonl(EVENTS_FILE, event)
-        try:
-            sync_record_and_event(purchase_record, "Purchase Completed", event_properties=event)
-        except Exception as exc:
-            print(f"⚠️ Klaviyo PayPal purchase sync failed: {exc}")
+        record_paypal_purchase(resource, "paypal_webhook")
 
     return jsonify({"received": True})
 

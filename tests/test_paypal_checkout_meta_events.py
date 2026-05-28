@@ -93,6 +93,69 @@ def test_paypal_live_mode_is_blocked_without_explicit_future_approval(monkeypatc
     assert "Live PayPal checkout is disabled" in response.get_json()["error"]
 
 
+def test_paypal_capture_return_endpoint_captures_order_and_records_purchase_once(monkeypatch, tmp_path):
+    server = load_server_module(monkeypatch, tmp_path)
+    server.sync_record_and_event = lambda *args, **kwargs: {"profile": {"ok": False}, "event": {"ok": False}}
+    client = server.app.test_client()
+
+    checkout_event = {
+        "event": "PayPal Sandbox Checkout Started",
+        "paypal_order_id": "SANDBOX-ORDER-123",
+        "email": "researcher@example.com",
+        "cart_items": [{"id": "bpc-157", "name": "BPC-157", "quantity": 2}],
+        "subtotal": 89.98,
+        "shipping": 7.99,
+        "discount": 0,
+        "total": 97.97,
+        "landing_path": "/checkout/code.html?utm_source=meta&utm_campaign=sandbox_qa",
+        "utm_source": "meta",
+        "utm_campaign": "sandbox_qa",
+    }
+    (tmp_path / "events.jsonl").write_text(json.dumps(checkout_event) + "\n", encoding="utf-8")
+
+    calls = []
+
+    def fake_paypal_api_request(method, path, payload=None):
+        calls.append({"method": method, "path": path, "payload": payload})
+        return {
+            "id": "SANDBOX-ORDER-123",
+            "status": "COMPLETED",
+            "purchase_units": [{
+                "payments": {
+                    "captures": [{
+                        "id": "CAPTURE-RETURN-123",
+                        "status": "COMPLETED",
+                        "amount": {"currency_code": "USD", "value": "97.97"},
+                    }]
+                }
+            }],
+        }
+
+    server.paypal_api_request = fake_paypal_api_request
+
+    response = client.post("/api/capture-paypal-order", json={"orderId": "SANDBOX-ORDER-123"})
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["ok"] is True
+    assert payload["purchaseRecorded"] is True
+    assert payload["captureId"] == "CAPTURE-RETURN-123"
+    assert calls == [{"method": "POST", "path": "/v2/checkout/orders/SANDBOX-ORDER-123/capture", "payload": {}}]
+
+    events = read_jsonl(tmp_path / "events.jsonl")
+    assert [event["event"] for event in events] == ["PayPal Sandbox Checkout Started", "Purchase Completed"]
+    purchase = events[1]
+    assert purchase["purchase_confirmation_source"] == "paypal_capture_api"
+    assert purchase["paypal_order_id"] == "SANDBOX-ORDER-123"
+    assert purchase["paypal_capture_id"] == "CAPTURE-RETURN-123"
+    assert purchase["utm_source"] == "meta"
+
+    duplicate = client.post("/api/capture-paypal-order", json={"orderId": "SANDBOX-ORDER-123"})
+    assert duplicate.status_code == 200
+    assert duplicate.get_json()["alreadyRecorded"] is True
+    assert len(read_jsonl(tmp_path / "events.jsonl")) == 2
+
+
 def test_paypal_capture_webhook_writes_webhook_confirmed_purchase_event(monkeypatch, tmp_path):
     server = load_server_module(monkeypatch, tmp_path)
     server.verify_paypal_webhook = lambda headers, payload: True
