@@ -1,6 +1,8 @@
 .vercel
 .venv/
 __pycache__/
+.pytest_cache/
+.DS_Store
 .qa-data/
 .env
 .env.*
@@ -9,3 +11,7 @@ data/*.jsonl
 finance/receipts/
 finance/statements/
 finance/
+
+# Generated supplier/archive packs should be stored outside git unless final deliverables are explicitly approved.
+serenity_supplier_pack_*.zip
+serenity_custom_mailer_packaging_concept_*.zip
