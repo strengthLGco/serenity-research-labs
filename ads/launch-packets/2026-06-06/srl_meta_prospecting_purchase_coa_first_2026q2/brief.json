@@ -1,0 +1,135 @@
+{
+  "generated_on": "2026-06-06",
+  "campaign_name": "SRL_META_PROSPECTING_PURCHASE_COA_FIRST_2026Q2",
+  "platform": "meta",
+  "product_family": "catalog-trust",
+  "avatar": "documentation-first-research-buyer",
+  "angle": "coa-first",
+  "destination_url": "https://serenityresearchlabs.com/products_page/code.html",
+  "utm": {
+    "source": "meta",
+    "medium": "paid_social",
+    "campaign": "SRL_META_PROSPECTING_PURCHASE_COA_FIRST_2026Q2",
+    "content_pattern": "coa_first_v{variant_number}"
+  },
+  "approval_status": "approved_for_internal_packet",
+  "budget_request": "$20\u2013$30/day only after Joshua explicit approval; no spend authorized here.",
+  "launch_gate": "Joshua must approve platform, URL, copy, creative, budget, and launch date before any public/customer-facing use.",
+  "variants": [
+    {
+      "primary_text": "For qualified research buyers: review Serenity Research Labs materials with clear research-use limitations, documentation status, and catalog links before checkout. Research use only. Not for human consumption.",
+      "headline": "Documentation-first research supply",
+      "description": "Review product documentation before checkout. Research use only.",
+      "cta": "View Catalog",
+      "visual_prompt": "Premium dark clinical product desk, vial silhouettes, COA/documentation overlay, Serenity blue accent, no humans, no body outcomes, no medical imagery.",
+      "video_shot_list": [
+        "Macro product desk",
+        "COA/library overlay",
+        "Catalog page scroll",
+        "Research-use limitation card",
+        "Serenity logo end card"
+      ],
+      "compliance_review": {
+        "status": "approved_for_internal_packet",
+        "banned_hits": [],
+        "required_phrase_checks": {
+          "research_use_present": true,
+          "not_for_human_consumption_present": true
+        },
+        "notes": "Internal review only. Joshua approval required before public use or launch."
+      }
+    },
+    {
+      "primary_text": "A cleaner buying path for qualified research-material shoppers: catalog clarity, documentation status, and research-use boundaries up front. Research use only. Not for human consumption.",
+      "headline": "Verify paperwork before checkout",
+      "description": "COA/status-aware catalog flow for research materials.",
+      "cta": "View Catalog",
+      "visual_prompt": "Split-screen style: vague supplier page versus clean Serenity documentation checklist, no competitor names, no human-use visuals.",
+      "video_shot_list": [
+        "Sketchy generic web blur",
+        "Serenity checklist",
+        "COA status marker",
+        "Checkout path preview",
+        "Research-use disclaimer"
+      ],
+      "compliance_review": {
+        "status": "approved_for_internal_packet",
+        "banned_hits": [],
+        "required_phrase_checks": {
+          "research_use_present": true,
+          "not_for_human_consumption_present": true
+        },
+        "notes": "Internal review only. Joshua approval required before public use or launch."
+      }
+    },
+    {
+      "primary_text": "Research-grade peptide materials should not feel like a guessing game. Start with documentation status, clear limitations, and a clean catalog path. Research use only. Not for human consumption.",
+      "headline": "Research materials, paperwork up front",
+      "description": "Built around documentation-first review.",
+      "cta": "View Catalog",
+      "visual_prompt": "Minimal luxury-tech lab scene, product labels partially visible, documentation cards layered behind vials, no instruction or outcome language.",
+      "video_shot_list": [
+        "Dark lab tabletop",
+        "Documentation cards",
+        "Product card UI",
+        "COA/library cue",
+        "Logo/disclaimer"
+      ],
+      "compliance_review": {
+        "status": "approved_for_internal_packet",
+        "banned_hits": [],
+        "required_phrase_checks": {
+          "research_use_present": true,
+          "not_for_human_consumption_present": true
+        },
+        "notes": "Internal review only. Joshua approval required before public use or launch."
+      }
+    },
+    {
+      "primary_text": "Before a research-material order, verify the basics: product page, documentation status, research-use limitations, and checkout path. Research use only. Not for human consumption.",
+      "headline": "Verify the batch before checkout",
+      "description": "Cleaner research supply review path.",
+      "cta": "View Catalog",
+      "visual_prompt": "Animated checklist over Serenity catalog UI: documentation, status, limitations, checkout, no human imagery.",
+      "video_shot_list": [
+        "Checklist intro",
+        "Catalog UI",
+        "Documentation status",
+        "Limitations card",
+        "CTA end card"
+      ],
+      "compliance_review": {
+        "status": "approved_for_internal_packet",
+        "banned_hits": [],
+        "required_phrase_checks": {
+          "research_use_present": true,
+          "not_for_human_consumption_present": true
+        },
+        "notes": "Internal review only. Joshua approval required before public use or launch."
+      }
+    },
+    {
+      "primary_text": "Serenity Research Labs is building a documentation-first catalog experience for qualified research buyers \u2014 clear pages, clear limits, and a cleaner review path. Research use only. Not for human consumption.",
+      "headline": "COA-first catalog experience",
+      "description": "Documentation-first, research-use-only positioning.",
+      "cta": "View Catalog",
+      "visual_prompt": "Founder-free brand ad: premium vial macro, clean COA overlay, catalog screen, Serenity blue accent, no body or clinical outcome visuals.",
+      "video_shot_list": [
+        "Vial macro",
+        "COA overlay",
+        "Catalog card",
+        "Research-use warning",
+        "View catalog CTA"
+      ],
+      "compliance_review": {
+        "status": "approved_for_internal_packet",
+        "banned_hits": [],
+        "required_phrase_checks": {
+          "research_use_present": true,
+          "not_for_human_consumption_present": true
+        },
+        "notes": "Internal review only. Joshua approval required before public use or launch."
+      }
+    }
+  ]
+}
