@@ -75,6 +75,8 @@ PAYPAL_CLIENT_ID = os.environ.get("PAYPAL_CLIENT_ID", "").strip()
 PAYPAL_CLIENT_SECRET = os.environ.get("PAYPAL_CLIENT_SECRET", "").strip()
 PAYPAL_WEBHOOK_ID = os.environ.get("PAYPAL_WEBHOOK_ID", "").strip()
 PAYPAL_LIVE_ENABLED = truthy(os.environ.get("PAYPAL_LIVE_ENABLED"))
+PAYPAL_LIVE_CREDENTIALS_VERIFIED = truthy(os.environ.get("PAYPAL_LIVE_CREDENTIALS_VERIFIED"))
+RENDER_ACCESS_VERIFIED = truthy(os.environ.get("RENDER_ACCESS_VERIFIED"))
 META_EVENT_MAP_ENABLED = truthy(os.environ.get("META_EVENT_MAP_ENABLED"))
 
 # Your domain — update this when you deploy
@@ -130,7 +132,7 @@ def paypal_credentials_configured() -> bool:
 
 
 def paypal_live_checkout_allowed() -> bool:
-    return PAYPAL_ENV == "sandbox" or PAYPAL_LIVE_ENABLED
+    return PAYPAL_ENV == "sandbox" or all((PAYPAL_LIVE_ENABLED, PAYPAL_LIVE_CREDENTIALS_VERIFIED, RENDER_ACCESS_VERIFIED))
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -607,13 +609,18 @@ def readiness():
             "stripe_webhook_secret_set": not is_placeholder_secret(STRIPE_WEBHOOK_SECRET),
             "paypal_required": PAYMENT_PROVIDER == "paypal",
             "paypal_environment": PAYPAL_ENV,
-            "paypal_sandbox_only_until_approval": not PAYPAL_LIVE_ENABLED,
+            "paypal_sandbox_only_until_approval": not paypal_live_checkout_allowed(),
+            "paypal_live_enabled_flag": PAYPAL_LIVE_ENABLED,
+            "paypal_live_credentials_verified": PAYPAL_LIVE_CREDENTIALS_VERIFIED,
+            "render_access_verified": RENDER_ACCESS_VERIFIED,
+            "paypal_live_activation_ready": PAYPAL_ENV == "live" and paypal_credentials_configured() and paypal_live_checkout_allowed(),
             "paypal_client_id_set": bool(PAYPAL_CLIENT_ID) and not is_placeholder_secret(PAYPAL_CLIENT_ID),
             "paypal_client_secret_set": bool(PAYPAL_CLIENT_SECRET) and not is_placeholder_secret(PAYPAL_CLIENT_SECRET),
             "paypal_webhook_id_set": bool(PAYPAL_WEBHOOK_ID) and not is_placeholder_secret(PAYPAL_WEBHOOK_ID),
             "checkout_endpoint": "/api/create-paypal-order" if PAYMENT_PROVIDER == "paypal" else ("/api/create-payment-intent" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected"),
+            "manual_checkout_endpoint": "/api/manual-checkout-intent",
             "webhook_endpoint": "/api/paypal/webhook" if PAYMENT_PROVIDER == "paypal" else ("/api/webhook" if PAYMENT_PROVIDER == "stripe" else "disabled_until_processor_selected"),
-            "recommended_checkout_mode": "paypal_sandbox_checkout" if PAYMENT_PROVIDER == "paypal" and PAYPAL_ENV == "sandbox" else ("preorder_capture_then_manual_followup" if PAYMENT_PROVIDER != "stripe" else "stripe_payment_intent"),
+            "recommended_checkout_mode": "paypal_checkout_with_manual_invoice_fallback" if PAYMENT_PROVIDER == "paypal" and paypal_credentials_configured() and paypal_live_checkout_allowed() else ("preorder_capture_then_manual_followup" if PAYMENT_PROVIDER != "stripe" else "stripe_payment_intent"),
         },
         "meta_event_map": build_meta_event_map(),
         "capture": {
@@ -868,8 +875,12 @@ def get_config():
             "environment": PAYPAL_ENV,
             "clientIdSet": bool(PAYPAL_CLIENT_ID) and not is_placeholder_secret(PAYPAL_CLIENT_ID),
             "checkoutEndpoint": "/api/create-paypal-order" if PAYMENT_PROVIDER == "paypal" else "",
-            "sandboxOnlyUntilApproval": not PAYPAL_LIVE_ENABLED,
+            "sandboxOnlyUntilApproval": not paypal_live_checkout_allowed(),
+            "liveActivationReady": PAYPAL_ENV == "live" and paypal_credentials_configured() and paypal_live_checkout_allowed(),
+            "liveCredentialsVerified": PAYPAL_LIVE_CREDENTIALS_VERIFIED,
+            "renderAccessVerified": RENDER_ACCESS_VERIFIED,
         },
+        "manualCheckoutEndpoint": "/api/manual-checkout-intent",
         "metaEventMap": build_meta_event_map(),
     })
 
@@ -880,15 +891,75 @@ def meta_event_map():
     return jsonify(build_meta_event_map())
 
 
+@app.route("/api/manual-checkout-intent", methods=["POST"])
+def manual_checkout_intent():
+    """Capture order intent for manual invoice/payment follow-up without exposing private rails publicly."""
+    data = request.get_json(silent=True) or {}
+    totals = calculate_checkout_totals(data)
+    if "error" in totals:
+        return jsonify({"error": totals["error"]}), totals.get("status", 400)
+
+    order_id = f"manual_{uuid.uuid4().hex[:12]}"
+    checkout_record = build_checkout_record(
+        {
+            **data,
+            "cartValue": round(totals["subtotal"] / 100, 2),
+            "subtotal": round(totals["subtotal"] / 100, 2),
+            "shipping": round(totals["shipping"] / 100, 2),
+            "discount": round(totals["discount"] / 100, 2),
+            "total": round(totals["total"] / 100, 2),
+            "orderId": order_id,
+        },
+        event_name="Started Checkout",
+        cart_items=totals["cart_items"],
+    )
+    event = build_event("Manual Invoice Checkout Intent Captured", checkout_record, request)
+    event.update({
+        "order_id": order_id,
+        "payment_provider": "manual_invoice",
+        "payment_preference": checkout_record.get("payment_preference", ""),
+        "total": checkout_record["total"],
+        "cart_items": checkout_record["cart_items"],
+        "email": checkout_record["email"],
+    })
+    append_jsonl(EVENTS_FILE, event)
+    try:
+        klaviyo = sync_record_and_event(
+            checkout_record,
+            "Manual Invoice Checkout Intent Captured",
+            event_properties={
+                "order_id": order_id,
+                "total": checkout_record["total"],
+                "cart_items": checkout_record["cart_items"],
+                "payment_preference": checkout_record.get("payment_preference", ""),
+                "payment_provider_status": PAYMENT_PROVIDER_STATUS,
+            },
+        )
+    except Exception as exc:
+        klaviyo = {"profile": {"ok": False, "error": str(exc)}, "event": {"ok": False, "error": str(exc)}}
+
+    return jsonify({
+        "ok": True,
+        "manualCheckout": True,
+        "orderId": order_id,
+        "total": totals["total"],
+        "discount": totals["discount"],
+        "shipping": totals["shipping"],
+        "message": MANUAL_PAYMENT_INSTRUCTIONS,
+        "publicPaymentDetailsExposed": False,
+        "klaviyo": klaviyo,
+    })
+
+
 @app.route("/api/create-paypal-order", methods=["POST"])
 def create_paypal_order():
     """Create a PayPal sandbox Checkout order; live mode is disabled until explicit approval."""
     if PAYMENT_PROVIDER != "paypal":
         return jsonify({"error": "PayPal checkout is not the selected payment provider."}), 409
     if not paypal_live_checkout_allowed():
-        return jsonify({"error": "Live PayPal checkout is disabled until QA is complete and Joshua explicitly approves live money."}), 403
+        return jsonify({"error": "Live PayPal checkout is disabled until PAYPAL_LIVE_ENABLED, PAYPAL_LIVE_CREDENTIALS_VERIFIED, and RENDER_ACCESS_VERIFIED are all true."}), 403
     if not paypal_credentials_configured():
-        return jsonify({"error": "PayPal sandbox credentials are not configured."}), 503
+        return jsonify({"error": "PayPal credentials are not configured."}), 503
 
     data = request.get_json(silent=True) or {}
     totals = calculate_checkout_totals(data)
@@ -995,9 +1066,9 @@ def capture_paypal_order():
     if PAYMENT_PROVIDER != "paypal":
         return jsonify({"error": "PayPal checkout is not the selected payment provider."}), 409
     if not paypal_live_checkout_allowed():
-        return jsonify({"error": "Live PayPal checkout is disabled until QA is complete and Joshua explicitly approves live money."}), 403
+        return jsonify({"error": "Live PayPal checkout is disabled until PAYPAL_LIVE_ENABLED, PAYPAL_LIVE_CREDENTIALS_VERIFIED, and RENDER_ACCESS_VERIFIED are all true."}), 403
     if not paypal_credentials_configured():
-        return jsonify({"error": "PayPal sandbox credentials are not configured."}), 503
+        return jsonify({"error": "PayPal credentials are not configured."}), 503
 
     data = request.get_json(silent=True) or {}
     order_id = normalize_text(data.get("orderId") or data.get("token"), max_length=120)

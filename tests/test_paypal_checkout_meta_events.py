@@ -83,14 +83,62 @@ def test_paypal_sandbox_order_creation_uses_sandbox_api_and_returns_approval_lin
 
 def test_paypal_live_mode_is_blocked_without_explicit_future_approval(monkeypatch, tmp_path):
     server = load_server_module(monkeypatch, tmp_path)
-    server.PAYPAL_ENV = "live"
-    server.PAYPAL_LIVE_ENABLED = False
+    setattr(server, "PAYPAL_ENV", "live")
+    setattr(server, "PAYPAL_LIVE_ENABLED", False)
+    setattr(server, "PAYPAL_LIVE_CREDENTIALS_VERIFIED", False)
+    setattr(server, "RENDER_ACCESS_VERIFIED", False)
     client = server.app.test_client()
 
     response = client.post("/api/create-paypal-order", json={"items": [{"id": "bpc-157", "quantity": 1}]})
 
     assert response.status_code == 403
     assert "Live PayPal checkout is disabled" in response.get_json()["error"]
+
+
+def test_paypal_live_mode_requires_verified_credentials_and_render_access(monkeypatch, tmp_path):
+    server = load_server_module(monkeypatch, tmp_path)
+    setattr(server, "PAYPAL_ENV", "live")
+    setattr(server, "PAYPAL_LIVE_ENABLED", True)
+    setattr(server, "PAYPAL_LIVE_CREDENTIALS_VERIFIED", True)
+    setattr(server, "RENDER_ACCESS_VERIFIED", False)
+
+    client = server.app.test_client()
+
+    response = client.post("/api/create-paypal-order", json={"items": [{"id": "bpc-157", "quantity": 1}]})
+
+    assert response.status_code == 403
+    assert "RENDER_ACCESS_VERIFIED" in response.get_json()["error"]
+
+
+def test_manual_invoice_checkout_intent_records_payment_preference_without_public_rail_details(monkeypatch, tmp_path):
+    server = load_server_module(monkeypatch, tmp_path)
+    server.sync_record_and_event = lambda *args, **kwargs: {"profile": {"ok": False}, "event": {"ok": False}}
+    client = server.app.test_client()
+
+    response = client.post(
+        "/api/manual-checkout-intent",
+        json={
+            "items": [{"id": "bpc-157", "quantity": 1}],
+            "cartItems": [{"id": "bpc-157", "name": "BPC-157", "price": 44.99, "quantity": 1}],
+            "email": "researcher@example.com",
+            "emailConsent": True,
+            "paymentPreference": "manual-invoice",
+            "landingPath": "/checkout/code.html?utm_source=meta&utm_campaign=manual_qa",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["ok"] is True
+    assert payload["manualCheckout"] is True
+    assert payload["publicPaymentDetailsExposed"] is False
+    assert payload["orderId"].startswith("manual_")
+
+    events = read_jsonl(tmp_path / "events.jsonl")
+    assert [event["event"] for event in events] == ["Manual Invoice Checkout Intent Captured"]
+    assert events[0]["payment_provider"] == "manual_invoice"
+    assert events[0]["payment_preference"] == "manual-invoice"
+    assert events[0]["utm_source"] == "meta"
 
 
 def test_paypal_capture_return_endpoint_captures_order_and_records_purchase_once(monkeypatch, tmp_path):

@@ -43,6 +43,12 @@ services:
         value: "Capture checkout intent, then follow up manually with compliant PayPal invoice/payment instructions until live PayPal Checkout credentials are configured."
       - key: PAYPAL_ENV
         value: "sandbox"
+      - key: PAYPAL_LIVE_ENABLED
+        value: "false"
+      - key: PAYPAL_LIVE_CREDENTIALS_VERIFIED
+        value: "false"
+      - key: RENDER_ACCESS_VERIFIED
+        value: "false"
       - key: PAYPAL_CLIENT_ID
         sync: false
       - key: PAYPAL_CLIENT_SECRET
