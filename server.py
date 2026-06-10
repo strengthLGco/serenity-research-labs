@@ -1,14 +1,14 @@
 """
-Serenity Research Labs - Flask Server with Stripe Payment Processing
-====================================================================
-Replace your basic Python HTTP server with this to handle real payments.
+Serenity Research Labs Flask server.
 
-SETUP:
-1. pip install flask stripe
-2. Create a Stripe account at https://stripe.com
-3. Get your API keys from https://dashboard.stripe.com/apikeys
-4. Replace the placeholder keys below with your real keys
-5. Run: python server.py
+Responsibilities:
+- Serve the static Serenity storefront.
+- Capture compliant lead/interest/checkout lifecycle events.
+- Keep payment collection approval-gated while processor status is unresolved.
+- Support PayPal sandbox checkout QA when sandbox credentials are configured.
+
+Live payment mode, public ads, and customer-facing checkout changes require
+explicit approval and verified production tracking before launch.
 """
 
 from __future__ import annotations
@@ -456,6 +456,7 @@ def build_checkout_record(data: dict, *, event_name: str, cart_items: list | Non
         "discount": float(data.get("discount") or 0),
         "total": float(data.get("total") or 0),
         "cart_items": cart_items or compact_cart_items(data.get("cartItems")),
+        "payment_preference": normalize_text(data.get("preferredPayment") or data.get("paymentPreference") or data.get("payment_preference"), max_length=80),
         "payment_intent_id": normalize_text(data.get("paymentIntentId"), max_length=120),
         "order_id": normalize_text(data.get("orderId"), max_length=120),
         "failure_stage": normalize_text(data.get("failureStage"), max_length=120),
@@ -913,6 +914,7 @@ def create_paypal_order():
         "utm_term": normalize_text(data.get("utmTerm") or query_value(data.get("landingPath", ""), "utm_term"), max_length=120),
         "affiliate_code": normalize_text(data.get("affiliateCode") or data.get("affiliate_code"), max_length=120),
         "affiliate_source": normalize_text(data.get("affiliateSource") or data.get("affiliate_source"), max_length=120),
+        "payment_preference": normalize_text(data.get("preferredPayment") or data.get("paymentPreference") or data.get("payment_preference"), max_length=80),
     }
     paypal_reference_id = f"sr_{uuid.uuid4().hex[:24]}"
     order_payload = {
@@ -959,7 +961,8 @@ def create_paypal_order():
         event_name="Started Checkout",
         cart_items=totals["cart_items"],
     )
-    event = build_event("PayPal Sandbox Checkout Started", checkout_record, request)
+    event_name = "PayPal Sandbox Checkout Started" if PAYPAL_ENV == "sandbox" else "PayPal Live Checkout Started"
+    event = build_event(event_name, checkout_record, request)
     event.update({
         "paypal_order_id": order_id,
         "paypal_reference_id": paypal_reference_id,

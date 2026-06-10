@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayPal Capture | Serenity Research Labs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-white flex items-center justify-center px-6">
+  <main class="max-w-xl w-full rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl">
+    <p class="text-xs uppercase tracking-[0.28em] text-blue-300 font-black mb-4">PayPal checkout confirmation</p>
+    <h1 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Confirming PayPal capture</h1>
+    <p id="status" class="text-slate-300 leading-relaxed mb-6">
+      Serenity is confirming the approved PayPal order server-side before recording any purchase event.
+    </p>
+    <pre id="details" class="hidden whitespace-pre-wrap rounded-2xl bg-black/40 p-4 text-xs text-slate-300 overflow-auto"></pre>
+    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+      <a href="/products_page/code.html" class="rounded-full bg-blue-500 px-5 py-3 text-center text-sm font-black text-white hover:bg-blue-400">Back to catalog</a>
+      <a href="/checkout/code.html" class="rounded-full border border-white/15 px-5 py-3 text-center text-sm font-black text-white hover:border-blue-300">Back to checkout</a>
+    </div>
+    <p class="mt-8 text-[11px] leading-relaxed text-slate-500">
+      Research-use-only commerce QA surface. Products are not for human, animal, clinical, diagnostic, or therapeutic use.
+    </p>
+  </main>
+
+  <script>
+    async function captureApprovedOrder() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("token") || params.get("orderId") || "";
+      const status = document.getElementById("status");
+      const details = document.getElementById("details");
+
+      if (!token) {
+        status.textContent = "Missing PayPal order token. Return to checkout and restart the PayPal checkout flow.";
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/capture-paypal-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+        });
+        const result = await response.json().catch(() => ({}));
+        details.classList.remove("hidden");
+        details.textContent = JSON.stringify(result, null, 2);
+
+        if (!response.ok || !result.ok) {
+          status.textContent = result.error || "PayPal capture could not be confirmed. Check backend logs before continuing.";
+          return;
+        }
+
+        status.textContent = result.alreadyRecorded
+          ? "PayPal order was already captured and the Purchase event was not duplicated."
+          : "PayPal order captured server-side. Purchase event was recorded once after PayPal confirmation.";
+      } catch (error) {
+        status.textContent = "Capture request failed locally. Check network/server logs before continuing QA.";
+        details.classList.remove("hidden");
+        details.textContent = String(error);
+      }
+    }
+
+    captureApprovedOrder();
+  </script>
+</body>
+</html>

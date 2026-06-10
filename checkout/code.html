@@ -322,27 +322,67 @@ function verifyAge() {
       <section>
         <div class="flex items-center gap-3 mb-6">
           <span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">2</span>
-          <h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Payment</h2>
+          <div>
+            <h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Payment path</h2>
+            <p class="text-[11px] text-sr-text-tertiary mt-1">PayPal activates when verified; backup rails are captured for manual follow-up only.</p>
+          </div>
         </div>
 
-        <div class="bg-sr-offwhite rounded-2xl p-6 sm:p-8">
-          <div class="flex items-center justify-between mb-5">
+        <div class="sr-premium-panel rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-accent" style="font-size:18px; font-variation-settings: 'FILL' 1;">lock</span>
-              <span class="text-[11px] font-semibold text-sr-text-tertiary tracking-wide uppercase">Inquiry-only checkout</span>
+              <span id="payment-mode-label" class="text-[11px] font-semibold text-sr-text-tertiary tracking-wide uppercase">Inquiry-only checkout</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md">CARD ENTRY DISABLED</span>
+              <span id="payment-mode-badge" class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md">CARD ENTRY DISABLED</span>
             </div>
           </div>
+
+          <div class="sr-payment-rail-grid mb-5" aria-label="Available and backup payment rails">
+            <div class="sr-rail-card">
+              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">PayPal</span><span class="sr-rail-status sr-rail-status-primary">Primary</span></div>
+              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Live only after credentials, approval, and server capture verification.</p>
+            </div>
+            <div class="sr-rail-card">
+              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Venmo</span><span class="sr-rail-status sr-rail-status-backup">Backup</span></div>
+              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Preference captured; no public handle exposed.</p>
+            </div>
+            <div class="sr-rail-card">
+              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Apple Pay</span><span class="sr-rail-status sr-rail-status-backup">Backup</span></div>
+              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Requires compatible processor before native wallet display.</p>
+            </div>
+            <div class="sr-rail-card">
+              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Cash App</span><span class="sr-rail-status sr-rail-status-backup">Backup</span></div>
+              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Manual preference only until business-safe flow is approved.</p>
+            </div>
+            <div class="sr-rail-card">
+              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Zelle</span><span class="sr-rail-status sr-rail-status-backup">Backup</span></div>
+              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Manual follow-up; no customer-facing bank details on page.</p>
+            </div>
+            <div class="sr-rail-card">
+              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Invoice</span><span class="sr-rail-status sr-rail-status-backup">Fallback</span></div>
+              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Keeps sales moving if a primary rail has downtime.</p>
+            </div>
+          </div>
+
+          <label for="preferred-payment" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-sr-text-tertiary mb-2">Preferred backup if PayPal fails</label>
+          <select id="preferred-payment" class="w-full bg-white border border-black/[0.08] rounded-xl px-4 py-3 text-sm font-medium text-sr-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent mb-5">
+            <option value="paypal">PayPal checkout when available</option>
+            <option value="venmo">Venmo manual follow-up</option>
+            <option value="apple-pay">Apple Pay / wallet when supported</option>
+            <option value="cash-app">Cash App manual follow-up</option>
+            <option value="zelle">Zelle manual follow-up</option>
+            <option value="invoice">Manual invoice fallback</option>
+          </select>
 
           <!-- Inquiry-only payment unavailable state -->
           <div id="payment-unavailable" class="rounded-xl bg-white border border-amber-200 p-5 text-sm text-sr-text-secondary leading-relaxed">
             <div class="flex items-center gap-2 text-amber-700 font-semibold mb-2">
               <span class="material-symbols-outlined text-[20px]">info</span>
-              Payment collection unavailable
+              Payment collection gated until verified
             </div>
-            <p>No card details are collected on this page while processor/category approval is pending. Submit an inquiry and the team will follow up with compliant ordering instructions once an approved payment rail is available.</p>
+            <p>No card, Venmo, Cash App, Zelle, or bank details are collected on this page while processor/category approval is pending. Submit the checkout inquiry; Serenity can follow up with the safest approved rail for this order.</p>
           </div>
 
           <!-- Payment errors -->
@@ -351,7 +391,7 @@ function verifyAge() {
           <!-- Loading state -->
           <div id="payment-loading" class="flex items-center justify-center py-12 gap-3">
             <div class="spinner" style="border-top-color: #0a84ff; border-color: rgba(10,132,255,0.2);"></div>
-            <span class="text-sm text-sr-text-tertiary font-medium">Preparing inquiry-only checkout...</span>
+            <span class="text-sm text-sr-text-tertiary font-medium">Preparing checkout state...</span>
           </div>
         </div>
       </section>
@@ -688,11 +728,12 @@ async function renderCheckoutPaymentState() {
     checkoutConfig &&
     checkoutConfig.paymentProvider === "paypal" &&
     checkoutConfig.paypal &&
-    checkoutConfig.paypal.environment === "sandbox" &&
+    ["sandbox", "live"].includes(checkoutConfig.paypal.environment) &&
     checkoutConfig.paypal.clientIdSet &&
-    checkoutConfig.paypal.checkoutEndpoint
+    checkoutConfig.paypal.checkoutEndpoint &&
+    (checkoutConfig.paypal.environment === "sandbox" || checkoutConfig.paypal.sandboxOnlyUntilApproval === false)
   ) {
-    renderPayPalSandboxPaymentState();
+    renderPayPalPaymentState();
     return;
   }
 
@@ -759,6 +800,8 @@ function getCheckoutLifecyclePayload() {
     shipping: shipping,
     discount: discountAmount,
     total: total,
+    preferredPayment: document.getElementById("preferred-payment")?.value || "paypal",
+    paymentPreference: document.getElementById("preferred-payment")?.value || "paypal",
     captureContext: "checkout",
   };
 }
@@ -778,6 +821,13 @@ function renderInquiryOnlyPaymentState() {
   checkoutMode = "inquiry";
   const loading = document.getElementById("payment-loading");
   const submit = document.getElementById("submit-btn");
+  const label = document.getElementById("payment-mode-label");
+  const badge = document.getElementById("payment-mode-badge");
+  if (label) label.textContent = "Inquiry-only checkout";
+  if (badge) {
+    badge.textContent = "CARD ENTRY DISABLED";
+    badge.className = "text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md";
+  }
   if (loading) {
     loading.classList.add("hidden");
     loading.innerHTML = "";
@@ -788,21 +838,31 @@ function renderInquiryOnlyPaymentState() {
   }
 }
 
-function renderPayPalSandboxPaymentState() {
-  checkoutMode = "paypal-sandbox";
+function renderPayPalPaymentState() {
+  const isLive = checkoutConfig && checkoutConfig.paypal && checkoutConfig.paypal.environment === "live";
+  checkoutMode = isLive ? "paypal-live" : "paypal-sandbox";
   const loading = document.getElementById("payment-loading");
   const submit = document.getElementById("submit-btn");
+  const label = document.getElementById("payment-mode-label");
+  const badge = document.getElementById("payment-mode-badge");
+  if (label) label.textContent = isLive ? "PayPal live checkout" : "PayPal sandbox checkout";
+  if (badge) {
+    badge.textContent = isLive ? "PAYPAL LIVE ENABLED" : "SANDBOX QA ONLY";
+    badge.className = isLive
+      ? "text-[10px] font-bold text-green-700 bg-green-50 px-2 py-1 rounded-md"
+      : "text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md";
+  }
   if (loading) {
     loading.classList.remove("hidden");
     loading.innerHTML = `
-      <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[12px] leading-relaxed text-amber-800">
-        PayPal sandbox checkout is enabled for QA only. No live money. Purchase tracking fires only after PayPal webhook confirms capture.
+      <div class="rounded-xl border ${isLive ? "border-green-200 bg-green-50 text-green-800" : "border-amber-200 bg-amber-50 text-amber-800"} p-3 text-[12px] leading-relaxed">
+        ${isLive ? "PayPal live checkout is configured. Purchase tracking records only after server-side PayPal capture confirmation." : "PayPal sandbox checkout is enabled for QA only. No live money. Purchase tracking fires only after PayPal confirms capture."}
       </div>
     `;
   }
   if (submit) {
     submit.disabled = cart.length === 0;
-    document.getElementById("btn-text").textContent = "Continue to PayPal Sandbox";
+    document.getElementById("btn-text").textContent = isLive ? "Continue to PayPal" : "Continue to PayPal Sandbox";
   }
 }
 
@@ -810,7 +870,7 @@ function buildServerCheckoutItems() {
   return cart.map(item => ({ id: item.id, quantity: parseInt(item.qty, 10) || 1 }));
 }
 
-async function startPayPalSandboxCheckout() {
+async function startPayPalCheckout() {
   const payload = getCheckoutLifecyclePayload();
   const response = await fetch("/api/create-paypal-order", {
     method: "POST",
@@ -837,6 +897,7 @@ function buildInquiryEmail() {
     `Address: ${payload.address}, ${payload.city}, ${payload.state} ${payload.zip}`,
     `Email consent: ${payload.emailConsent ? "yes" : "no"}`,
     `SMS consent: ${payload.smsConsent ? "yes" : "no"}`,
+    `Preferred payment path: ${payload.preferredPayment || "paypal"}`,
     "",
     "Requested research-use items:",
     decodeURIComponent(itemLines),
@@ -885,8 +946,8 @@ document.getElementById("payment-form").addEventListener("submit", async (e) => 
 
   try {
     await trackCheckoutLifecycle("Started Checkout", { captureContext: "checkout_submit" });
-    if (checkoutMode === "paypal-sandbox") {
-      await startPayPalSandboxCheckout();
+    if (checkoutMode === "paypal-sandbox" || checkoutMode === "paypal-live") {
+      await startPayPalCheckout();
       return;
     }
     await trackCheckoutLifecycle("Checkout Inquiry Prepared", { captureContext: "inquiry_only_no_payment" });
