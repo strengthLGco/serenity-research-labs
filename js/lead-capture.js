@@ -200,6 +200,33 @@
     };
   }
 
+  function cleanDatasetValue(value) {
+    return String(value || "").trim();
+  }
+
+  function getLeadProductContextPayload() {
+    const productButton = document.querySelector("[data-add-to-cart][data-product-id]");
+    if (!productButton) {
+      return { productContext: "", productId: "", productName: "", productSku: "", productDesc: "", productPrice: "" };
+    }
+    const product = {
+      productContext: cleanDatasetValue(productButton.dataset.productId),
+      productId: cleanDatasetValue(productButton.dataset.productId),
+      productName: cleanDatasetValue(productButton.dataset.productName),
+      productSku: cleanDatasetValue(productButton.dataset.productSku || productButton.dataset.productId),
+      productDesc: cleanDatasetValue(productButton.dataset.productDesc),
+      productPrice: cleanDatasetValue(productButton.dataset.productPrice),
+    };
+    return {
+      productContext: product.productContext,
+      productId: product.productId,
+      productName: product.productName,
+      productSku: product.productSku,
+      productDesc: product.productDesc,
+      productPrice: product.productPrice,
+    };
+  }
+
   function getSmsConsentText() {
     return "Text me recurring availability, documentation, and private offer reminders from Serenity Research Labs. Consent is not required to purchase. Msg/data rates may apply. Reply STOP to opt out.";
   }
@@ -218,6 +245,8 @@
     const status = $("serenity-lead-status");
     const button = $("serenity-lead-submit");
     const contact = { name, email, phone, emailConsent: emailConsent, smsConsent: smsConsent };
+    const consentCapturedAt = new Date().toISOString();
+    const consentSource = `${window.location.pathname}${window.location.search}`;
 
     if (!email && !phone) {
       status.style.color = "#ff3b30";
@@ -245,19 +274,22 @@
     status.textContent = "Saving contact...";
 
     try {
+      const payload = {
+        ...contact,
+        ...getAttributionPayload(),
+        ...getLeadProductContextPayload(),
+        promoCode: PROMO_CODE,
+        emailConsentText: getEmailConsentText(),
+        emailConsentSource: consentSource,
+        smsConsentText: getSmsConsentText(),
+        smsConsentSource: consentSource,
+        consentCapturedAt: consentCapturedAt,
+      };
       const response = await fetch("/api/lead-capture", {
         method: "POST",
-        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...contact,
-          ...getAttributionPayload(),
-          promoCode: PROMO_CODE,
-          emailConsentText: getEmailConsentText(),
-          emailConsentSource: window.location.pathname,
-          smsConsentText: getSmsConsentText(),
-          smsConsentSource: window.location.pathname,
-        }),
+        credentials: "same-origin",
+        body: JSON.stringify(payload),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.error) throw new Error(data.error || "Could not save contact");

@@ -153,52 +153,41 @@
 </style>
 </head>
 <body class="bg-white antialiased font-body text-sr-text-primary">
-
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Age Verification Modal -->
 <div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(0,0,0,0.92);">
-  <div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
-    <div class="mb-8">
-      <span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
-      <p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
-    </div>
-    <h2 class="text-xl font-bold tracking-tight mb-2">Age Verification Required</h2>
-    <p class="text-gray-500 text-sm mb-8 leading-relaxed">You must be 18 years or older to access this site. All products are sold exclusively for <em>in vitro</em> research purposes.</p>
-    <div class="flex gap-3 mb-6 justify-center">
-      <input type="text" id="age-mm" placeholder="MM" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-dd" placeholder="DD" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-yyyy" placeholder="YYYY" maxlength="4" inputmode="numeric" class="w-28 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-    </div>
-    <button onclick="verifyAge()" class="w-full bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">Enter Site</button>
-    <p class="text-gray-400 text-[10px] mt-5 tracking-wide">By entering, you confirm you are 18+ and agree to our Terms of Service</p>
-  </div>
+<div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
+<div class="mb-8">
+<span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
+<p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
+</div>
+<h2 class="text-xl font-bold tracking-tight mb-2">21+ Access Required</h2>
+<p class="text-gray-500 text-sm mb-8 leading-relaxed">This website contains research-material catalog information intended only for adults 21 years of age or older. By entering, you confirm that you are at least 21 and understand that products listed here are not for human or animal use.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="verifyAge()" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">I am 21 or older</button>
+<a href="https://www.google.com/" class="flex-1 border border-gray-200 text-gray-700 py-4 rounded-xl font-bold text-base hover:bg-gray-50 transition-colors">Exit</a>
+</div>
+</div>
 </div>
 <script>
 function verifyAge() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
   function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
-  var mm = parseInt(document.getElementById('age-mm').value);
-  var dd = parseInt(document.getElementById('age-dd').value);
-  var yyyy = parseInt(document.getElementById('age-yyyy').value);
-  if (!mm || !dd || !yyyy || yyyy > 2026 || yyyy < 1900 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-    alert('Please enter a valid date of birth.');
-    return;
-  }
-  var today = new Date();
-  var birth = new Date(yyyy, mm - 1, dd);
-  var age = today.getFullYear() - birth.getFullYear();
-  var m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  if (age >= 18) {
-    saveAgeProof();
-    document.getElementById('age-gate').style.display = 'none';
-    document.body.style.overflow = '';
-    fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
-    window.dispatchEvent(new CustomEvent('serenity:age-verified'));
-  } else {
-    alert('You must be 18 or older to access this site.');
-  }
+  saveAgeProof();
+  var gate = document.getElementById('age-gate');
+  if (gate) gate.style.display = 'none';
+  document.body.style.overflow = '';
+  fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
+  window.dispatchEvent(new CustomEvent('serenity:age-verified'));
 }
 (function initInlineAgeGate() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
@@ -220,362 +209,329 @@ function verifyAge() {
     .catch(function() { if (!hasAgeProof()) showGate(); });
 })();
 </script>
-
-
-<!-- Compliance Banner -->
-<div class="bg-sr-dark text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
-  <div class="promo-shimmer absolute inset-0"></div>
-  <span class="relative z-10 opacity-90">Research use only · Not for human consumption</span>
+<span class="relative z-10 opacity-90">Research use only · Not for human consumption</span>
 </div>
-
 <!-- Navigation -->
 <header class="w-full sr-nav-glass">
 <div class="flex justify-between items-center px-6 sm:px-8 h-16 max-w-screen-xl mx-auto">
-  <button class="md:hidden" onclick="openMobileMenu()"><span class="material-symbols-outlined text-sr-text-primary" style="font-size:24px;">menu</span></button>
-  <a href="../homepage/code.html" class="flex items-center gap-2">
-    <span class="font-display text-xl font-extrabold tracking-[-0.04em] text-sr-text-primary">SERENITY</span>
-  </a>
-  <nav class="hidden md:flex gap-10 sr-desktop-nav items-center">
-    <a class="text-sr-text-secondary hover:text-sr-text-primary transition-colors text-[13px] font-medium" href="../homepage/code.html">Home</a>
-    <a class="text-accent text-[13px] font-semibold" href="../products_page/code.html">Shop</a>
-    <a class="text-sr-text-secondary hover:text-sr-text-primary transition-colors text-[13px] font-medium" href="../faq_page/code.html">Support</a>
-    <a class="text-sr-text-secondary hover:text-sr-text-primary transition-colors text-[13px] font-medium" href="../about/code.html">About</a>
-  </nav>
-  <div class="flex items-center gap-5">
-    <div class="relative" data-cart-link>
-      <button class="text-sr-text-secondary hover:text-accent transition-colors">
-        <span class="material-symbols-outlined" style="font-size:22px;" data-icon="shopping_cart">shopping_cart</span>
-        <span class="absolute -top-1.5 -right-1.5 w-[18px] h-[18px] bg-accent text-white text-[9px] font-bold rounded-full flex items-center justify-center hidden" data-cart-badge>0</span>
-      </button>
-    </div>
-  </div>
+<button class="md:hidden" onclick="openMobileMenu()"><span class="material-symbols-outlined text-sr-text-primary" style="font-size:24px;">menu</span></button>
+<a href="../homepage/code.html" class="flex items-center gap-2">
+<span class="font-display text-xl font-extrabold tracking-[-0.04em] text-sr-text-primary">SERENITY</span>
+</a>
+<nav class="hidden md:flex gap-10 sr-desktop-nav items-center">
+<a class="text-sr-text-secondary hover:text-sr-text-primary transition-colors text-[13px] font-medium" href="../homepage/code.html">Home</a>
+<a class="text-accent text-[13px] font-semibold" href="../products_page/code.html">Catalog</a>
+<a class="text-sr-text-secondary hover:text-sr-text-primary transition-colors text-[13px] font-medium" href="../faq_page/code.html">Support</a>
+<a class="text-sr-text-secondary hover:text-sr-text-primary transition-colors text-[13px] font-medium" href="../about/code.html">About</a>
+</nav>
+<div class="flex items-center gap-5">
+<div class="relative" data-cart-link>
+<button class="text-sr-text-secondary hover:text-accent transition-colors">
+<span class="material-symbols-outlined" style="font-size:22px;" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-1.5 -right-1.5 w-[18px] h-[18px] bg-accent text-white text-[9px] font-bold rounded-full flex items-center justify-center hidden" data-cart-badge>0</span>
+</button>
+</div>
+</div>
 </div>
 </header>
-
 <!-- Mobile Menu -->
 <div id="mobile-menu-overlay"></div>
 <div id="mobile-menu">
-  <button class="close-btn" onclick="closeMobileMenu()"><span class="material-symbols-outlined" style="font-size:24px;">close</span></button>
-  <a href="../homepage/code.html">Home</a>
-  <a href="../products_page/code.html">Shop</a>
-  <a href="../faq_page/code.html">Support</a>
-  <a href="../about/code.html">About</a>
+<button class="close-btn" onclick="closeMobileMenu()"><span class="material-symbols-outlined" style="font-size:24px;">close</span></button>
+<a href="../homepage/code.html">Home</a>
+<a href="../products_page/code.html">Catalog</a>
+<a href="../faq_page/code.html">Support</a>
+<a href="../about/code.html">About</a>
 </div>
-
 <main class="pt-10 pb-24 px-5 sm:px-8 max-w-6xl mx-auto">
-
-  <!-- Breadcrumb -->
-  <div class="flex items-center gap-2 text-[11px] text-sr-text-tertiary font-medium tracking-wide mb-10">
-    <a href="../products_page/code.html" class="hover:text-accent transition-colors">Shop</a>
-    <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
-    <span class="text-sr-text-primary">Checkout</span>
-  </div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-
-  <!-- Left Column: Checkout Form -->
-  <div class="lg:col-span-7 order-2 lg:order-1">
-
-    <form id="payment-form" class="space-y-10">
-
-      <!-- Shipping Section -->
-      <section>
-        <div class="flex items-center gap-3 mb-6">
-          <span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">1</span>
-          <h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Shipping Details</h2>
-        </div>
-        <div class="space-y-4">
-          <div class="floating-label-group">
-            <input class="sr-input" id="name" placeholder=" " type="text" required autocomplete="name"/>
-            <label class="text-sr-text-tertiary text-sm font-medium" for="name">Full Name</label>
-          </div>
-          <div class="floating-label-group">
-            <input class="sr-input" id="email" placeholder=" " type="email" required autocomplete="email"/>
-            <label class="text-sr-text-tertiary text-sm font-medium" for="email">Email Address</label>
-          </div>
-          <div class="floating-label-group">
-            <input class="sr-input" id="phone" placeholder=" " type="tel" autocomplete="tel"/>
-            <label class="text-sr-text-tertiary text-sm font-medium" for="phone">Mobile Phone (optional for SMS updates)</label>
-          </div>
-          <div class="floating-label-group">
-            <input class="sr-input" id="address" placeholder=" " type="text" required autocomplete="street-address"/>
-            <label class="text-sr-text-tertiary text-sm font-medium" for="address">Street Address</label>
-          </div>
-          <div class="grid grid-cols-3 gap-3">
-            <div class="floating-label-group">
-              <input class="sr-input" id="city" placeholder=" " type="text" required autocomplete="address-level2"/>
-              <label class="text-sr-text-tertiary text-sm font-medium" for="city">City</label>
-            </div>
-            <div class="floating-label-group">
-              <input class="sr-input" id="state" placeholder=" " type="text" required autocomplete="address-level1"/>
-              <label class="text-sr-text-tertiary text-sm font-medium" for="state">State</label>
-            </div>
-            <div class="floating-label-group">
-              <input class="sr-input" id="zip" placeholder=" " type="text" required autocomplete="postal-code"/>
-              <label class="text-sr-text-tertiary text-sm font-medium" for="zip">ZIP</label>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Payment Section -->
-      <section>
-        <div class="flex items-center gap-3 mb-6">
-          <span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">2</span>
-          <div>
-            <h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Payment path</h2>
-            <p class="text-[11px] text-sr-text-tertiary mt-1">PayPal activates when verified; backup rails are captured for manual follow-up only.</p>
-          </div>
-        </div>
-
-        <div class="sr-premium-panel rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-accent" style="font-size:18px; font-variation-settings: 'FILL' 1;">lock</span>
-              <span id="payment-mode-label" class="text-[11px] font-semibold text-sr-text-tertiary tracking-wide uppercase">Inquiry-only checkout</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span id="payment-mode-badge" class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md">CARD ENTRY DISABLED</span>
-            </div>
-          </div>
-
-          <div class="sr-payment-rail-grid mb-5" aria-label="Available and backup payment rails">
-            <div class="sr-rail-card">
-              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">PayPal</span><span class="sr-rail-status sr-rail-status-primary">Primary</span></div>
-              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Primary checkout activates only after live credentials and Render access are verified.</p>
-            </div>
-            <div class="sr-rail-card">
-              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Manual invoice</span><span class="sr-rail-status sr-rail-status-backup">Fallback</span></div>
-              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Order intent is saved, then Serenity follows up privately with approved payment instructions.</p>
-            </div>
-            <div class="sr-rail-card">
-              <div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Payment preference</span><span class="sr-rail-status sr-rail-status-backup">Captured</span></div>
-              <p class="text-[11px] leading-relaxed text-sr-text-secondary">Backup preference is recorded for follow-up; no wallet, bank, or handle details are displayed publicly.</p>
-            </div>
-          </div>
-
-          <label for="preferred-payment" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-sr-text-tertiary mb-2">Preferred payment path</label>
-          <select id="preferred-payment" class="w-full bg-white border border-black/[0.08] rounded-xl px-4 py-3 text-sm font-medium text-sr-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent mb-5">
-            <option value="paypal">PayPal checkout when available</option>
-            <option value="manual-invoice">Manual invoice/payment fallback</option>
-            <option value="contact-me">Contact me with approved payment options</option>
-          </select>
-
-          <!-- Inquiry-only payment unavailable state -->
-          <div id="payment-unavailable" class="rounded-xl bg-white border border-amber-200 p-5 text-sm text-sr-text-secondary leading-relaxed">
-            <div class="flex items-center gap-2 text-amber-700 font-semibold mb-2">
-              <span class="material-symbols-outlined text-[20px]">info</span>
-              Payment collection gated until verified
-            </div>
-            <p>No wallet, bank, handle, or alternate payment details are displayed on this page. If PayPal is unavailable, submit the checkout intent and Serenity will follow up privately with the safest approved invoice/payment path for this order.</p>
-          </div>
-
-          <!-- Payment errors -->
-          <div id="payment-errors" class="mt-4 text-sm text-red-500 font-medium hidden"></div>
-
-          <!-- Loading state -->
-          <div id="payment-loading" class="flex items-center justify-center py-12 gap-3">
-            <div class="spinner" style="border-top-color: #0a84ff; border-color: rgba(10,132,255,0.2);"></div>
-            <span class="text-sm text-sr-text-tertiary font-medium">Preparing checkout state...</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Legal Section -->
-      <section>
-        <div class="flex items-center gap-3 mb-6">
-          <span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">3</span>
-          <h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Compliance</h2>
-        </div>
-        <div class="space-y-4 bg-sr-offwhite rounded-2xl p-6">
-          <label class="flex gap-3 items-start cursor-pointer group" for="age">
-            <input class="sr-checkbox" id="age" type="checkbox" required/>
-            <span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
-              I certify that I am at least <strong class="text-sr-text-primary">18 years of age</strong> and meet the requirements for research chemical acquisition.
-            </span>
-          </label>
-          <label class="flex gap-3 items-start cursor-pointer group" for="disclaimer">
-            <input class="sr-checkbox" id="disclaimer" type="checkbox" required/>
-            <span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
-              I acknowledge these products are strictly for <strong class="text-sr-text-primary">laboratory research use only</strong> and are not for human consumption.
-            </span>
-          </label>
-          <label class="flex gap-3 items-start cursor-pointer group" for="email-consent">
-            <input class="sr-checkbox" id="email-consent" type="checkbox" required/>
-            <span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
-              I agree to receive email updates about this research-use inquiry, availability, documentation, and order follow-up.
-            </span>
-          </label>
-          <label class="flex gap-3 items-start cursor-pointer group" for="sms-consent">
-            <input class="sr-checkbox" id="sms-consent" type="checkbox"/>
-            <span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
-              Optional: text me checkout/order status and availability updates. Message/data rates may apply; reply STOP to opt out.
-            </span>
-          </label>
-        </div>
-      </section>
-
-      <!-- Submit Button -->
-      <button id="submit-btn" class="w-full py-4 bg-sr-text-primary text-white font-display font-bold text-[15px] tracking-[-0.01em] hover:bg-black transition-all rounded-2xl flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed" type="submit" disabled>
-        <span id="btn-text">Submit Inquiry</span>
-        <span id="btn-spinner" class="hidden"><span class="spinner"></span></span>
-        <span id="btn-arrow" class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
-      </button>
-
-      <!-- Security row -->
-      <div class="flex items-center justify-center gap-4 text-sr-text-tertiary">
-        <span class="material-symbols-outlined" style="font-size:16px; font-variation-settings:'FILL' 1;" data-icon="lock">lock</span>
-        <span class="text-[10px] font-medium tracking-wider uppercase">No card entry</span>
-        <span class="text-[10px]">|</span>
-        <span class="text-[10px] font-medium tracking-wider uppercase">Inquiry only</span>
-        <span class="text-[10px]">|</span>
-        <span class="text-[10px] font-medium tracking-wider uppercase">Research-use review</span>
-      </div>
-    </form>
-
-    <!-- Success Message (hidden by default) -->
-    <div id="success-message" class="hidden text-center py-20 space-y-6">
-      <div class="success-check inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-50">
-        <span class="material-symbols-outlined text-green-500" style="font-size: 40px; font-variation-settings: 'FILL' 1;">check_circle</span>
-      </div>
-      <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-sr-text-primary">Inquiry Prepared</h2>
-      <p class="text-sr-text-secondary text-[15px] max-w-md mx-auto leading-relaxed">Your inquiry is ready. Use the email draft that opened to contact Serenity Research Labs; no payment has been collected.</p>
-      <p class="text-[11px] text-sr-text-tertiary uppercase tracking-widest font-semibold">Inquiry Ref: <span id="order-id" class="text-accent font-bold">---</span></p>
-      <a href="../products_page/code.html" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all">
-        Continue Shopping <span class="material-symbols-outlined text-sm">arrow_forward</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- Right Column: Order Summary -->
-  <div class="lg:col-span-5 order-1 lg:order-2">
-    <div class="lg:sticky lg:top-28 space-y-6">
-
-      <!-- Summary Card -->
-      <div class="bg-sr-offwhite rounded-2xl p-6 sm:p-8">
-        <h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary mb-6">Order Summary</h2>
-
-        <div id="cart-items" class="space-y-5 mb-6">
-          <!-- Cart items populated by JS -->
-        </div>
-
-        <!-- Promo Code -->
-        <div class="border-t border-black/[0.06] pt-5 mb-5">
-          <div class="flex gap-2">
-            <input class="flex-grow bg-white border border-black/[0.08] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-sr-text-primary font-medium uppercase tracking-wider transition-all" id="promo" placeholder="Promo code" type="text"/>
-            <button id="apply-promo-btn" class="bg-sr-text-primary text-white px-5 py-3 rounded-xl font-semibold text-xs tracking-wide hover:bg-black transition-colors" type="button" onclick="applyPromo()">Apply</button>
-          </div>
-          <p id="promo-status" class="text-[11px] mt-2 text-sr-text-tertiary font-medium">SERENITY10 unlocks only after SMS opt-in</p>
-        </div>
-
-        <!-- Totals -->
-        <div class="border-t border-black/[0.06] pt-5 space-y-3">
-          <div class="flex justify-between text-sm">
-            <span class="text-sr-text-secondary">Subtotal</span>
-            <span id="subtotal-display" class="font-medium text-sr-text-primary">$0.00</span>
-          </div>
-          <div id="discount-row" class="flex justify-between text-sm hidden">
-            <span class="text-green-600">Discount (10%)</span>
-            <span id="discount-display" class="font-medium text-green-600">-$0.00</span>
-          </div>
-          <div class="flex justify-between text-sm">
-            <span class="text-sr-text-secondary">Shipping</span>
-            <span id="shipping-display" class="font-medium text-sr-text-primary">$7.99</span>
-          </div>
-          <div class="flex justify-between items-baseline pt-4 border-t border-black/[0.06]">
-            <span class="font-display text-sm font-bold text-sr-text-primary">Total</span>
-            <span id="total-display" class="font-display text-2xl font-extrabold tracking-[-0.03em] text-sr-text-primary">$0.00</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Trust Badges -->
-      <div class="space-y-4 px-2">
-        <div class="flex gap-3 items-center">
-          <span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="lock">lock</span>
-          <p class="text-[12px] text-sr-text-secondary leading-relaxed">Payments disabled pending approved processor/category evidence.</p>
-        </div>
-        <div class="flex gap-3 items-center">
-          <span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="verified_user">verified_user</span>
-          <p class="text-[12px] text-sr-text-secondary leading-relaxed">Discreet protective packaging. No external markings.</p>
-        </div>
-        <div class="flex gap-3 items-center">
-          <span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="verified">verified</span>
-          <p class="text-[12px] text-sr-text-secondary leading-relaxed">99%+ purity verified. COA with every order.</p>
-        </div>
-        <div class="flex gap-3 items-center">
-          <span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="undo">undo</span>
-          <p class="text-[12px] text-sr-text-secondary leading-relaxed">Damaged products replaced free of charge.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  </div>
-</main>
-
-<!-- FDA Disclaimer -->
-<section class="bg-sr-offwhite py-10 px-6 border-t border-sr-border">
-<div class="max-w-3xl mx-auto text-center">
-  <p class="text-xs text-sr-text-tertiary leading-relaxed">
-    <strong class="text-sr-text-secondary">Disclaimer:</strong> All products sold by Serenity Research Labs are intended for research purposes only and are not for human consumption. These statements have not been evaluated by the FDA. These products are not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
-  </p>
+<!-- Breadcrumb -->
+<div class="flex items-center gap-2 text-[11px] text-sr-text-tertiary font-medium tracking-wide mb-10">
+<a href="../products_page/code.html" class="hover:text-accent transition-colors">Catalog</a>
+<span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
+<span class="text-sr-text-primary">Checkout</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+<!-- Left Column: Checkout Form -->
+<div class="lg:col-span-7 order-2 lg:order-1">
+<form id="payment-form" class="space-y-10">
+<!-- Shipping Section -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">1</span>
+<h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Shipping Details</h2>
+</div>
+<div class="space-y-4">
+<div class="floating-label-group">
+<input class="sr-input" id="name" placeholder=" " type="text" required autocomplete="name"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="name">Full Name</label>
+</div>
+<div class="floating-label-group">
+<input class="sr-input" id="email" placeholder=" " type="email" required autocomplete="email"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="email">Email Address</label>
+</div>
+<div class="floating-label-group">
+<input class="sr-input" id="phone" placeholder=" " type="tel" autocomplete="tel"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="phone">Mobile Phone (optional for SMS updates)</label>
+</div>
+<div class="floating-label-group">
+<input class="sr-input" id="address" placeholder=" " type="text" required autocomplete="street-address"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="address">Street Address</label>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="floating-label-group">
+<input class="sr-input" id="city" placeholder=" " type="text" required autocomplete="address-level2"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="city">City</label>
+</div>
+<div class="floating-label-group">
+<input class="sr-input" id="state" placeholder=" " type="text" required autocomplete="address-level1"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="state">State</label>
+</div>
+<div class="floating-label-group">
+<input class="sr-input" id="zip" placeholder=" " type="text" required autocomplete="postal-code"/>
+<label class="text-sr-text-tertiary text-sm font-medium" for="zip">ZIP</label>
+</div>
+</div>
 </div>
 </section>
-
+<!-- Payment Section -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">2</span>
+<div>
+<h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Payment path</h2>
+<p class="text-[11px] text-sr-text-tertiary mt-1">PayPal activates when verified; backup rails are captured for manual follow-up only.</p>
+</div>
+</div>
+<div class="sr-premium-panel rounded-3xl p-6 sm:p-8">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent" style="font-size:18px; font-variation-settings: 'FILL' 1;">lock</span>
+<span id="payment-mode-label" class="text-[11px] font-semibold text-sr-text-tertiary tracking-wide uppercase">Inquiry-only checkout</span>
+</div>
+<div class="flex items-center gap-2">
+<span id="payment-mode-badge" class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-1 rounded-md">CARD ENTRY DISABLED</span>
+</div>
+</div>
+<div class="sr-payment-rail-grid mb-5" aria-label="Available and backup payment rails">
+<div class="sr-rail-card">
+<div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">PayPal</span><span class="sr-rail-status sr-rail-status-primary">Primary</span></div>
+<p class="text-[11px] leading-relaxed text-sr-text-secondary">Primary checkout activates only after live credentials and Render access are verified.</p>
+</div>
+<div class="sr-rail-card">
+<div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Manual invoice</span><span class="sr-rail-status sr-rail-status-backup">Fallback</span></div>
+<p class="text-[11px] leading-relaxed text-sr-text-secondary">Order intent is saved, then Serenity follows up privately with approved payment instructions.</p>
+</div>
+<div class="sr-rail-card">
+<div class="flex items-center justify-between gap-2 mb-2"><span class="font-display text-sm font-extrabold text-sr-text-primary">Payment preference</span><span class="sr-rail-status sr-rail-status-backup">Captured</span></div>
+<p class="text-[11px] leading-relaxed text-sr-text-secondary">Backup preference is recorded for follow-up; no wallet, bank, or handle details are displayed publicly.</p>
+</div>
+</div>
+<label for="preferred-payment" class="block text-[11px] font-bold uppercase tracking-[0.14em] text-sr-text-tertiary mb-2">Preferred payment path</label>
+<select id="preferred-payment" class="w-full bg-white border border-black/[0.08] rounded-xl px-4 py-3 text-sm font-medium text-sr-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent mb-5">
+<option value="paypal">PayPal checkout when available</option>
+<option value="manual-invoice">Manual invoice/payment fallback</option>
+<option value="contact-me">Contact me with approved payment options</option>
+</select>
+<!-- Inquiry-only payment unavailable state -->
+<div id="payment-unavailable" class="rounded-xl bg-white border border-amber-200 p-5 text-sm text-sr-text-secondary leading-relaxed">
+<div class="flex items-center gap-2 text-amber-700 font-semibold mb-2">
+<span class="material-symbols-outlined text-[20px]">info</span>
+              Ordering Notice
+            </div>
+<p>Online checkout is temporarily unavailable while payment verification is completed. You may submit a documentation request or order-intent form. No order is final until eligibility, payment, and compliance review are completed.</p>
+</div>
+<!-- Payment errors -->
+<div id="payment-errors" class="mt-4 text-sm text-red-500 font-medium hidden"></div>
+<!-- Loading state -->
+<div id="payment-loading" class="flex items-center justify-center py-12 gap-3">
+<div class="spinner" style="border-top-color: #0a84ff; border-color: rgba(10,132,255,0.2);"></div>
+<span class="text-sm text-sr-text-tertiary font-medium">Preparing checkout state...</span>
+</div>
+</div>
+</section>
+<section class="bg-white border border-black/10 rounded-2xl p-5 mb-6">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-sr-text-primary mb-2">Buyer Acknowledgment Required</p>
+<p class="text-xs text-sr-text-secondary leading-relaxed">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</section>
+<!-- Legal Section -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="w-7 h-7 rounded-full bg-sr-text-primary text-white text-xs font-bold flex items-center justify-center font-display">3</span>
+<h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary">Compliance</h2>
+</div>
+<div class="space-y-4 bg-sr-offwhite rounded-2xl p-6">
+<label class="flex gap-3 items-start cursor-pointer group" for="age">
+<input class="sr-checkbox" id="age" type="checkbox" required/>
+<span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
+              I confirm that I am at least <strong class="text-sr-text-primary">21 years old</strong> and that I am purchasing these items only for qualified research use. I understand these items are not intended for human or animal use.
+            </span>
+</label>
+<label class="flex gap-3 items-start cursor-pointer group" for="disclaimer">
+<input class="sr-checkbox" id="disclaimer" type="checkbox" required/>
+<span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
+              Before completing this request, I confirm that all items are being purchased only for qualified research use and not for human consumption, non-consumption restriction, ingestion, topical use, clinical use, veterinary use, or therapeutic use.
+            </span>
+</label>
+<label class="flex gap-3 items-start cursor-pointer group" for="email-consent">
+<input class="sr-checkbox" id="email-consent" type="checkbox" required/>
+<span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
+              I agree to receive email updates about this research-use inquiry, availability, documentation, and order follow-up.
+            </span>
+</label>
+<label class="flex gap-3 items-start cursor-pointer group" for="sms-consent">
+<input class="sr-checkbox" id="sms-consent" type="checkbox"/>
+<span class="text-[13px] text-sr-text-secondary leading-relaxed group-hover:text-sr-text-primary transition-colors">
+              Optional: text me checkout/order status and availability updates. Message/data rates may apply; reply STOP to opt out.
+            </span>
+</label>
+</div>
+</section>
+<!-- Submit Button -->
+<button id="submit-btn" class="w-full py-4 bg-sr-text-primary text-white font-display font-bold text-[15px] tracking-[-0.01em] hover:bg-black transition-all rounded-2xl flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed" type="submit" disabled>
+<span id="btn-text">Submit Order-Intent Request</span>
+<span id="btn-spinner" class="hidden"><span class="spinner"></span></span>
+<span id="btn-arrow" class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Security row -->
+<div class="flex items-center justify-center gap-4 text-sr-text-tertiary">
+<span class="material-symbols-outlined" style="font-size:16px; font-variation-settings:'FILL' 1;" data-icon="lock">lock</span>
+<span class="text-[10px] font-medium tracking-wider uppercase">No card entry</span>
+<span class="text-[10px]">|</span>
+<span class="text-[10px] font-medium tracking-wider uppercase">Inquiry only</span>
+<span class="text-[10px]">|</span>
+<span class="text-[10px] font-medium tracking-wider uppercase">Research-use review</span>
+</div>
+</form>
+<!-- Success Message (hidden by default) -->
+<div id="success-message" class="hidden text-center py-20 space-y-6">
+<div class="success-check inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-50">
+<span class="material-symbols-outlined text-green-500" style="font-size: 40px; font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-sr-text-primary">Inquiry Prepared</h2>
+<p class="text-sr-text-secondary text-[15px] max-w-md mx-auto leading-relaxed">Your inquiry is ready. Use the email draft that opened to contact Serenity Research Labs; no payment has been collected.</p>
+<p class="text-[11px] text-sr-text-tertiary uppercase tracking-widest font-semibold">Inquiry Ref: <span id="order-id" class="text-accent font-bold">---</span></p>
+<a href="../products_page/code.html" class="inline-flex items-center gap-2 text-accent font-semibold text-sm hover:gap-3 transition-all">
+        Return to Catalog <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Request Summary -->
+<div class="lg:col-span-5 order-1 lg:order-2">
+<div class="lg:sticky lg:top-28 space-y-6">
+<!-- Summary Card -->
+<div class="bg-sr-offwhite rounded-2xl p-6 sm:p-8">
+<h2 class="font-display text-sm font-bold tracking-[-0.01em] text-sr-text-primary mb-6">Request Summary</h2>
+<div id="cart-items" class="space-y-5 mb-6">
+<!-- Cart items populated by JS -->
+</div>
+<!-- Promo Code -->
+<div class="border-t border-black/[0.06] pt-5 mb-5">
+<div class="flex gap-2">
+<input class="flex-grow bg-white border border-black/[0.08] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent text-sr-text-primary font-medium uppercase tracking-wider transition-all" id="promo" placeholder="Promo code" type="text"/>
+<button id="apply-promo-btn" class="bg-sr-text-primary text-white px-5 py-3 rounded-xl font-semibold text-xs tracking-wide hover:bg-black transition-colors" type="button" onclick="applyPromo()">Apply</button>
+</div>
+<p id="promo-status" class="text-[11px] mt-2 text-sr-text-tertiary font-medium">SERENITY10 unlocks only after SMS opt-in</p>
+</div>
+<!-- Totals -->
+<div class="border-t border-black/[0.06] pt-5 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-sr-text-secondary">Subtotal</span>
+<span id="subtotal-display" class="font-medium text-sr-text-primary">$0.00</span>
+</div>
+<div id="discount-row" class="flex justify-between text-sm hidden">
+<span class="text-green-600">Discount (10%)</span>
+<span id="discount-display" class="font-medium text-green-600">-$0.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-sr-text-secondary">Shipping</span>
+<span id="shipping-display" class="font-medium text-sr-text-primary">$7.99</span>
+</div>
+<div class="flex justify-between items-baseline pt-4 border-t border-black/[0.06]">
+<span class="font-display text-sm font-bold text-sr-text-primary">Total</span>
+<span id="total-display" class="font-display text-2xl font-extrabold tracking-[-0.03em] text-sr-text-primary">$0.00</span>
+</div>
+</div>
+</div>
+<!-- Trust Badges -->
+<div class="space-y-4 px-2">
+<div class="flex gap-3 items-center">
+<span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="lock">lock</span>
+<p class="text-[12px] text-sr-text-secondary leading-relaxed">Payments disabled pending approved processor/category evidence.</p>
+</div>
+<div class="flex gap-3 items-center">
+<span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="verified_user">verified_user</span>
+<p class="text-[12px] text-sr-text-secondary leading-relaxed">Discreet protective packaging. No external markings.</p>
+</div>
+<div class="flex gap-3 items-center">
+<span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="verified">verified</span>
+<p class="text-[12px] text-sr-text-secondary leading-relaxed">99%+ purity verified. COA when available for review.</p>
+</div>
+<div class="flex gap-3 items-center">
+<span class="material-symbols-outlined text-sr-text-tertiary" style="font-size:20px;" data-icon="undo">undo</span>
+<p class="text-[12px] text-sr-text-secondary leading-relaxed">Damaged products replaced free of charge.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FDA Disclaimer -->
+<section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
+<div class="max-w-3xl mx-auto text-center">
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Footer -->
 <footer class="bg-sr-offwhite w-full py-16 px-6 sm:px-8 border-t border-sr-border">
 <div class="grid grid-cols-1 md:grid-cols-4 gap-10 max-w-6xl mx-auto text-sm">
-  <div class="space-y-4">
-    <span class="font-display text-lg font-extrabold tracking-[-0.04em] text-sr-text-primary">SERENITY</span>
-    <p class="text-sr-text-secondary text-[13px] leading-relaxed max-w-xs">
+<div class="space-y-4">
+<span class="font-display text-lg font-extrabold tracking-[-0.04em] text-sr-text-primary">SERENITY</span>
+<p class="text-sr-text-secondary text-[13px] leading-relaxed max-w-xs">
       Advancing biochemical research through rigorous methodology and uncompromising purity standards.
     </p>
-  </div>
-  <div>
-    <h4 class="font-display font-bold text-sr-text-primary mb-5 text-xs tracking-wide uppercase">Resources</h4>
-    <ul class="space-y-3 text-sr-text-secondary text-[13px]">
-      <li><a class="hover:text-accent transition-colors" href="../about/code.html">Lab Analysis</a></li>
-      <li><a class="hover:text-accent transition-colors" href="../faq_page/code.html">Safety Protocols</a></li>
-      <li><a class="hover:text-accent transition-colors" href="../about/code.html">Lab Reports</a></li>
-    </ul>
-  </div>
-  <div>
-    <h4 class="font-display font-bold text-sr-text-primary mb-5 text-xs tracking-wide uppercase">Company</h4>
-    <ul class="space-y-3 text-sr-text-secondary text-[13px]">
-      <li><a class="hover:text-accent transition-colors" href="../about/code.html">About Us</a></li>
-      <li><a class="hover:text-accent transition-colors" href="mailto:support@serenityresearchlabs.com">Email Us</a></li>
-      <li><span class="text-sr-text-secondary text-[13px]">(916) 581-2242</span></li>
-      <li><a class="hover:text-accent transition-colors" href="../privacy/code.html">Privacy</a></li>
-      <li><a class="hover:text-accent transition-colors" href="../terms/code.html">Terms of Service</a></li>
-      <li><a class="hover:text-accent transition-colors" href="../refund/code.html">Refund Policy</a></li>
-      <li><a class="hover:text-accent transition-colors" href="../shipping/code.html">Shipping Policy</a></li>
-    </ul>
-  </div>
-  <div class="space-y-4">
-    <h4 class="font-display font-bold text-sr-text-primary mb-5 text-xs tracking-wide uppercase">Newsletter</h4>
-    <div class="flex gap-2">
-      <input class="bg-white border border-sr-border rounded-xl p-3 text-xs w-full focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-none transition-all" placeholder="Research Email" type="email"/>
-      <button class="bg-accent text-white p-3 rounded-xl hover:bg-accent-hover transition-colors">
-        <span class="material-symbols-outlined text-sm" data-icon="send">send</span>
-      </button>
-    </div>
-  </div>
+</div>
+<div>
+<h4 class="font-display font-bold text-sr-text-primary mb-5 text-xs tracking-wide uppercase">Resources</h4>
+<ul class="space-y-3 text-sr-text-secondary text-[13px]">
+<li><a class="hover:text-accent transition-colors" href="../about/code.html">Lab Analysis</a></li>
+<li><a class="hover:text-accent transition-colors" href="../faq_page/code.html">Safety documentation</a></li>
+<li><a class="hover:text-accent transition-colors" href="../about/code.html">Lab Reports</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-display font-bold text-sr-text-primary mb-5 text-xs tracking-wide uppercase">Company</h4>
+<ul class="space-y-3 text-sr-text-secondary text-[13px]">
+<li><a class="hover:text-accent transition-colors" href="../about/code.html">About Us</a></li>
+<li><a class="hover:text-accent transition-colors" href="mailto:support@serenityresearchlabs.com">Email Us</a></li>
+<li><span class="text-sr-text-secondary text-[13px]">(916) 581-2242</span></li>
+<li><a class="hover:text-accent transition-colors" href="../privacy/code.html">Privacy</a></li>
+<li><a class="hover:text-accent transition-colors" href="../terms/code.html">Terms of Service</a></li>
+<li><a class="hover:text-accent transition-colors" href="../refund/code.html">Refund Policy</a></li>
+<li><a class="hover:text-accent transition-colors" href="../shipping/code.html">Shipping Policy</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-display font-bold text-sr-text-primary mb-5 text-xs tracking-wide uppercase">Newsletter</h4>
+<div class="flex gap-2">
+<input class="bg-white border border-sr-border rounded-xl p-3 text-xs w-full focus:ring-2 focus:ring-accent/20 focus:border-accent focus:outline-none transition-all" placeholder="Research Email" type="email"/>
+<button class="bg-accent text-white p-3 rounded-xl hover:bg-accent-hover transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+</button>
+</div>
+</div>
 </div>
 <div class="max-w-6xl mx-auto mt-12 pt-6 border-t border-sr-border flex flex-col md:flex-row justify-between items-center gap-4">
-  <p class="text-sr-text-tertiary text-[10px] uppercase tracking-widest font-medium">
+<p class="text-sr-text-tertiary text-[10px] uppercase tracking-widest font-medium">
     &copy; 2026 Serenity Research Labs. For research use only. Not for human consumption.
   </p>
-  <div class="flex gap-6">
-    <a href="https://www.tiktok.com/@serenityresearchlabs" class="text-sr-text-tertiary hover:text-accent transition-colors text-xs font-semibold uppercase tracking-widest" rel="noopener noreferrer" target="_blank">TikTok</a>
-    <a href="https://www.instagram.com/serenityresearchlabs/" class="text-sr-text-tertiary hover:text-accent transition-colors text-xs font-semibold uppercase tracking-widest" rel="noopener noreferrer" target="_blank">Instagram</a>
-  </div>
+<div class="flex gap-6">
+<a href="https://www.tiktok.com/@serenityresearchlabs" class="text-sr-text-tertiary hover:text-accent transition-colors text-xs font-semibold uppercase tracking-widest" rel="noopener noreferrer" target="_blank">TikTok</a>
+<a href="https://www.instagram.com/serenityresearchlabs/" class="text-sr-text-tertiary hover:text-accent transition-colors text-xs font-semibold uppercase tracking-widest" rel="noopener noreferrer" target="_blank">Instagram</a>
+</div>
 </div>
 </footer>
-
 <script src="../js/site.js"></script>
 <script src="../js/chatbot.js"></script>
-
 <script>
 // =============================================================================
 // CART STATE — Loaded from localStorage (set by product pages via cart.js)
@@ -613,10 +569,10 @@ function renderCart() {
   if (cart.length === 0) {
     container.innerHTML = `
       <div class="text-center py-8">
-        <span class="material-symbols-outlined text-sr-text-tertiary text-4xl mb-3 block">shopping_cart</span>
-        <p class="text-sr-text-secondary font-medium text-sm mb-3">Your cart is empty</p>
-        <a href="../products_page/code.html" class="text-accent text-sm font-semibold hover:underline">Browse Products &rarr;</a>
-      </div>
+<span class="material-symbols-outlined text-sr-text-tertiary text-4xl mb-3 block">shopping_cart</span>
+<p class="text-sr-text-secondary font-medium text-sm mb-3">Your cart is empty</p>
+<a href="../products_page/code.html" class="text-accent text-sm font-semibold hover:underline">Browse Catalog Items &rarr;</a>
+</div>
     `;
     document.getElementById("submit-btn").disabled = true;
     return;
@@ -630,18 +586,18 @@ function renderCart() {
     const safePrice = parseFloat(item.price) || 0;
     container.innerHTML += `
       <div class="flex items-center gap-4">
-        <div class="w-14 h-14 bg-white rounded-xl flex-shrink-0 flex items-center justify-center" style="box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-          <span class="material-symbols-outlined text-accent text-2xl">${safeIcon}</span>
-        </div>
-        <div class="flex-grow min-w-0">
-          <h3 class="font-semibold text-sr-text-primary text-sm tracking-tight truncate">${safeName}</h3>
-          <p class="text-[11px] text-sr-text-tertiary font-medium">Qty: ${safeQty} &middot; ${safeDesc}</p>
-        </div>
-        <span class="font-semibold text-sr-text-primary text-sm tabular-nums mr-2">$${(safePrice * safeQty).toFixed(2)}</span>
-        <button onclick="removeFromCart('${escapeHtml(item.id)}')" class="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full text-sr-text-tertiary hover:text-red-500 hover:bg-red-50 transition-all duration-200" aria-label="Remove ${safeName}">
-          <span class="material-symbols-outlined text-[18px]">close</span>
-        </button>
-      </div>
+<div class="w-14 h-14 bg-white rounded-xl flex-shrink-0 flex items-center justify-center" style="box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+<span class="material-symbols-outlined text-accent text-2xl">${safeIcon}</span>
+</div>
+<div class="flex-grow min-w-0">
+<h3 class="font-semibold text-sr-text-primary text-sm tracking-tight truncate">${safeName}</h3>
+<p class="text-[11px] text-sr-text-tertiary font-medium">Qty: ${safeQty} &middot; ${safeDesc}</p>
+</div>
+<span class="font-semibold text-sr-text-primary text-sm tabular-nums mr-2">$${(safePrice * safeQty).toFixed(2)}</span>
+<button onclick="removeFromCart('${escapeHtml(item.id)}')" class="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full text-sr-text-tertiary hover:text-red-500 hover:bg-red-50 transition-all duration-200" aria-label="Remove ${safeName}">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
     `;
   });
 
@@ -819,7 +775,7 @@ function renderInquiryOnlyPaymentState() {
   }
   if (submit) {
     submit.disabled = cart.length === 0;
-    document.getElementById("btn-text").textContent = "Submit Inquiry";
+    document.getElementById("btn-text").textContent = "Submit Order-Intent Request";
   }
 }
 
@@ -889,7 +845,7 @@ function buildInquiryEmail(orderId = "") {
   const itemLines = payload.cartItems.map(item => `- ${item.name || item.id} x${item.quantity || 1} ($${Number(item.price || 0).toFixed(2)})`).join("%0D%0A");
   const subject = encodeURIComponent("Serenity Research Labs inquiry-only checkout");
   const body = encodeURIComponent([
-    "Payment collection is currently unavailable on the website. Please follow up with compliant ordering instructions once an approved payment rail is available.",
+    "Online checkout is temporarily unavailable while payment verification is completed. This is an order-intent/documentation request only; no order is final until eligibility, payment, and compliance review are completed.",
     "",
     `Name: ${payload.name}`,
     `Order intent ID: ${orderId || "pending"}`,
@@ -907,7 +863,7 @@ function buildInquiryEmail(orderId = "") {
     `Shipping estimate: $${shipping.toFixed(2)}`,
     `Total estimate: $${total.toFixed(2)}`,
     "",
-    "I acknowledge these products are strictly for laboratory research use only and not for human consumption.",
+    "I confirm that I am at least 21 years old and that I am purchasing these items only for qualified research use. I understand these items are not intended for human or animal use.",
   ].join("\n"));
   return `mailto:support@serenityresearchlabs.com?subject=${subject}&body=${body}`;
 }
@@ -1050,7 +1006,6 @@ checkRedirectResult();
 renderCheckoutPaymentState();
 </script>
 <script src="../js/cart.js"></script>
-
 <script src="../js/lead-capture.js"></script>
 </body>
 </html>

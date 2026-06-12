@@ -87,3 +87,48 @@ def test_klaviyo_list_membership_is_gated_by_matching_explicit_consent(monkeypat
     )
     assert no_consent["ok"] is True
     assert attached == []
+
+
+def test_sync_record_and_event_reports_partial_klaviyo_failures_without_raising(monkeypatch):
+    lifecycle = load_lifecycle_module(monkeypatch)
+
+    def fail_profile(*_args, **_kwargs):
+        raise RuntimeError("profile api unavailable")
+
+    event_calls = []
+
+    def fake_track(metric_name, record, properties=None, profile_id=""):
+        event_calls.append((metric_name, record["email"], profile_id, properties or {}))
+        return {"ok": True, "event_id": "event_1"}
+
+    monkeypatch.setattr(lifecycle, "sync_klaviyo_profile", fail_profile)
+    monkeypatch.setattr(lifecycle, "track_klaviyo_event", fake_track)
+
+    result = lifecycle.sync_record_and_event(
+        {"email": "researcher@example.com", "email_consent": True, "created_at": "2026-05-28T00:00:00+00:00"},
+        "Lead Captured",
+        event_properties={"source": "unit_test"},
+    )
+
+    assert result["profile"] == {"ok": False, "error": "profile api unavailable"}
+    assert result["event"] == {"ok": True, "event_id": "event_1"}
+    assert event_calls == [("Lead Captured", "researcher@example.com", "", {"source": "unit_test"})]
+
+
+def test_sync_record_and_event_keeps_successful_profile_result_when_event_sync_fails(monkeypatch):
+    lifecycle = load_lifecycle_module(monkeypatch)
+
+    monkeypatch.setattr(lifecycle, "sync_klaviyo_profile", lambda *_args, **_kwargs: {"ok": True, "profile_id": "profile_1", "lists": []})
+
+    def fail_event(*_args, **_kwargs):
+        raise RuntimeError("event api unavailable")
+
+    monkeypatch.setattr(lifecycle, "track_klaviyo_event", fail_event)
+
+    result = lifecycle.sync_record_and_event(
+        {"email": "researcher@example.com", "email_consent": True},
+        "Viewed Product",
+    )
+
+    assert result["profile"] == {"ok": True, "profile_id": "profile_1", "lists": []}
+    assert result["event"] == {"ok": False, "error": "event api unavailable"}

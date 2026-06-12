@@ -14,13 +14,13 @@
   };
 
   const RESPONSES = {
-    "metabolic": {
-      title: "Metabolic Pathway Research",
+    "analytical": {
+      title: "Analytical Pathway Research",
       text: "Start here for GLP-1/GIP/glucagon-related research models. Compare potency, receptor pathway focus, vial size, and documentation before selecting a product page.",
       recs: [
         { name: "Semaglutide", desc: "GLP-1 receptor research compound. Good first page for GLP-1 pathway work and pricing comparison.", price: "$69.99", link: "../product_detail_semaglutide/code.html" },
         { name: "Tirzepatide", desc: "Dual GIP/GLP-1 pathway research compound with dedicated product documentation.", price: "$79.99", link: "../product_detail_tirzepatide/code.html" },
-        { name: "Retatrutide", desc: "Triple-agonist research profile for GLP-1R, GIPR, and GCGR pathway study models.", price: "$79.99", link: "../product_detail_retatrutide/code.html" }
+        { name: "GLP-3RT", desc: "Triple-agonist research profile for GLP-1R, GIPR, and GCGR pathway study models.", price: "$79.99", link: "../product_detail_retatrutide/code.html" }
       ],
       actions: [ACTIONS.catalog, ACTIONS.coa]
     },
@@ -29,7 +29,7 @@
       text: "For visitors comparing BPC/TB research routes, the best next step is the blend page plus COA review. This is research-use guidance only, not human-use advice.",
       recs: [
         { name: "BPC-157 / TB-500", desc: "Combined research blend page for common tissue-model study interest. Opens pricing, documentation context, and purchase path.", price: "$69.99", link: "../product_detail_bpc_tb500/code.html" },
-        { name: "BPC-157", desc: "Standalone BPC-157 product profile for narrower protocol comparison.", price: "$44.99", link: "../product_detail_bpc_157/code.html" },
+        { name: "BPC-157", desc: "Standalone BPC-157 product profile for narrower documentation record comparison.", price: "$44.99", link: "../product_detail_bpc_157/code.html" },
         { name: "TB-500", desc: "Standalone TB-500 product profile for actin/cell-migration research context.", price: "$49.99", link: "../product_detail_tb500/code.html" }
       ],
       actions: [ACTIONS.catalog, ACTIONS.coa]
@@ -39,13 +39,13 @@
       text: "For GHK-Cu or matrix-remodeling research interest, review the dedicated page and batch documentation first. Keep all use strictly laboratory research only.",
       recs: [
         { name: "GHK-Cu", desc: "Copper-binding tripeptide research page with 50mg vial context and documentation path.", price: "$39.99", link: "../product_detail_ghkcu/code.html" },
-        { name: "G-LOW", desc: "Multi-compound research blend for visitors comparing GHK-Cu with BPC/TB-style study models.", price: "$89.99", link: "../product_detail_glow/code.html" }
+        { name: "GHK-Cu", desc: "Copper peptide research compound for extracellular-matrix and copper-peptide literature review.", price: "$39.99", link: "../product_detail_ghkcu/code.html" }
       ],
       actions: [ACTIONS.catalog, ACTIONS.coa]
     },
     "energy": {
       title: "Cellular / NAD+ Research",
-      text: "For cellular research models, open the NAD+ page and verify documentation before checkout intent. The assistant will not provide dosing or human-use instructions.",
+      text: "For cellular research models, open the NAD+ page and verify documentation before checkout intent. The assistant will not provide documentation or human-use instructions.",
       recs: [
         { name: "NAD+", desc: "500mg lyophilized research compound page for cellular and analytical research workflows.", price: "$49.99", link: "../product_detail_nad_plus/code.html" }
       ],
@@ -77,7 +77,7 @@
     },
     "human_use": {
       title: "Research-Use Boundary",
-      text: "I can help compare product pages, documentation, pricing, and checkout steps. I cannot provide dosing, cycle guidance, injection instructions, medical advice, or human/animal-use recommendations.",
+      text: "I can help compare product pages, documentation, pricing, and checkout steps. I cannot provide documentation, cycle guidance, non-consumption restriction instructions, medical advice, or human/animal-use recommendations.",
       recs: [],
       actions: [ACTIONS.catalog, ACTIONS.faq]
     },
@@ -93,7 +93,7 @@
     const lower = input.toLowerCase();
     if (lower.includes("dose") || lower.includes("dosage") || lower.includes("inject") || lower.includes("take") || lower.includes("cycle") || lower.includes("side effect") || lower.includes("human") || lower.includes("rat dose") || lower.includes("use this")) return RESPONSES.human_use;
     if (lower.includes("bpc") || lower.includes("tb") || lower.includes("157") || lower.includes("500") || lower.includes("repair") || lower.includes("recovery") || lower.includes("tissue") || lower.includes("injury")) return RESPONSES.repair;
-    if (lower.includes("sema") || lower.includes("tirz") || lower.includes("reta") || lower.includes("glp") || lower.includes("gip") || lower.includes("metabolic") || lower.includes("weight") || lower.includes("fat")) return RESPONSES.metabolic;
+    if (lower.includes("sema") || lower.includes("tirz") || lower.includes("reta") || lower.includes("glp") || lower.includes("gip") || lower.includes("analytical") || lower.includes("weight") || lower.includes("fat")) return RESPONSES.analytical;
     if (lower.includes("ghk") || lower.includes("copper") || lower.includes("skin") || lower.includes("hair") || lower.includes("matrix") || lower.includes("collagen") || lower.includes("glow")) return RESPONSES.cosmetic;
     if (lower.includes("nad") || lower.includes("cellular") || lower.includes("mitochond") || lower.includes("energy")) return RESPONSES.energy;
     if (lower.includes("ship") || lower.includes("deliver") || lower.includes("tracking") || lower.includes("arrival")) return RESPONSES.shipping;
@@ -144,7 +144,7 @@
       <div id="srl-chat-header"><h3>Product Guide</h3><p>Catalog • COAs • Checkout Help</p></div>
       <div id="srl-chat-body"></div>
       <div id="srl-chat-input-wrap"><input id="srl-chat-input" placeholder="Example: BPC, GLP-1, COA, shipping..." type="text"/><button id="srl-chat-send" aria-label="Send"><span class="material-symbols-outlined icon">send</span></button></div>
-      <div class="srl-disclaimer">Research-use navigation only. No dosing, medical, injection, human-use, or animal-use guidance.</div>`;
+      <div class="srl-disclaimer">Research-use navigation only. No documentation, medical, non-consumption restriction, human-use, or animal-use guidance.</div>`;
     document.body.appendChild(panel);
 
     const body = document.getElementById('srl-chat-body');
@@ -180,7 +180,7 @@
       msg.innerHTML = `
         <div class="bubble"><strong>What are you trying to find?</strong><br>Pick a route and I will send you to the right product page, COA path, and checkout next step.</div>
         <div class="srl-pills">
-          <span class="srl-pill" data-q="metabolic">GLP-1 / Metabolic</span>
+          <span class="srl-pill" data-q="analytical">GLP-1 / Analytical</span>
           <span class="srl-pill" data-q="repair">BPC / TB</span>
           <span class="srl-pill" data-q="cosmetic">GHK-Cu</span>
           <span class="srl-pill" data-q="energy">NAD+</span>

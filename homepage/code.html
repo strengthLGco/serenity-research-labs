@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Serenity Research Labs | Research-Grade Peptides</title>
+<title>Serenity Research Labs | Qualified Research Materials</title>
 <meta name="description" content="Research-use-only peptides with 99%+ purity, clear COAs, batch documentation pathway, responsive support, and clear fulfillment communication."/>
 <meta name="theme-color" content="#000000"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -47,7 +47,7 @@
   }
   @keyframes shimmer { 0%,100% { background-position: -200% 0; } 50% { background-position: 200% 0; } }
 
-  /* Product image float */
+  /* Catalog Item image float */
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
@@ -64,52 +64,41 @@
 </style>
 </head>
 <body class="bg-white antialiased">
-
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Age Verification Modal -->
 <div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(0,0,0,0.92);">
-  <div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
-    <div class="mb-8">
-      <span class="font-display text-2xl font-extrabold tracking-[-0.04em] text-sr-text-primary block">SERENITY</span>
-      <p class="sr-label text-accent mt-1">Research Labs</p>
-    </div>
-    <h2 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-2">Age Verification Required</h2>
-    <p class="text-sr-text-secondary text-sm mb-8 leading-relaxed">You must be 18 years or older to access this site. All products are sold exclusively for <em>in vitro</em> research purposes.</p>
-    <div class="flex gap-3 mb-6 justify-center">
-      <input type="text" id="age-mm" placeholder="MM" maxlength="2" inputmode="numeric" class="w-20 text-center border border-sr-border rounded-xl py-3.5 text-lg font-medium font-display focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"/>
-      <span class="text-sr-text-tertiary text-2xl self-center font-light">/</span>
-      <input type="text" id="age-dd" placeholder="DD" maxlength="2" inputmode="numeric" class="w-20 text-center border border-sr-border rounded-xl py-3.5 text-lg font-medium font-display focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"/>
-      <span class="text-sr-text-tertiary text-2xl self-center font-light">/</span>
-      <input type="text" id="age-yyyy" placeholder="YYYY" maxlength="4" inputmode="numeric" class="w-28 text-center border border-sr-border rounded-xl py-3.5 text-lg font-medium font-display focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all"/>
-    </div>
-    <button onclick="verifyAge()" class="sr-btn-primary w-full text-base py-4">Enter Site</button>
-    <p class="text-sr-text-tertiary text-[10px] mt-5 tracking-wide">By entering, you confirm you are 18+ and agree to our Terms of Service</p>
-  </div>
+<div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
+<div class="mb-8">
+<span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
+<p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
+</div>
+<h2 class="text-xl font-bold tracking-tight mb-2">21+ Access Required</h2>
+<p class="text-gray-500 text-sm mb-8 leading-relaxed">This website contains research-material catalog information intended only for adults 21 years of age or older. By entering, you confirm that you are at least 21 and understand that products listed here are not for human or animal use.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="verifyAge()" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">I am 21 or older</button>
+<a href="https://www.google.com/" class="flex-1 border border-gray-200 text-gray-700 py-4 rounded-xl font-bold text-base hover:bg-gray-50 transition-colors">Exit</a>
+</div>
+</div>
 </div>
 <script>
 function verifyAge() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
   function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
-  var mm = parseInt(document.getElementById('age-mm').value);
-  var dd = parseInt(document.getElementById('age-dd').value);
-  var yyyy = parseInt(document.getElementById('age-yyyy').value);
-  if (!mm || !dd || !yyyy || yyyy > 2026 || yyyy < 1900 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-    alert('Please enter a valid date of birth.');
-    return;
-  }
-  var today = new Date();
-  var birth = new Date(yyyy, mm - 1, dd);
-  var age = today.getFullYear() - birth.getFullYear();
-  var m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  if (age >= 18) {
-    saveAgeProof();
-    document.getElementById('age-gate').style.display = 'none';
-    document.body.style.overflow = '';
-    fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
-    window.dispatchEvent(new CustomEvent('serenity:age-verified'));
-  } else {
-    alert('You must be 18 or older to access this site.');
-  }
+  saveAgeProof();
+  var gate = document.getElementById('age-gate');
+  if (gate) gate.style.display = 'none';
+  document.body.style.overflow = '';
+  fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
+  window.dispatchEvent(new CustomEvent('serenity:age-verified'));
 }
 (function initInlineAgeGate() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
@@ -131,456 +120,431 @@ function verifyAge() {
     .catch(function() { if (!hasAgeProof()) showGate(); });
 })();
 </script>
-
-<!-- Compliance Banner -->
-<div class="bg-sr-dark text-white text-center py-2.5 w-full promo-shimmer">
-  <p class="text-[11px] font-medium tracking-wider uppercase font-body">
-    Research use only &nbsp;&middot;&nbsp; <span class="text-white/45">Not for human consumption</span>
-  </p>
-</div>
-
 <!-- Navigation -->
 <header class="w-full sr-nav-glass">
-  <nav class="flex justify-between items-center px-6 md:px-10 h-20 max-w-[1120px] mx-auto">
-    <a href="../homepage/code.html" class="flex items-center gap-2">
-      <span class="font-display text-xl font-extrabold tracking-[-0.04em] text-sr-text-primary">SERENITY</span>
-    </a>
-    <div class="hidden md:flex items-center gap-10 sr-desktop-nav text-[13px] font-medium font-body">
-      <a class="text-sr-text-primary hover:text-accent transition-colors duration-300" href="../homepage/code.html">Home</a>
-      <a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../products_page/code.html">Shop</a>
-      <a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../faq_page/code.html">Support</a>
-      <a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../about/code.html">About</a>
-      <a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../coa/index.html">COA Library</a>
-    </div>
-    <div class="flex items-center gap-4">
-      <div class="relative cursor-pointer" data-cart-link>
-        <span class="material-symbols-outlined text-sr-text-primary hover:text-accent transition-colors duration-300" style="font-size:22px;">shopping_bag</span>
-        <span data-cart-badge class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[9px] font-bold text-white hidden badge-pulse">0</span>
-      </div>
-      <button class="md:hidden ml-1" onclick="openMobileMenu()">
-        <span class="material-symbols-outlined text-sr-text-primary" style="font-size:24px;">menu</span>
-      </button>
-    </div>
-  </nav>
+<nav class="flex justify-between items-center px-6 md:px-10 h-20 max-w-[1120px] mx-auto">
+<a href="../homepage/code.html" class="flex items-center gap-2">
+<span class="font-display text-xl font-extrabold tracking-[-0.04em] text-sr-text-primary">SERENITY</span>
+</a>
+<div class="hidden md:flex items-center gap-10 sr-desktop-nav text-[13px] font-medium font-body">
+<a class="text-sr-text-primary hover:text-accent transition-colors duration-300" href="../homepage/code.html">Home</a>
+<a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../products_page/code.html">Catalog</a>
+<a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../faq_page/code.html">Support</a>
+<a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../about/code.html">About</a>
+<a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../coa/index.html">COA Library</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative cursor-pointer" data-cart-link>
+<span class="material-symbols-outlined text-sr-text-primary hover:text-accent transition-colors duration-300" style="font-size:22px;">shopping_bag</span>
+<span data-cart-badge class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[9px] font-bold text-white hidden badge-pulse">0</span>
+</div>
+<button class="md:hidden ml-1" onclick="openMobileMenu()">
+<span class="material-symbols-outlined text-sr-text-primary" style="font-size:24px;">menu</span>
+</button>
+</div>
+</nav>
 </header>
-
 <!-- Mobile Menu -->
 <div id="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
 <div id="mobile-menu">
-  <button class="close-btn" onclick="closeMobileMenu()">
-    <span class="material-symbols-outlined text-sr-text-primary" style="font-size:24px;">close</span>
-  </button>
-  <a href="../homepage/code.html">Home</a>
-  <a href="../products_page/code.html">Shop</a>
-  <a href="../faq_page/code.html">Support</a>
-  <a href="../about/code.html">About</a>
-  <a href="../checkout/code.html">Cart</a>
+<button class="close-btn" onclick="closeMobileMenu()">
+<span class="material-symbols-outlined text-sr-text-primary" style="font-size:24px;">close</span>
+</button>
+<a href="../homepage/code.html">Home</a>
+<a href="../products_page/code.html">Catalog</a>
+<a href="../faq_page/code.html">Support</a>
+<a href="../about/code.html">About</a>
+<a href="../checkout/code.html">Cart</a>
 </div>
-
 <main>
-
-  <!-- ============================================================ -->
-  <!-- HERO — Signal Bio inspired: proof first, product visible, no hype -->
-  <!-- ============================================================ -->
-  <section class="relative bg-sr-dark min-h-[92vh] flex items-center px-6 overflow-hidden">
-    <div class="sr-orbital-bg"></div>
-    <div class="sr-container relative z-10 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center py-20 md:py-28">
-      <div class="sr-fade-up text-left">
-        <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 mb-6 backdrop-blur-xl">
-          <span class="h-2 w-2 rounded-full bg-accent shadow-[0_0_18px_rgba(10,132,255,0.9)]"></span>
-          <p class="sr-label text-accent/90 tracking-[0.18em]">US-based • COA-forward • Research use only</p>
-        </div>
-        <h1 class="sr-display text-5xl sm:text-6xl md:text-[82px] text-white mb-8">
-          Premium research peptides<br class="hidden md:block"/> without the sketchy-storefront feel.
+<!-- ============================================================ -->
+<!-- HERO — Signal Bio inspired: proof first, product visible, no hype -->
+<!-- ============================================================ -->
+<section class="relative bg-sr-dark min-h-[92vh] flex items-center px-6 overflow-hidden">
+<div class="sr-orbital-bg"></div>
+<div class="sr-container relative z-10 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center py-20 md:py-28">
+<div class="sr-fade-up text-left">
+<div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 mb-6 backdrop-blur-xl">
+<span class="h-2 w-2 rounded-full bg-accent shadow-[0_0_18px_rgba(10,132,255,0.9)]"></span>
+<p class="sr-label text-accent/90 tracking-[0.18em]">US-based • COA-forward • Research use only</p>
+</div>
+<h1 class="sr-display text-5xl sm:text-6xl md:text-[82px] text-white mb-8">
+          Research Materials for Qualified Laboratory Use
         </h1>
-        <p class="font-body text-lg md:text-xl text-white/70 font-light mb-8 max-w-2xl leading-relaxed tracking-[-0.01em]">
-          A cleaner catalog for <em>in vitro</em> research compounds: visible pricing, batch documentation routes, fast support, backup checkout handling, and strict research-use guardrails before anyone reaches payment.
+<p class="font-body text-lg md:text-xl text-white/70 font-light mb-8 max-w-2xl leading-relaxed tracking-[-0.01em]">
+          Cataloged reference materials supplied with documentation for independent research settings. Not for human consumption, clinical use, diagnostic use, veterinary use, or therapeutic use.
         </p>
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-9">
-          <a href="../products_page/code.html" class="sr-btn-primary px-10 py-4 text-[15px]">Shop Research Catalog</a>
-          <a href="../coa/index.html" class="sr-btn-secondary text-white/70 hover:text-white">
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-9">
+<a href="../products_page/code.html" class="sr-btn-primary px-10 py-4 text-[15px]">View Research Catalog</a>
+<a href="../coa/index.html" class="sr-btn-secondary text-white/70 hover:text-white">
             Verify COAs first
             <span class="material-symbols-outlined text-sm">arrow_forward</span>
-          </a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl text-left">
-          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <span class="sr-label text-accent text-[9px]">Purity Proof</span>
-            <p class="mt-2 text-sm font-semibold text-white">99%+ purity positioning with COA paths</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <span class="sr-label text-accent text-[9px]">Fast Response</span>
-            <p class="mt-2 text-sm font-semibold text-white">US-based support and fulfillment communication</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-            <span class="sr-label text-accent text-[9px]">Checkout Resilience</span>
-            <p class="mt-2 text-sm font-semibold text-white">PayPal primary with manual backup rail capture</p>
-          </div>
-        </div>
-      </div>
-      <div class="sr-fade-up sr-fade-up-delay-1">
-        <div class="sr-lux-card rounded-[2rem] p-5 md:p-6 backdrop-blur-xl">
-          <div class="rounded-[1.5rem] bg-white p-5 md:p-7">
-            <div class="flex items-center justify-between gap-4 mb-5">
-              <div>
-                <p class="sr-label text-accent text-[9px] mb-2">Featured Research Route</p>
-                <h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">Metabolic pathway compounds</h2>
-              </div>
-              <span class="rounded-full bg-sr-offwhite px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sr-text-tertiary">COA route</span>
-            </div>
-            <div class="grid grid-cols-3 gap-3 mb-6">
-              <a href="../product_detail_semaglutide/code.html" class="rounded-2xl bg-sr-offwhite p-3 text-center hover:shadow-lg transition-all">
-                <img alt="Semaglutide research compound vial" class="mx-auto h-24 object-contain" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="eager"/>
-                <p class="mt-2 text-xs font-bold text-sr-text-primary">Semaglutide</p>
-                <p class="text-[11px] text-sr-text-tertiary">$69.99</p>
-              </a>
-              <a href="../product_detail_tirzepatide/code.html" class="rounded-2xl bg-sr-offwhite p-3 text-center hover:shadow-lg transition-all">
-                <img alt="Tirzepatide research compound vial" class="mx-auto h-24 object-contain" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="eager"/>
-                <p class="mt-2 text-xs font-bold text-sr-text-primary">Tirzepatide</p>
-                <p class="text-[11px] text-sr-text-tertiary">$79.99</p>
-              </a>
-              <a href="../product_detail_retatrutide/code.html" class="rounded-2xl bg-sr-offwhite p-3 text-center hover:shadow-lg transition-all">
-                <img alt="Retatrutide research compound vial" class="mx-auto h-24 object-contain" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" loading="eager"/>
-                <p class="mt-2 text-xs font-bold text-sr-text-primary">Retatrutide</p>
-                <p class="text-[11px] text-sr-text-tertiary">$79.99</p>
-              </a>
-            </div>
-            <div class="rounded-2xl border border-sr-border bg-sr-offwhite p-5">
-              <p class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary">Build the order after proof review.</p>
-              <p class="font-body text-sm text-sr-text-secondary mt-2 leading-relaxed">Start with documentation, choose the compound page, then checkout only after the research-use terms are clear.</p>
-              <div class="mt-4 flex flex-col sm:flex-row gap-3">
-                <a href="../products_page/code.html" class="sr-btn-primary py-3 px-5 text-sm">Open catalog</a>
-                <button type="button" onclick="window.SerenityLeadCapture && window.SerenityLeadCapture.show()" class="sr-btn-secondary justify-center py-3">Private email/SMS updates <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="sr-hero-glow"></div>
-    <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- TRUST BAR — Crisp white with metric emphasis -->
-  <!-- ============================================================ -->
-  <section class="py-8 bg-white border-y border-sr-border">
-    <div class="sr-container flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14 px-6">
-      <div class="flex items-center gap-3">
-        <span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">99%+</span>
-        <span class="sr-label text-sr-text-tertiary text-[10px]">Purity<br/>Verified</span>
-      </div>
-      <div class="w-px h-8 bg-sr-border hidden sm:block"></div>
-      <div class="flex items-center gap-3">
-        <span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">US</span>
-        <span class="sr-label text-sr-text-tertiary text-[10px]">Based<br/>Fulfillment</span>
-      </div>
-      <div class="w-px h-8 bg-sr-border hidden sm:block"></div>
-      <div class="flex items-center gap-3">
-        <span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">COA</span>
-        <span class="sr-label text-sr-text-tertiary text-[10px]">Batch<br/>Documentation</span>
-      </div>
-      <div class="w-px h-8 bg-sr-border hidden sm:block"></div>
-      <div class="flex items-center gap-3">
-        <span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">Fast</span>
-        <span class="sr-label text-sr-text-tertiary text-[10px]">Responsive<br/>Support</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- PREMIUM ASSURANCE — proof-forward conversion system -->
-  <!-- ============================================================ -->
-  <section class="bg-white py-14 md:py-20 border-b border-sr-border">
-    <div class="sr-container">
-      <div class="grid lg:grid-cols-[1fr_1.25fr] gap-8 lg:gap-12 items-stretch">
-        <div class="rounded-[2rem] bg-sr-dark p-8 md:p-10 text-white overflow-hidden relative sr-fade-up">
-          <p class="sr-label text-accent/80 mb-5">Before You Add To Cart</p>
-          <h2 class="font-display text-3xl md:text-5xl font-extrabold tracking-[-0.05em] leading-[1.02]">Verify the batch, the policy, and the use-case first.</h2>
-          <p class="font-body text-sm md:text-base text-white/58 mt-6 leading-relaxed">Serenity is built to feel like a premium research supplier instead of a hype storefront: clear documentation paths, catalog-matched pricing, strict research-use language, and a checkout flow that captures intent cleanly.</p>
-          <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-accent/20 blur-3xl"></div>
-        </div>
-        <div class="grid sm:grid-cols-3 gap-4 sr-fade-up sr-fade-up-delay-1">
-          <a href="../coa/index.html" class="rounded-[1.5rem] border border-sr-border bg-sr-offwhite p-6 hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-8">fact_check</span>
-            <p class="sr-label text-sr-text-tertiary text-[9px] mb-2">Step 01</p>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Check documentation</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Start with COA pages and batch status before evaluating any product.</p>
-          </a>
-          <a href="../products_page/code.html" class="rounded-[1.5rem] border border-sr-border bg-sr-offwhite p-6 hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-8">inventory_2</span>
-            <p class="sr-label text-sr-text-tertiary text-[9px] mb-2">Step 02</p>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Select the research SKU</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Product pages now route by catalog, price, vial format, and research category.</p>
-          </a>
-          <a href="../faq_page/code.html" class="rounded-[1.5rem] border border-sr-border bg-sr-offwhite p-6 hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-8">support_agent</span>
-            <p class="sr-label text-sr-text-tertiary text-[9px] mb-2">Step 03</p>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Confirm support path</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Shipping, refund, compliance, and contact links stay visible before checkout.</p>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- RESEARCH PATHFINDER — Route visitors without making claims -->
-  <!-- ============================================================ -->
-  <section class="sr-section bg-sr-offwhite">
-    <div class="sr-container">
-      <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
-        <div class="sr-fade-up">
-          <p class="sr-label text-accent mb-4">Research Pathfinder</p>
-          <h2 class="sr-headline text-4xl md:text-[56px] text-sr-text-primary">Find the right research category in 30 seconds.</h2>
-          <p class="font-body text-base text-sr-text-secondary mt-6 max-w-lg leading-relaxed">Not every visitor knows which product page to open first. Route by research category, review documentation, then choose the compound page that matches the study model.</p>
-          <p class="text-xs text-sr-text-tertiary mt-5 leading-relaxed">For lawful in vitro research only. Not for human consumption, clinical use, diagnostic use, or animal use.</p>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4 sr-fade-up sr-fade-up-delay-1">
-          <a href="../products_page/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-5">monitoring</span>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Metabolic pathway studies</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Semaglutide, Tirzepatide, Retatrutide and related research compounds.</p>
-          </a>
-          <a href="../product_detail_bpc_tb500/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-5">biotech</span>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Cell-migration research models</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Research-use blend routes such as BPC-157 / TB-500.</p>
-          </a>
-          <a href="../product_detail_ghkcu/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-5">science</span>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Copper peptide research</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">GHK-Cu documentation and product details for qualified research use.</p>
-          </a>
-          <a href="../product_detail_nad_plus/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
-            <span class="material-symbols-outlined text-accent mb-5">hub</span>
-            <h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">NAD+ / cellular research</h3>
-            <p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">NAD+ route for cellular and analytical research workflows.</p>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- BEST SELLERS — White section, elevated cards -->
-  <!-- ============================================================ -->
-  <section class="sr-section bg-white">
-    <div class="sr-container">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-        <div class="sr-fade-up">
-          <p class="sr-label text-accent mb-4">Most Popular</p>
-          <h2 class="sr-headline text-4xl md:text-[56px] text-sr-text-primary">Best Sellers</h2>
-        </div>
-        <a class="sr-btn-secondary sr-fade-up" href="../products_page/code.html">
-          View all <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
-        </a>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Semaglutide -->
-        <a href="../product_detail_semaglutide/code.html" class="sr-card group sr-fade-up">
-          <div class="aspect-[4/5] bg-sr-offwhite overflow-hidden flex items-center justify-center p-10">
-            <img alt="Semaglutide research compound vial" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 product-float" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="lazy"/>
-          </div>
-          <div class="p-6">
-            <p class="sr-label text-accent text-[10px] mb-1.5">Metabolic</p>
-            <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-1 group-hover:text-accent transition-colors duration-300">Semaglutide</h3>
-            <p class="text-sr-text-tertiary text-xs mb-3">10mg Lyophilized &middot; 99%+ Purity</p>
-            <p class="font-display text-lg md:text-xl font-bold text-sr-text-primary">$69.99</p>
-          </div>
-        </a>
-        <!-- Tirzepatide -->
-        <a href="../product_detail_tirzepatide/code.html" class="sr-card group sr-fade-up sr-fade-up-delay-1">
-          <div class="aspect-[4/5] bg-sr-offwhite overflow-hidden flex items-center justify-center p-10">
-            <img alt="Tirzepatide research compound vial" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 product-float" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
-          </div>
-          <div class="p-6">
-            <p class="sr-label text-accent text-[10px] mb-1.5">Metabolic</p>
-            <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-1 group-hover:text-accent transition-colors duration-300">Tirzepatide</h3>
-            <p class="text-sr-text-tertiary text-xs mb-3">10mg Lyophilized &middot; 99%+ Purity</p>
-            <p class="font-display text-lg md:text-xl font-bold text-sr-text-primary">$79.99</p>
-          </div>
-        </a>
-        <!-- BPC-157/TB-500 -->
-        <a href="../product_detail_bpc_tb500/code.html" class="sr-card group sr-fade-up sr-fade-up-delay-2">
-          <div class="aspect-[4/5] bg-sr-offwhite overflow-hidden flex items-center justify-center p-10">
-            <img alt="BPC-157/TB-500 research compound vial" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 product-float" src="../images/products/real-vials/bpc-157-tb-500-stack.webp?v=7" loading="lazy"/>
-          </div>
-          <div class="p-6">
-            <p class="sr-label text-accent text-[10px] mb-1.5">Research Blend</p>
-            <h3 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-1 group-hover:text-accent transition-colors duration-300">BPC-157/TB-500</h3>
-            <p class="text-sr-text-tertiary text-xs mb-3">Blend Lyophilized &middot; 99%+ Purity</p>
-            <p class="font-display text-lg md:text-xl font-bold text-sr-text-primary">$69.99</p>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY SERENITY — premium trust system, compact and readable -->
-  <!-- ============================================================ -->
-  <section class="sr-section bg-sr-dark overflow-hidden">
-    <div class="sr-container">
-      <div class="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-center">
-        <div class="sr-fade-up">
-          <p class="sr-label text-accent/75 mb-5 tracking-[0.2em]">Why Researchers Choose Us</p>
-          <h2 class="sr-headline text-4xl md:text-[56px] text-white" style="line-height:1.08">Built on rigor,<br/>not marketing.</h2>
-          <p class="font-body text-base md:text-lg text-white/58 mt-6 leading-relaxed max-w-xl">A cleaner buying path for research-use compounds: documented batches, simple product pages, fast support, and no confusing wellness claims.</p>
-          <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href="../coa/index.html" class="sr-btn-primary">Review COAs</a>
-            <a href="../faq_page/code.html" class="sr-btn-secondary text-white/65 hover:text-white">Shipping &amp; FAQ <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-          </div>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4 sr-fade-up sr-fade-up-delay-1">
-          <div class="sr-card-dark p-6 md:p-7">
-            <span class="material-symbols-outlined text-accent mb-5" style="font-size:28px;">biotech</span>
-            <h3 class="font-display text-lg font-bold tracking-[-0.01em] text-white mb-2">HPLC / MS Verified</h3>
-            <p class="font-body text-sm text-white/55 leading-relaxed">Batch-level testing and purity documentation are treated as the product, not an afterthought.</p>
-          </div>
-          <div class="sr-card-dark p-6 md:p-7">
-            <span class="material-symbols-outlined text-accent mb-5" style="font-size:28px;">inventory_2</span>
-            <h3 class="font-display text-lg font-bold tracking-[-0.01em] text-white mb-2">US Fulfillment</h3>
-            <p class="font-body text-sm text-white/55 leading-relaxed">Straightforward handling, protective packaging, and responsive order support for researchers.</p>
-          </div>
-          <div class="sr-card-dark p-6 md:p-7 sm:col-span-2">
-            <div class="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
-              <span class="material-symbols-outlined text-accent" style="font-size:30px;">verified</span>
-              <div>
-                <h3 class="font-display text-lg font-bold tracking-[-0.01em] text-white mb-2">Research-use guardrails stay clear.</h3>
-                <p class="font-body text-sm text-white/55 leading-relaxed">Product copy, checkout, chatbot guidance, and support language point visitors toward compliant documentation and product selection without medical-use promises.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- FULL CATALOG — compact conversion grid -->
-  <!-- ============================================================ -->
-  <section class="sr-section bg-sr-offwhite">
-    <div class="sr-container">
-      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sr-fade-up">
-        <div>
-          <p class="sr-label text-accent mb-4">Complete Selection</p>
-          <h2 class="sr-headline text-4xl md:text-[56px] text-sr-text-primary">Full Catalog</h2>
-          <p class="font-body text-base text-sr-text-secondary mt-5 max-w-2xl leading-relaxed">Scan the full line without getting trapped in a giant wall of stretched product cards. Every route opens a dedicated product page with pricing, documentation context, and research-use disclaimers.</p>
-        </div>
-        <a href="../products_page/code.html" class="sr-btn-primary shrink-0">Open full catalog</a>
-      </div>
-      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <a href="../product_detail_semaglutide/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="Semaglutide research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Metabolic</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Semaglutide</h3><p class="text-sr-text-tertiary text-xs mt-1">10mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$69.99</p></div>
-        </a>
-        <a href="../product_detail_tirzepatide/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="Tirzepatide research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Metabolic</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Tirzepatide</h3><p class="text-sr-text-tertiary text-xs mt-1">10mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$79.99</p></div>
-        </a>
-        <a href="../product_detail_retatrutide/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="Retatrutide research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Metabolic</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Retatrutide</h3><p class="text-sr-text-tertiary text-xs mt-1">5mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$79.99</p></div>
-        </a>
-        <a href="../product_detail_cjcipa/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="CJC/Ipamorelin research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/cjc-1295-ipamorelin-5mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Peptide Blend</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">CJC/Ipamorelin</h3><p class="text-sr-text-tertiary text-xs mt-1">20mg Blend Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$54.99</p></div>
-        </a>
-        <a href="../product_detail_ghkcu/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="GHK-Cu research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/ghk-cu-50mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Copper Peptide</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">GHK-Cu</h3><p class="text-sr-text-tertiary text-xs mt-1">50mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$39.99</p></div>
-        </a>
-        <a href="../product_detail_mt2/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="MT-2 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/mt-2-10mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Melanocortin</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">MT-2</h3><p class="text-sr-text-tertiary text-xs mt-1">10mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$34.99</p></div>
-        </a>
-        <a href="../product_detail_nad_plus/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="NAD+ research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/nad-plus-500mg.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Cellular Research</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">NAD+</h3><p class="text-sr-text-tertiary text-xs mt-1">500mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$49.99</p></div>
-        </a>
-        <a href="../product_detail_bpc_tb500/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
-          <img alt="BPC-157/TB-500 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/bpc-157-tb-500-stack.webp?v=7" loading="lazy"/>
-          <div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Research Blend</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">BPC-157/TB-500</h3><p class="text-sr-text-tertiary text-xs mt-1">Blend Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$69.99</p></div>
-        </a>
-        <a href="../products_page/code.html" class="rounded-2xl p-5 md:p-6 group sr-fade-up border border-accent/20 bg-sr-dark text-white hover:shadow-lg transition-all flex items-center justify-between gap-4">
-          <div><p class="sr-label text-accent mb-2">Need the rest?</p><h3 class="font-display text-xl font-bold tracking-[-0.02em]">Browse all compounds</h3><p class="text-white/55 text-sm mt-2">Open the dedicated catalog page for filters, stacks, and full details.</p></div>
-          <span class="material-symbols-outlined text-accent shrink-0">arrow_forward</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA — Deep black, commanding -->
-  <!-- ============================================================ -->
-  <section class="sr-section bg-sr-dark text-center relative overflow-hidden">
-    <div class="max-w-2xl mx-auto sr-fade-up relative z-10">
-      <h2 class="sr-headline text-4xl md:text-[56px] text-white mb-6">Start your research<br/>with confidence.</h2>
-      <p class="font-body text-base text-white/50 mb-12 max-w-md mx-auto leading-relaxed">Every compound is third-party verified, prepared with care, shipped with documentation, and backed by full batch records. No compromises.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="../products_page/code.html" class="sr-btn-primary px-10 py-4 text-[15px]">Browse Catalog</a>
-        <a href="../faq_page/code.html" class="sr-btn-secondary text-white/60 hover:text-white">
-          Shipping &amp; FAQ
-          <span class="material-symbols-outlined text-sm">arrow_forward</span>
-        </a>
-      </div>
-    </div>
-    <div class="sr-hero-glow"></div>
-  </section>
-
-</main>
-
-<!-- FDA Disclaimer -->
-<section class="bg-sr-offwhite py-10 px-6 border-t border-sr-border">
-<div class="sr-container max-w-3xl text-center">
-  <p class="text-xs text-sr-text-tertiary leading-relaxed">
-    <strong class="text-sr-text-secondary">Disclaimer:</strong> All products sold by Serenity Research Labs are intended for research purposes only and are not for human consumption. These statements have not been evaluated by the FDA. These products are not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
-  </p>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl text-left">
+<div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
+<span class="sr-label text-accent text-[9px]">Purity Proof</span>
+<p class="mt-2 text-sm font-semibold text-white">99%+ purity positioning with COA paths</p>
+</div>
+<div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
+<span class="sr-label text-accent text-[9px]">Fast Response</span>
+<p class="mt-2 text-sm font-semibold text-white">US-based support and fulfillment communication</p>
+</div>
+<div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
+<span class="sr-label text-accent text-[9px]">Checkout Resilience</span>
+<p class="mt-2 text-sm font-semibold text-white">PayPal primary with manual backup rail capture</p>
+</div>
+</div>
+</div>
+<div class="sr-fade-up sr-fade-up-delay-1">
+<div class="sr-lux-card rounded-[2rem] p-5 md:p-6 backdrop-blur-xl">
+<div class="rounded-[1.5rem] bg-white p-5 md:p-7">
+<div class="flex items-center justify-between gap-4 mb-5">
+<div>
+<p class="sr-label text-accent text-[9px] mb-2">Featured Research Route</p>
+<h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">Analytical-pathway catalog items</h2>
+</div>
+<span class="rounded-full bg-sr-offwhite px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sr-text-tertiary">COA route</span>
+</div>
+<div class="grid grid-cols-3 gap-3 mb-6">
+<a href="../product_detail_semaglutide/code.html" class="rounded-2xl bg-sr-offwhite p-3 text-center hover:shadow-lg transition-all">
+<img alt="Catalog Item RC-101 research compound vial" class="mx-auto h-24 object-contain" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="eager"/>
+<p class="mt-2 text-xs font-bold text-sr-text-primary">Catalog Item RC-101</p>
+<p class="text-[11px] text-sr-text-tertiary">$69.99</p>
+</a>
+<a href="../product_detail_tirzepatide/code.html" class="rounded-2xl bg-sr-offwhite p-3 text-center hover:shadow-lg transition-all">
+<img alt="Catalog Item RC-102 research compound vial" class="mx-auto h-24 object-contain" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="eager"/>
+<p class="mt-2 text-xs font-bold text-sr-text-primary">Catalog Item RC-102</p>
+<p class="text-[11px] text-sr-text-tertiary">$79.99</p>
+</a>
+<a href="../product_detail_retatrutide/code.html" class="rounded-2xl bg-sr-offwhite p-3 text-center hover:shadow-lg transition-all">
+<img alt="Catalog Item RC-103 research compound vial" class="mx-auto h-24 object-contain" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" loading="eager"/>
+<p class="mt-2 text-xs font-bold text-sr-text-primary">Catalog Item RC-103</p>
+<p class="text-[11px] text-sr-text-tertiary">$79.99</p>
+</a>
+</div>
+<div class="rounded-2xl border border-sr-border bg-sr-offwhite p-5">
+<p class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary">Review documentation before order request.</p>
+<p class="font-body text-sm text-sr-text-secondary mt-2 leading-relaxed">Start with documentation, choose the catalog item record, then submit an order request only after the research-use terms are clear.</p>
+<div class="mt-4 flex flex-col sm:flex-row gap-3">
+<a href="../products_page/code.html" class="sr-btn-primary py-3 px-5 text-sm">Open catalog</a>
+<button type="button" onclick="window.SerenityLeadCapture && window.SerenityLeadCapture.show()" class="sr-btn-secondary justify-center py-3">Private email/SMS updates <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sr-hero-glow"></div>
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;"></div>
+</section>
+<!-- ============================================================ -->
+<!-- TRUST BAR — Crisp white with metric emphasis -->
+<!-- ============================================================ -->
+<section class="py-8 bg-white border-y border-sr-border">
+<div class="sr-container flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-14 px-6">
+<div class="flex items-center gap-3">
+<span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">99%+</span>
+<span class="sr-label text-sr-text-tertiary text-[10px]">Purity<br/>Verified</span>
+</div>
+<div class="w-px h-8 bg-sr-border hidden sm:block"></div>
+<div class="flex items-center gap-3">
+<span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">US</span>
+<span class="sr-label text-sr-text-tertiary text-[10px]">Based<br/>Fulfillment</span>
+</div>
+<div class="w-px h-8 bg-sr-border hidden sm:block"></div>
+<div class="flex items-center gap-3">
+<span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">COA</span>
+<span class="sr-label text-sr-text-tertiary text-[10px]">Batch<br/>Documentation</span>
+</div>
+<div class="w-px h-8 bg-sr-border hidden sm:block"></div>
+<div class="flex items-center gap-3">
+<span class="font-display text-3xl font-extrabold tracking-[-0.04em] text-sr-text-primary">Fast</span>
+<span class="sr-label text-sr-text-tertiary text-[10px]">Responsive<br/>Support</span>
+</div>
 </div>
 </section>
-
+<!-- ============================================================ -->
+<!-- PREMIUM ASSURANCE — proof-forward conversion system -->
+<!-- ============================================================ -->
+<section class="bg-white py-14 md:py-20 border-b border-sr-border">
+<div class="sr-container">
+<div class="grid lg:grid-cols-[1fr_1.25fr] gap-8 lg:gap-12 items-stretch">
+<div class="rounded-[2rem] bg-sr-dark p-8 md:p-10 text-white overflow-hidden relative sr-fade-up">
+<p class="sr-label text-accent/80 mb-5">Before You Submit An Order Request</p>
+<h2 class="font-display text-3xl md:text-5xl font-extrabold tracking-[-0.05em] leading-[1.02]">Verify the batch, the policy, and the use-case first.</h2>
+<p class="font-body text-sm md:text-base text-white/58 mt-6 leading-relaxed">Serenity is built to feel like a premium research supplier instead of a hype storefront: clear documentation paths, catalog-matched pricing, strict research-use language, and a checkout flow that captures intent cleanly.</p>
+<div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-accent/20 blur-3xl"></div>
+</div>
+<div class="grid sm:grid-cols-3 gap-4 sr-fade-up sr-fade-up-delay-1">
+<a href="../coa/index.html" class="rounded-[1.5rem] border border-sr-border bg-sr-offwhite p-6 hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-8">fact_check</span>
+<p class="sr-label text-sr-text-tertiary text-[9px] mb-2">Step 01</p>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Check documentation</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Start with COA pages and batch status before evaluating any product.</p>
+</a>
+<a href="../products_page/code.html" class="rounded-[1.5rem] border border-sr-border bg-sr-offwhite p-6 hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-8">inventory_2</span>
+<p class="sr-label text-sr-text-tertiary text-[9px] mb-2">Step 02</p>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Select the catalog item</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Catalog pages now route by internal item code, catalog amount, documentation status, and research category.</p>
+</a>
+<a href="../faq_page/code.html" class="rounded-[1.5rem] border border-sr-border bg-sr-offwhite p-6 hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-8">support_agent</span>
+<p class="sr-label text-sr-text-tertiary text-[9px] mb-2">Step 03</p>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Confirm support path</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Shipping, refund, compliance, and contact links stay visible before checkout.</p>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- RESEARCH PATHFINDER — Route visitors without making claims -->
+<!-- ============================================================ -->
+<section class="sr-section bg-sr-offwhite">
+<div class="sr-container">
+<div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+<div class="sr-fade-up">
+<p class="sr-label text-accent mb-4">Research Pathfinder</p>
+<h2 class="sr-headline text-4xl md:text-[56px] text-sr-text-primary">Review the research catalog by category.</h2>
+<p class="font-body text-base text-sr-text-secondary mt-6 max-w-lg leading-relaxed">Browse by neutral research category, review documentation, then open the catalog item record that matches the independent study model.</p>
+<p class="text-xs text-sr-text-tertiary mt-5 leading-relaxed">For lawful in vitro research only. Not for human consumption, clinical use, diagnostic use, or animal use.</p>
+</div>
+<div class="grid sm:grid-cols-2 gap-4 sr-fade-up sr-fade-up-delay-1">
+<a href="../products_page/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-5">monitoring</span>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Analytical pathway studies</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Catalog Item RC-101, Catalog Item RC-102, Catalog Item RC-103 and related research compounds.</p>
+</a>
+<a href="../product_detail_bpc_tb500/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-5">biotech</span>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Cell-migration research models</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Research-use blend routes such as Catalog Item RC-203.</p>
+</a>
+<a href="../product_detail_ghkcu/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-5">science</span>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Copper peptide research</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Catalog Item RC-105 documentation and product details for qualified research use.</p>
+</a>
+<a href="../product_detail_nad_plus/code.html" class="bg-white rounded-3xl p-6 border border-sr-border hover:border-accent/30 hover:shadow-lg transition-all group">
+<span class="material-symbols-outlined text-accent mb-5">hub</span>
+<h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent transition-colors">Catalog Item RC-106 / cellular research</h3>
+<p class="font-body text-sm text-sr-text-secondary mt-3 leading-relaxed">Catalog Item RC-106 route for cellular and analytical research workflows.</p>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- BEST SELLERS — White section, elevated cards -->
+<!-- ============================================================ -->
+<section class="sr-section bg-white">
+<div class="sr-container">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+<div class="sr-fade-up">
+<p class="sr-label text-accent mb-4">Most Popular</p>
+<h2 class="sr-headline text-4xl md:text-[56px] text-sr-text-primary">Best Sellers</h2>
+</div>
+<a class="sr-btn-secondary sr-fade-up" href="../products_page/code.html">
+          View all <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Catalog Item RC-101 -->
+<a href="../product_detail_semaglutide/code.html" class="sr-card group sr-fade-up">
+<div class="aspect-[4/5] bg-sr-offwhite overflow-hidden flex items-center justify-center p-10">
+<img alt="Catalog Item RC-101 research compound vial" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 product-float" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="lazy"/>
+</div>
+<div class="p-6">
+<p class="sr-label text-accent text-[10px] mb-1.5">Analytical</p>
+<h3 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-1 group-hover:text-accent transition-colors duration-300">Catalog Item RC-101</h3>
+<p class="text-sr-text-tertiary text-xs mb-3">10mg Lyophilized &middot; 99%+ Purity</p>
+<p class="font-display text-lg md:text-xl font-bold text-sr-text-primary">$69.99</p>
+</div>
+</a>
+<!-- Catalog Item RC-102 -->
+<a href="../product_detail_tirzepatide/code.html" class="sr-card group sr-fade-up sr-fade-up-delay-1">
+<div class="aspect-[4/5] bg-sr-offwhite overflow-hidden flex items-center justify-center p-10">
+<img alt="Catalog Item RC-102 research compound vial" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 product-float" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
+</div>
+<div class="p-6">
+<p class="sr-label text-accent text-[10px] mb-1.5">Analytical</p>
+<h3 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-1 group-hover:text-accent transition-colors duration-300">Catalog Item RC-102</h3>
+<p class="text-sr-text-tertiary text-xs mb-3">10mg Lyophilized &middot; 99%+ Purity</p>
+<p class="font-display text-lg md:text-xl font-bold text-sr-text-primary">$79.99</p>
+</div>
+</a>
+<!-- Catalog Item RC-203 -->
+<a href="../product_detail_bpc_tb500/code.html" class="sr-card group sr-fade-up sr-fade-up-delay-2">
+<div class="aspect-[4/5] bg-sr-offwhite overflow-hidden flex items-center justify-center p-10">
+<img alt="Catalog Item RC-203 research compound vial" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 product-float" src="../images/products/real-vials/bpc-157-tb-500-stack.webp?v=7" loading="lazy"/>
+</div>
+<div class="p-6">
+<p class="sr-label text-accent text-[10px] mb-1.5">Research Blend</p>
+<h3 class="font-display text-xl font-bold tracking-[-0.02em] text-sr-text-primary mb-1 group-hover:text-accent transition-colors duration-300">Catalog Item RC-203</h3>
+<p class="text-sr-text-tertiary text-xs mb-3">Blend Lyophilized &middot; 99%+ Purity</p>
+<p class="font-display text-lg md:text-xl font-bold text-sr-text-primary">$69.99</p>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- WHY SERENITY — premium trust system, compact and readable -->
+<!-- ============================================================ -->
+<section class="sr-section bg-sr-dark overflow-hidden">
+<div class="sr-container">
+<div class="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16 items-center">
+<div class="sr-fade-up">
+<p class="sr-label text-accent/75 mb-5 tracking-[0.2em]">Why Researchers Choose Us</p>
+<h2 class="sr-headline text-4xl md:text-[56px] text-white" style="line-height:1.08">Built on rigor,<br/>not marketing.</h2>
+<p class="font-body text-base md:text-lg text-white/58 mt-6 leading-relaxed max-w-xl">A cleaner buying path for research-use compounds: documented batches, simple product pages, fast support, and no confusing wellness claims.</p>
+<div class="mt-8 flex flex-col sm:flex-row gap-3">
+<a href="../coa/index.html" class="sr-btn-primary">Review COAs</a>
+<a href="../faq_page/code.html" class="sr-btn-secondary text-white/65 hover:text-white">Shipping &amp; FAQ <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<div class="grid sm:grid-cols-2 gap-4 sr-fade-up sr-fade-up-delay-1">
+<div class="sr-card-dark p-6 md:p-7">
+<span class="material-symbols-outlined text-accent mb-5" style="font-size:28px;">biotech</span>
+<h3 class="font-display text-lg font-bold tracking-[-0.01em] text-white mb-2">HPLC / MS Verified</h3>
+<p class="font-body text-sm text-white/55 leading-relaxed">Batch-level testing and purity documentation are treated as the product, not an afterthought.</p>
+</div>
+<div class="sr-card-dark p-6 md:p-7">
+<span class="material-symbols-outlined text-accent mb-5" style="font-size:28px;">inventory_2</span>
+<h3 class="font-display text-lg font-bold tracking-[-0.01em] text-white mb-2">US Fulfillment</h3>
+<p class="font-body text-sm text-white/55 leading-relaxed">Straightforward handling, protective packaging, and responsive order support for researchers.</p>
+</div>
+<div class="sr-card-dark p-6 md:p-7 sm:col-span-2">
+<div class="grid sm:grid-cols-[auto_1fr] gap-4 items-start">
+<span class="material-symbols-outlined text-accent" style="font-size:30px;">verified</span>
+<div>
+<h3 class="font-display text-lg font-bold tracking-[-0.01em] text-white mb-2">Research-use guardrails stay clear.</h3>
+<p class="font-body text-sm text-white/55 leading-relaxed">Catalog copy, checkout, chatbot guidance, and support language point visitors toward compliant documentation and product selection without medical-use promises.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- FULL CATALOG — compact conversion grid -->
+<!-- ============================================================ -->
+<section class="sr-section bg-sr-offwhite">
+<div class="sr-container">
+<div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sr-fade-up">
+<div>
+<p class="sr-label text-accent mb-4">Complete Selection</p>
+<h2 class="sr-headline text-4xl md:text-[56px] text-sr-text-primary">Full Catalog</h2>
+<p class="font-body text-base text-sr-text-secondary mt-5 max-w-2xl leading-relaxed">Scan the full line without getting trapped in a giant wall of stretched product cards. Every route opens a dedicated product page with pricing, documentation context, and research-use disclaimers.</p>
+</div>
+<a href="../products_page/code.html" class="sr-btn-primary shrink-0">Open full catalog</a>
+</div>
+<div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+<a href="../product_detail_semaglutide/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-101 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Analytical</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-101</h3><p class="text-sr-text-tertiary text-xs mt-1">10mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$69.99</p></div>
+</a>
+<a href="../product_detail_tirzepatide/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-102 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Analytical</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-102</h3><p class="text-sr-text-tertiary text-xs mt-1">10mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$79.99</p></div>
+</a>
+<a href="../product_detail_retatrutide/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-103 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Analytical</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-103</h3><p class="text-sr-text-tertiary text-xs mt-1">5mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$79.99</p></div>
+</a>
+<a href="../product_detail_cjcipa/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-104 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/cjc-1295-ipamorelin-5mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Peptide Blend</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-104</h3><p class="text-sr-text-tertiary text-xs mt-1">20mg Blend Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$54.99</p></div>
+</a>
+<a href="../product_detail_ghkcu/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-105 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/ghk-cu-50mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Copper Peptide</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-105</h3><p class="text-sr-text-tertiary text-xs mt-1">50mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$39.99</p></div>
+</a>
+<a href="../product_detail_mt2/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-107 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/mt-2-10mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Melanocortin</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-107</h3><p class="text-sr-text-tertiary text-xs mt-1">10mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$34.99</p></div>
+</a>
+<a href="../product_detail_nad_plus/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-106 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/nad-plus-500mg.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Cellular Research</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-106</h3><p class="text-sr-text-tertiary text-xs mt-1">500mg Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$49.99</p></div>
+</a>
+<a href="../product_detail_bpc_tb500/code.html" class="bg-white rounded-2xl p-4 md:p-5 group sr-fade-up border border-sr-border hover:border-accent/25 hover:shadow-lg transition-all flex gap-4 items-center">
+<img alt="Catalog Item RC-203 research compound vial" class="w-20 h-20 md:w-24 md:h-24 object-contain rounded-xl bg-sr-offwhite p-3 shrink-0" src="../images/products/real-vials/bpc-157-tb-500-stack.webp?v=7" loading="lazy"/>
+<div class="min-w-0"><p class="text-accent text-[10px] font-semibold tracking-wide uppercase mb-1">Research Blend</p><h3 class="font-display text-lg font-bold tracking-[-0.02em] text-sr-text-primary group-hover:text-accent">Catalog Item RC-203</h3><p class="text-sr-text-tertiary text-xs mt-1">Blend Lyophilized &middot; 99%+ Purity</p><p class="font-display text-lg font-bold text-sr-text-primary mt-2">$69.99</p></div>
+</a>
+<a href="../products_page/code.html" class="rounded-2xl p-5 md:p-6 group sr-fade-up border border-accent/20 bg-sr-dark text-white hover:shadow-lg transition-all flex items-center justify-between gap-4">
+<div><p class="sr-label text-accent mb-2">Need the rest?</p><h3 class="font-display text-xl font-bold tracking-[-0.02em]">Browse all compounds</h3><p class="text-white/55 text-sm mt-2">Open the dedicated catalog page for filters, catalog groups, and full details.</p></div>
+<span class="material-symbols-outlined text-accent shrink-0">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- CTA — Deep black, commanding -->
+<!-- ============================================================ -->
+<section class="sr-section bg-sr-dark text-center relative overflow-hidden">
+<div class="max-w-2xl mx-auto sr-fade-up relative z-10">
+<h2 class="sr-headline text-4xl md:text-[56px] text-white mb-6">Start your research<br/>with confidence.</h2>
+<p class="font-body text-base text-white/50 mb-12 max-w-md mx-auto leading-relaxed">Every compound is third-party verified, prepared with care, shipped with documentation, and backed by full batch records. No compromises.</p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<a href="../products_page/code.html" class="sr-btn-primary px-10 py-4 text-[15px]">Browse Catalog</a>
+<a href="../faq_page/code.html" class="sr-btn-secondary text-white/60 hover:text-white">
+          Shipping &amp; FAQ
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="sr-hero-glow"></div>
+</section>
+</main>
+<!-- FDA Disclaimer -->
+<section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
+<div class="max-w-3xl mx-auto text-center">
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Footer -->
 <footer class="bg-sr-offwhite py-16 px-6 border-t border-sr-border">
-  <div class="sr-container">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
-      <div class="col-span-2 md:col-span-1">
-        <span class="font-display text-xl font-extrabold tracking-[-0.04em] text-sr-text-primary block mb-4">SERENITY</span>
-        <p class="font-body text-sm text-sr-text-secondary leading-relaxed max-w-xs">Research-grade peptides backed by rigorous third-party testing and full documentation.</p>
-      </div>
-      <div>
-        <h4 class="sr-label text-sr-text-primary mb-5 text-[10px]">Products</h4>
-        <ul class="space-y-3 text-sm font-body">
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../products_page/code.html">All Peptides</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../faq_page/code.html">FAQ</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../coa/index.html">COA Library</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="sr-label text-sr-text-primary mb-5 text-[10px]">Legal</h4>
-        <ul class="space-y-3 text-sm font-body">
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../terms/code.html">Terms of Service</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../privacy/code.html">Privacy Policy</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../refund/code.html">Refund Policy</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../shipping/code.html">Shipping Policy</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="sr-label text-sr-text-primary mb-5 text-[10px]">Connect</h4>
-        <ul class="space-y-3 text-sm font-body">
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="https://www.tiktok.com/@serenityresearchlabs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="https://www.instagram.com/serenityresearchlabs/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../about/code.html">About Us</a></li>
-          <li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="mailto:support@serenityresearchlabs.com">Email Us</a></li>
-          <li><span class="text-sr-text-secondary">(916) 581-2242</span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="pt-8 border-t border-sr-border flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="text-sr-text-tertiary text-[11px] tracking-wide">&copy; 2026 Serenity Research Labs. For research use only. Not for human consumption.</p>
-    </div>
-  </div>
+<div class="sr-container">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+<div class="col-span-2 md:col-span-1">
+<span class="font-display text-xl font-extrabold tracking-[-0.04em] text-sr-text-primary block mb-4">SERENITY</span>
+<p class="font-body text-sm text-sr-text-secondary leading-relaxed max-w-xs">Research-grade peptides backed by rigorous third-party testing and full documentation.</p>
+</div>
+<div>
+<h4 class="sr-label text-sr-text-primary mb-5 text-[10px]">Catalog Items</h4>
+<ul class="space-y-3 text-sm font-body">
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../products_page/code.html">All Peptides</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../faq_page/code.html">FAQ</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../coa/index.html">COA Library</a></li>
+</ul>
+</div>
+<div>
+<h4 class="sr-label text-sr-text-primary mb-5 text-[10px]">Legal</h4>
+<ul class="space-y-3 text-sm font-body">
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../terms/code.html">Terms of Service</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../privacy/code.html">Privacy Policy</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../refund/code.html">Refund Policy</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../shipping/code.html">Shipping Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="sr-label text-sr-text-primary mb-5 text-[10px]">Connect</h4>
+<ul class="space-y-3 text-sm font-body">
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="https://www.tiktok.com/@serenityresearchlabs" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="https://www.instagram.com/serenityresearchlabs/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="../about/code.html">About Us</a></li>
+<li><a class="text-sr-text-secondary hover:text-accent transition-colors duration-300" href="mailto:support@serenityresearchlabs.com">Email Us</a></li>
+<li><span class="text-sr-text-secondary">(916) 581-2242</span></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-sr-border flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sr-text-tertiary text-[11px] tracking-wide">&copy; 2026 Serenity Research Labs. For research use only. Not for human consumption.</p>
+</div>
+</div>
 </footer>
-
 <!-- Scroll animation observer -->
 <script>
 const observer = new IntersectionObserver((entries) => {
@@ -592,7 +556,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.sr-fade-up').forEach(el => observer.observe(el));
 </script>
-
 <!-- Mobile menu -->
 <script>
 function openMobileMenu() {
@@ -613,7 +576,6 @@ function closeMobileMenu() {
   if (!document.getElementById('age-gate') || !document.getElementById('age-gate').classList.contains('active')) document.body.style.overflow = '';
 }
 </script>
-
 <script src="../js/cart.js"></script>
 <script src="../js/site.js"></script>
 <script src="../js/chatbot.js"></script>

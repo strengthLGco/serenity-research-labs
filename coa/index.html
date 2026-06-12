@@ -1,91 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Certificates of Analysis | Serenity Research Labs</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link href="../css/serenity.css" rel="stylesheet" />
-  <style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Certificates of Analysis | Serenity Research Labs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+<link href="../css/serenity.css" rel="stylesheet" />
+<style>
     body { font-family: Inter, sans-serif; background:#f8fbff; color:#111827; }
     .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
   </style>
 </head>
-
 <body>
-  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
-  <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-    <a href="../homepage/code.html" class="font-black tracking-tight text-xl">SERENITY <span class="text-[#0a84ff] text-xs uppercase tracking-[0.22em] align-middle">Research Labs</span></a>
-    <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-      <a class="hover:text-[#0a84ff]" href="../homepage/code.html">Home</a>
-      <a class="hover:text-[#0a84ff]" href="../products_page/code.html">Shop</a>
-      <a class="text-[#0a84ff]" href="./index.html">COA Library</a>
-      <a class="hover:text-[#0a84ff]" href="../faq_page/code.html">Support</a>
-    </div>
-  </nav>
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
+<header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+<nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<a href="../homepage/code.html" class="font-black tracking-tight text-xl">SERENITY <span class="text-[#0a84ff] text-xs uppercase tracking-[0.22em] align-middle">Research Labs</span></a>
+<div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+<a class="hover:text-[#0a84ff]" href="../homepage/code.html">Home</a>
+<a class="hover:text-[#0a84ff]" href="../products_page/code.html">Catalog</a>
+<a class="text-[#0a84ff]" href="./index.html">COA Library</a>
+<a class="hover:text-[#0a84ff]" href="../faq_page/code.html">Support</a>
+</div>
+</nav>
 </header>
-
-  <main>
-    <section class="bg-slate-950 text-white">
-      <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
-        <div>
-          <p class="text-[#8fc7ff] text-xs uppercase tracking-[0.24em] font-black mb-5">Batch Transparency</p>
-          <h1 class="text-5xl md:text-7xl font-black tracking-[-0.06em] leading-none mb-7">Certificates of Analysis</h1>
-          <p class="text-slate-300 text-lg md:text-xl leading-relaxed max-w-2xl">Use this library to review Serenity Research Labs COA document status by product. Each product opens a dedicated status page with the current document link when a file is present.</p>
-          <p class="text-slate-400 text-sm leading-relaxed max-w-2xl mt-5">Serenity Research Labs products are intended for lawful in vitro research, laboratory experimentation, or analytical purposes only. Not for human consumption, clinical use, diagnostic use, or animal use. These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure, or prevent any disease.</p>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-3xl p-8">
-          <div class="grid grid-cols-2 gap-4">
-            <div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">10</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Pages With Docs</p></div>
-            <div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">15</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">SKU Pages</p></div>
-            <div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">HPLC</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Purity Reference</p></div>
-            <div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">MS</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Identity Reference</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="max-w-7xl mx-auto px-6 py-16">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-        <div>
-          <p class="text-[#0a84ff] text-xs uppercase tracking-[0.2em] font-black mb-3">Current Library</p>
-          <h2 class="text-3xl md:text-5xl font-black tracking-tight">Product COA pages</h2>
-        </div>
-        <div class="max-w-xl text-sm text-slate-600 leading-relaxed bg-blue-50 border border-blue-100 rounded-2xl p-5">
+<main>
+<section class="bg-slate-950 text-white">
+<div class="max-w-7xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
+<div>
+<p class="text-[#8fc7ff] text-xs uppercase tracking-[0.24em] font-black mb-5">Batch Transparency</p>
+<h1 class="text-5xl md:text-7xl font-black tracking-[-0.06em] leading-none mb-7">Certificates of Analysis</h1>
+<p class="text-slate-300 text-lg md:text-xl leading-relaxed max-w-2xl">Use this library to review Serenity Research Labs COA document status by product. Each product opens a dedicated status page with the current document link when a file is present.</p>
+<p class="text-slate-400 text-sm leading-relaxed max-w-2xl mt-5">Products listed on this website are research materials only. Not for human consumption. Not for clinical use, diagnostic use, therapeutic use, veterinary use, food use, regulated consumer product use, cosmetic use, or household use. Statements on this site have not been evaluated by the Food and Drug Administration. Nothing on this site is medical advice.</p>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-3xl p-8">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">11</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Pages With Docs</p></div>
+<div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">15</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">SKU Pages</p></div>
+<div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">HPLC</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Purity Reference</p></div>
+<div class="bg-white/5 rounded-2xl p-5"><p class="text-3xl font-black">MS</p><p class="text-xs uppercase tracking-widest text-slate-400 mt-1">Identity Reference</p></div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-6 py-16">
+<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+<div>
+<p class="text-[#0a84ff] text-xs uppercase tracking-[0.2em] font-black mb-3">Current Library</p>
+<h2 class="text-3xl md:text-5xl font-black tracking-tight">Catalog Item COA pages</h2>
+</div>
+<div class="max-w-xl text-sm text-slate-600 leading-relaxed bg-blue-50 border border-blue-100 rounded-2xl p-5">
           Documents marked pending will be updated with supplier/lab-issued COAs when matching SKU/batch records are available. This library does not claim verified batch records where documents are missing.
         </div>
-      </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./bac-water.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Bacteriostatic Water</p><p class="text-sm text-slate-500 mt-1">30ml research/lab support solution</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./bpc-157.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">BPC-157</p><p class="text-sm text-slate-500 mt-1">5mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./bpc-tb-500.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">BPC-157 / TB-500</p><p class="text-sm text-slate-500 mt-1">Blend reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./cjc-ipa.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">CJC-1295 / Ipamorelin</p><p class="text-sm text-slate-500 mt-1">Blend reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./ghk-cu.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">GHK-Cu</p><p class="text-sm text-slate-500 mt-1">50mg copper peptide complex</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./glow.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">G-LOW Research Blend</p><p class="text-sm text-slate-500 mt-1">Blend reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./glow-stack.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">G-LOW Research Blend</p><p class="text-sm text-slate-500 mt-1">Blend reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./gym-stack.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">The Gym Stack</p><p class="text-sm text-slate-500 mt-1">BPC-157 + TB-500 + CJC/Ipa research bundle</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./igf1-lr3.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">IGF-1 LR3</p><p class="text-sm text-slate-500 mt-1">1mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./mt2.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Melanotan II</p><p class="text-sm text-slate-500 mt-1">10mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./nad-plus.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">NAD+</p><p class="text-sm text-slate-500 mt-1">Research reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./retatrutide.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Retatrutide</p><p class="text-sm text-slate-500 mt-1">Research peptide reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./semaglutide.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Semaglutide</p><p class="text-sm text-slate-500 mt-1">Research peptide reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./tb-500.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">TB-500</p><p class="text-sm text-slate-500 mt-1">10mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
-        <a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./tirzepatide.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Tirzepatide</p><p class="text-sm text-slate-500 mt-1">Research peptide reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
-      </div>
-    </section>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./bac-water.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-108</p><p class="text-sm text-slate-500 mt-1">30ml research/lab support solution</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./bpc-157.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-201</p><p class="text-sm text-slate-500 mt-1">5mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./bpc-tb-500.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-203</p><p class="text-sm text-slate-500 mt-1">Blend reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./cjc-ipa.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">CJC-1295 / Ipamorelin</p><p class="text-sm text-slate-500 mt-1">Blend reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./ghk-cu.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-105</p><p class="text-sm text-slate-500 mt-1">50mg copper peptide complex</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
 
-    <section class="bg-white border-y border-slate-200">
-      <div class="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-8">
-        <div><p class="font-black mb-2">Batch/lot selector ready</p><p class="text-sm text-slate-600 leading-relaxed">When real batch-specific documents arrive, each product page can split into individual lot cards.</p></div>
-        <div><p class="font-black mb-2">Compliant copy</p><p class="text-sm text-slate-600 leading-relaxed">Language stays anchored to identity, purity references, documentation status, and research-use limitations.</p></div>
-        <div><p class="font-black mb-2">Product page proof</p><p class="text-sm text-slate-600 leading-relaxed">Product detail pages route COA calls-to-action into this library instead of requiring raw PDF links.</p></div>
-      </div>
-    </section>
-  </main>
-  <footer class="bg-slate-950 text-slate-400 py-10"><div class="max-w-7xl mx-auto px-6 text-sm leading-relaxed"><strong class="text-slate-200">Disclaimer:</strong> Serenity Research Labs products are intended for lawful in vitro research, laboratory experimentation, or analytical purposes only. Not for human consumption, clinical use, diagnostic use, or animal use. These statements have not been evaluated by the FDA. Products are not intended to diagnose, treat, cure, or prevent any disease.</div></footer>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./gym-stack.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">BPC/TB/CJC Research Bundle</p><p class="text-sm text-slate-500 mt-1">Catalog Item RC-201 + Catalog Item RC-202 + CJC/Ipa research bundle</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Awaiting supplier/lab-issued COA</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./igf1-lr3.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-302</p><p class="text-sm text-slate-500 mt-1">1mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./mt2.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Melanotan II</p><p class="text-sm text-slate-500 mt-1">10mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./nad-plus.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-106</p><p class="text-sm text-slate-500 mt-1">Research reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./retatrutide.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-103</p><p class="text-sm text-slate-500 mt-1">Research peptide reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./semaglutide.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-101</p><p class="text-sm text-slate-500 mt-1">Research peptide reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./tb-500.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-202</p><p class="text-sm text-slate-500 mt-1">10mg lyophilized research peptide</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+<a class="group bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#0a84ff]/50 hover:shadow-xl transition-all" href="./tirzepatide.html"><div class="flex justify-between gap-4"><div><p class="font-black text-lg">Catalog Item RC-102</p><p class="text-sm text-slate-500 mt-1">Research peptide reference documentation</p></div><span class="material-symbols-outlined text-[#0a84ff]">arrow_forward</span></div><p class="text-xs uppercase tracking-widest text-slate-400 mt-5">Document link available</p></a>
+</div>
+</section>
+<section class="bg-white border-y border-slate-200">
+<div class="max-w-7xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-8">
+<div><p class="font-black mb-2">Batch/lot selector ready</p><p class="text-sm text-slate-600 leading-relaxed">When real batch-specific documents arrive, each product page can split into individual lot cards.</p></div>
+<div><p class="font-black mb-2">Compliant copy</p><p class="text-sm text-slate-600 leading-relaxed">Language stays anchored to identity, purity references, documentation status, and research-use limitations.</p></div>
+<div><p class="font-black mb-2">Catalog Item page proof</p><p class="text-sm text-slate-600 leading-relaxed">Catalog Item detail pages route COA calls-to-action into this library instead of requiring raw PDF links.</p></div>
+</div>
+</section>
+</main>
+<footer class="bg-slate-950 text-slate-400 py-10"><div class="max-w-7xl mx-auto px-6 text-sm leading-relaxed"><strong class="text-slate-200">Disclaimer:</strong> Products listed on this website are research materials only. Not for human consumption. Not for clinical use, diagnostic use, therapeutic use, veterinary use, food use, regulated consumer product use, cosmetic use, or household use. Statements on this site have not been evaluated by the Food and Drug Administration. Nothing on this site is medical advice.</div><!-- FDA Disclaimer -->
+<section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
+<div class="max-w-3xl mx-auto text-center">
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
+</footer>
 </body>
 </html>

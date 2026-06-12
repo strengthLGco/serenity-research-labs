@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PayPal Capture | Serenity Research Labs</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PayPal Capture | Serenity Research Labs</title>
+<script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-slate-950 text-white flex items-center justify-center px-6">
-  <main class="max-w-xl w-full rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl">
-    <p class="text-xs uppercase tracking-[0.28em] text-blue-300 font-black mb-4">PayPal checkout confirmation</p>
-    <h1 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Confirming PayPal capture</h1>
-    <p id="status" class="text-slate-300 leading-relaxed mb-6">
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
+<main class="max-w-xl w-full rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl">
+<p class="text-xs uppercase tracking-[0.28em] text-blue-300 font-black mb-4">PayPal checkout confirmation</p>
+<h1 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Confirming PayPal capture</h1>
+<p id="status" class="text-slate-300 leading-relaxed mb-6">
       Serenity is confirming the approved PayPal order server-side before recording any purchase event.
     </p>
-    <pre id="details" class="hidden whitespace-pre-wrap rounded-2xl bg-black/40 p-4 text-xs text-slate-300 overflow-auto"></pre>
-    <div class="mt-8 flex flex-col sm:flex-row gap-3">
-      <a href="/products_page/code.html" class="rounded-full bg-blue-500 px-5 py-3 text-center text-sm font-black text-white hover:bg-blue-400">Back to catalog</a>
-      <a href="/checkout/code.html" class="rounded-full border border-white/15 px-5 py-3 text-center text-sm font-black text-white hover:border-blue-300">Back to checkout</a>
-    </div>
-    <p class="mt-8 text-[11px] leading-relaxed text-slate-500">
-      Research-use-only commerce QA surface. Products are not for human, animal, clinical, diagnostic, or therapeutic use.
+<pre id="details" class="hidden whitespace-pre-wrap rounded-2xl bg-black/40 p-4 text-xs text-slate-300 overflow-auto"></pre>
+<div class="mt-8 flex flex-col sm:flex-row gap-3">
+<a href="/products_page/code.html" class="rounded-full bg-blue-500 px-5 py-3 text-center text-sm font-black text-white hover:bg-blue-400">Back to catalog</a>
+<a href="/checkout/code.html" class="rounded-full border border-white/15 px-5 py-3 text-center text-sm font-black text-white hover:border-blue-300">Back to checkout</a>
+</div>
+<p class="mt-8 text-[11px] leading-relaxed text-slate-500">
+      Research-use-only commerce QA surface. Catalog Items are not for human, animal, clinical, diagnostic, or therapeutic use.
     </p>
-  </main>
-
-  <script>
+</main>
+<script>
     async function captureApprovedOrder() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get("token") || params.get("orderId") || "";

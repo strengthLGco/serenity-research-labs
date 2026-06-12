@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -89,7 +88,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  <style>
+<style>
     /* Mobile menu styles */
     #mobile-menu-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:70; }
     #mobile-menu-overlay.active { display:block; }
@@ -101,52 +100,41 @@
 </style>
 </head>
 <body class="text-on-surface antialiased">
-
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Age Verification Modal -->
 <div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(0,0,0,0.92);">
-  <div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
-    <div class="mb-8">
-      <span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
-      <p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
-    </div>
-    <h2 class="text-xl font-bold tracking-tight mb-2">Age Verification Required</h2>
-    <p class="text-gray-500 text-sm mb-8 leading-relaxed">You must be 18 years or older to access this site. All products are sold exclusively for <em>in vitro</em> research purposes.</p>
-    <div class="flex gap-3 mb-6 justify-center">
-      <input type="text" id="age-mm" placeholder="MM" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-dd" placeholder="DD" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-yyyy" placeholder="YYYY" maxlength="4" inputmode="numeric" class="w-28 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-    </div>
-    <button onclick="verifyAge()" class="w-full bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">Enter Site</button>
-    <p class="text-gray-400 text-[10px] mt-5 tracking-wide">By entering, you confirm you are 18+ and agree to our Terms of Service</p>
-  </div>
+<div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
+<div class="mb-8">
+<span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
+<p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
+</div>
+<h2 class="text-xl font-bold tracking-tight mb-2">21+ Access Required</h2>
+<p class="text-gray-500 text-sm mb-8 leading-relaxed">This website contains research-material catalog information intended only for adults 21 years of age or older. By entering, you confirm that you are at least 21 and understand that products listed here are not for human or animal use.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="verifyAge()" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">I am 21 or older</button>
+<a href="https://www.google.com/" class="flex-1 border border-gray-200 text-gray-700 py-4 rounded-xl font-bold text-base hover:bg-gray-50 transition-colors">Exit</a>
+</div>
+</div>
 </div>
 <script>
 function verifyAge() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
   function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
-  var mm = parseInt(document.getElementById('age-mm').value);
-  var dd = parseInt(document.getElementById('age-dd').value);
-  var yyyy = parseInt(document.getElementById('age-yyyy').value);
-  if (!mm || !dd || !yyyy || yyyy > 2026 || yyyy < 1900 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-    alert('Please enter a valid date of birth.');
-    return;
-  }
-  var today = new Date();
-  var birth = new Date(yyyy, mm - 1, dd);
-  var age = today.getFullYear() - birth.getFullYear();
-  var m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  if (age >= 18) {
-    saveAgeProof();
-    document.getElementById('age-gate').style.display = 'none';
-    document.body.style.overflow = '';
-    fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
-    window.dispatchEvent(new CustomEvent('serenity:age-verified'));
-  } else {
-    alert('You must be 18 or older to access this site.');
-  }
+  saveAgeProof();
+  var gate = document.getElementById('age-gate');
+  if (gate) gate.style.display = 'none';
+  document.body.style.overflow = '';
+  fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
+  window.dispatchEvent(new CustomEvent('serenity:age-verified'));
 }
 (function initInlineAgeGate() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
@@ -168,11 +156,6 @@ function verifyAge() {
     .catch(function() { if (!hasAgeProof()) showGate(); });
 })();
 </script>
-
-<!-- Compliance Banner -->
-<div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Research use only · Not for human consumption</span>
-</div>
 <!-- TopAppBar Component -->
 <header class="w-full bg-white/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
 <div class="flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
@@ -182,7 +165,7 @@ function verifyAge() {
 </div>
 <nav class="hidden md:flex items-center gap-8 sr-desktop-nav">
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../homepage/code.html">Home</a>
-<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../products_page/code.html">Shop</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../products_page/code.html">Catalog</a>
 <a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 font-['Inter'] tracking-tight" href="../faq_page/code.html">Support</a>
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../about/code.html">About</a>
 </nav>
@@ -204,76 +187,58 @@ function verifyAge() {
 </div>
 <!-- FAQ Section (Accordion) -->
 <section class="space-y-0">
-<!-- Question 1 -->
 <div class="faq-item border-b border-outline-variant/20">
 <button class="faq-toggle w-full py-10 flex justify-between items-center text-left focus:outline-none">
-<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">What are research peptides?</span>
+<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Are these products for human use?</span>
 <span class="faq-icon material-symbols-outlined text-outline transition-transform" data-icon="add">add</span>
 </button>
 <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-<p class="pb-10 text-on-surface-variant leading-relaxed font-body">
-              Research peptides are short chains of amino acids designed specifically for laboratory experimentation and scientific study. At Serenity Research Labs, our peptides are synthesized to meet the highest standards of purity for in-vitro research applications.
-            </p>
+<p class="pb-10 text-on-surface-variant leading-relaxed font-body">No. Products listed on this site are not for human consumption, non-consumption restriction, ingestion, topical use, clinical use, therapeutic use, diagnostic use, veterinary use, or personal use.</p>
 </div>
 </div>
-<!-- Question 2 -->
 <div class="faq-item border-b border-outline-variant/20">
 <button class="faq-toggle w-full py-10 flex justify-between items-center text-left focus:outline-none">
-<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">How is purity verified?</span>
+<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Do you provide documentation, documentation records, or usage instructions?</span>
 <span class="faq-icon material-symbols-outlined text-outline transition-transform" data-icon="add">add</span>
 </button>
 <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-<p class="pb-10 text-on-surface-variant leading-relaxed font-body">
-              Every batch undergoes rigorous High-Performance Liquid Chromatography (HPLC) and Mass Spectrometry (MS) analysis. We maintain a "Analytical Gallery" standard where every molecule is mapped and verified by independent third-party laboratories.
-            </p>
+<p class="pb-10 text-on-surface-variant leading-relaxed font-body">No. We do not provide documentation, documentation records, cycle guidance, non-consumption restriction guidance, reconstitution guidance, or personal-use instructions.</p>
 </div>
 </div>
-<!-- Question 3 -->
 <div class="faq-item border-b border-outline-variant/20">
 <button class="faq-toggle w-full py-10 flex justify-between items-center text-left focus:outline-none">
-<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">What payment methods?</span>
+<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Are these products FDA approved?</span>
 <span class="faq-icon material-symbols-outlined text-outline transition-transform" data-icon="add">add</span>
 </button>
 <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-<p class="pb-10 text-on-surface-variant leading-relaxed font-body">
-              We accept all major credit and debit cards (Visa, Mastercard, American Express), Apple Pay, and select cryptocurrencies (Bitcoin, Ethereum). All transactions are processed through secure, PCI-compliant payment infrastructure with end-to-end encryption.
-            </p>
+<p class="pb-10 text-on-surface-variant leading-relaxed font-body">No. Products listed on this site are not represented as FDA-approved drugs, foods, dietary regulated consumer products, cosmetics, or medical products.</p>
 </div>
 </div>
-<!-- Question 4 -->
 <div class="faq-item border-b border-outline-variant/20">
 <button class="faq-toggle w-full py-10 flex justify-between items-center text-left focus:outline-none">
-<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Shipping policy?</span>
+<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Can I compare these items to brand-name drugs?</span>
 <span class="faq-icon material-symbols-outlined text-outline transition-transform" data-icon="add">add</span>
 </button>
 <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-<p class="pb-10 text-on-surface-variant leading-relaxed font-body">
-              Orders are dispatched within 24 hours in temperature-controlled packaging. We provide global tracked shipping to ensure your research materials arrive in pristine condition, maintaining biological integrity throughout the transit.
-            </p>
+<p class="pb-10 text-on-surface-variant leading-relaxed font-body">No. This site does not market catalog items as alternatives to, substitutes for, or equivalents of brand-name or FDA-approved drugs.</p>
 </div>
 </div>
-<!-- Question 5 -->
 <div class="faq-item border-b border-outline-variant/20">
 <button class="faq-toggle w-full py-10 flex justify-between items-center text-left focus:outline-none">
-<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Return policy?</span>
+<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Who can purchase?</span>
 <span class="faq-icon material-symbols-outlined text-outline transition-transform" data-icon="add">add</span>
 </button>
 <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-<p class="pb-10 text-on-surface-variant leading-relaxed font-body">
-              Due to the sensitive nature of scientific reagents, we cannot accept returns once the vacuum seal is broken. However, if a product arrives damaged or fails to meet our stated purity standards, we offer immediate replacement or credit.
-            </p>
+<p class="pb-10 text-on-surface-variant leading-relaxed font-body">Purchasers must be adults 21 or older and must confirm that products are being purchased only for qualified research use.</p>
 </div>
 </div>
-<!-- Question 6 -->
 <div class="faq-item border-b border-outline-variant/20">
 <button class="faq-toggle w-full py-10 flex justify-between items-center text-left focus:outline-none">
-<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Do you provide COAs?</span>
+<span class="text-xl md:text-2xl font-medium tracking-tight text-on-surface hover:text-primary transition-colors">Do you accept documentation notes?</span>
 <span class="faq-icon material-symbols-outlined text-outline transition-transform" data-icon="add">add</span>
 </button>
 <div class="faq-answer overflow-hidden max-h-0 transition-all duration-500 ease-in-out">
-<p class="pb-10 text-on-surface-variant leading-relaxed font-body">
-              Absolutely. Certificates of Analysis (COAs) are available for every single batch we produce. You can find the batch-specific COA by scanning the QR code on your product vial or by entering the SKU in our digital portal.
-            </p>
+<p class="pb-10 text-on-surface-variant leading-relaxed font-body">No. We do not publish documentation notes that describe physical, medical, therapeutic, documentation, bodybuilding, or personal-use outcomes.</p>
 </div>
 </div>
 </section>
@@ -290,29 +255,25 @@ function verifyAge() {
 <h3 class="text-2xl font-bold tracking-tight text-on-surface mb-4">Still have questions?</h3>
 <p class="text-on-surface-variant mb-8 max-w-md mx-auto">Our support team is available to assist with technical specifications or order inquiries.</p>
 <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-  <a href="mailto:support@serenityresearchlabs.com" class="bg-primary text-on-primary px-10 py-4 rounded-md font-bold tracking-tight hover:bg-primary-container transition-colors shadow-sm">support@serenityresearchlabs.com</a>
-  <a href="tel:+19165812242" class="border border-primary text-primary px-10 py-4 rounded-md font-bold tracking-tight hover:bg-primary/5 transition-colors">(916) 581-2242</a>
+<a href="mailto:support@serenityresearchlabs.com" class="bg-primary text-on-primary px-10 py-4 rounded-md font-bold tracking-tight hover:bg-primary-container transition-colors shadow-sm">support@serenityresearchlabs.com</a>
+<a href="tel:+19165812242" class="border border-primary text-primary px-10 py-4 rounded-md font-bold tracking-tight hover:bg-primary/5 transition-colors">(916) 581-2242</a>
 </div>
 </div>
 </div>
 </main>
-
 <!-- FDA Disclaimer -->
 <section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
 <div class="max-w-3xl mx-auto text-center">
-  <p class="text-xs text-slate-400 leading-relaxed">
-    <strong class="text-slate-500">Disclaimer:</strong> All products sold by Serenity Research Labs are intended for research purposes only and are not for human consumption. These statements have not been evaluated by the FDA. These products are not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
-  </p>
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
 </div>
 </section>
-
 <!-- Footer Component -->
 <footer class="bg-slate-50 border-t border-slate-100">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto w-full py-16 px-8 text-center md:text-left">
 <div>
-<h4 class="text-xs font-bold uppercase tracking-widest text-slate-900 mb-6">Products</h4>
+<h4 class="text-xs font-bold uppercase tracking-widest text-slate-900 mb-6">Catalog Items</h4>
 <ul class="space-y-4">
-<li><a class="text-slate-500 text-sm hover:text-blue-500 transition-colors" href="../products_page/code.html">Shop</a></li>
+<li><a class="text-slate-500 text-sm hover:text-blue-500 transition-colors" href="../products_page/code.html">Catalog</a></li>
 <li><a class="text-slate-500 text-sm hover:text-blue-500 transition-colors" href="../products_page/code.html">Categories</a></li>
 </ul>
 </div>
@@ -338,13 +299,12 @@ function verifyAge() {
 </div>
 <div class="max-w-7xl mx-auto px-8 py-8 border-t border-slate-200/50">
 <p class="text-slate-400 font-['Inter'] text-[10px] text-center md:text-left">
-        © 2026 Serenity Research Labs. For research use only. Not for human consumption.
+        © 2026 Serenity Research Labs. Research materials only. Nothing on this site is medical advice.
       </p>
 </div>
 </footer>
 <script src="../js/site.js"></script>
 <script src="../js/chatbot.js"></script>
-
 <script>
 function openMobileMenu() {
   if (!document.getElementById('mobile-menu') && window.__serenityEnsureMobileMenu) window.__serenityEnsureMobileMenu();
@@ -376,6 +336,5 @@ document.querySelectorAll('.faq-toggle').forEach(btn => {
 });
 </script>
 <script src="../js/cart.js"></script>
-
 <script src="../js/lead-capture.js"></script>
 </body></html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Shop Research Peptides | Serenity Research Labs</title>
-<meta name="description" content="Browse our collection of 99%+ purity research peptides. BPC-157, TB-500, Retatrutide, GHK-Cu, and more. Third-party tested with COA included."/>
+<meta name="description" content="Browse our collection of 99%+ purity research peptides. BPC-157, TB-500, GLP-3RT, GHK-Cu, and more. Third-party tested with COA included."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -65,6 +65,16 @@
 </style>
 </head>
 <body class="bg-white text-heading antialiased">
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 
 <!-- Age Verification Modal -->
 <div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(10,15,26,0.96);">
@@ -91,55 +101,12 @@
   <button class="close-btn" onclick="closeMobileMenu()"><span class="material-symbols-outlined" style="font-size:28px;color:#1d1d1f;">close</span></button>
   <a href="../homepage/code.html">Home</a>
   <a href="../products_page/code.html">Shop</a>
-  <a href="../pricing_stacks/code.html">Compound Sets</a>
+  <a href="../pricing_stacks/code.html">Reference Materials</a>
   <a href="../coa/index.html">COA Library</a>
   <a href="../faq_page/code.html">Support</a>
   <a href="../about/code.html">About</a>
   <a href="../checkout/code.html">Cart</a>
 </div>
-
-<!-- Compliance Banner -->
-<div class="text-center py-2.5 text-[11px] font-medium tracking-wider uppercase w-full" style="background:#0a0a0c;color:rgba(255,255,255,0.9);">
-  Research use only &nbsp;·&nbsp; <span style="color:rgba(255,255,255,0.4);">Not for human consumption</span>
-</div>
-
-<!-- Navigation -->
-<nav class="w-full nav-glass border-b border-border-subtle">
-  <div class="flex justify-between items-center px-6 md:px-10 h-16 max-w-screen-2xl mx-auto">
-    <button class="md:hidden" onclick="openMobileMenu()">
-      <span class="material-symbols-outlined text-heading" style="font-size:26px;">menu</span>
-    </button>
-    <a href="../homepage/code.html" class="flex items-center gap-3">
-      <span class="text-xl font-black track-tighter text-heading uppercase">SERENITY</span>
-    </a>
-    <div class="hidden md:flex items-center gap-8 sr-desktop-nav">
-      <a class="text-body hover:text-heading transition-colors text-sm font-medium" href="../homepage/code.html">Home</a>
-      <a class="text-brand font-semibold text-sm" href="../products_page/code.html">Shop</a>
-      <a class="text-body hover:text-heading transition-colors text-sm font-medium" href="../pricing_stacks/code.html">Compound Sets</a>
-      <a class="text-body hover:text-heading transition-colors text-sm font-medium" href="../coa/index.html">COA Library</a>
-      <a class="text-body hover:text-heading transition-colors text-sm font-medium" href="../faq_page/code.html">Support</a>
-      <a class="text-body hover:text-heading transition-colors text-sm font-medium" href="../about/code.html">About</a>
-    </div>
-    <button class="relative hover:opacity-70 transition-opacity" data-cart-link>
-      <span class="material-symbols-outlined text-heading" style="font-size:22px;">shopping_bag</span>
-      <span data-cart-badge class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[9px] font-bold text-white hidden">0</span>
-    </button>
-  </div>
-</nav>
-
-<main>
-
-  <!-- ======================================================================
-       SECTION 1: HERO HEADER — Dark
-       ====================================================================== -->
-  <section class="pt-16 pb-20 md:pt-20 md:pb-28" style="background:#0a0a0c;">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <p class="text-[10px] uppercase tracking-[0.25em] font-semibold mb-6" style="color:#4da3ff;">Research-Grade Peptides</p>
-      <h1 class="text-5xl md:text-7xl lg:text-8xl font-black track-tighter lh-tight mb-8" style="color:#ffffff;">Collection</h1>
-      <p class="text-base md:text-lg max-w-xl mx-auto leading-relaxed" style="color:rgba(255,255,255,0.6);">Premium research-use catalog with clear pricing, product profiles, and a COA library that shows current documentation status without overpromising pending batch documents.</p>
-      <a href="../coa/index.html" class="inline-flex items-center gap-2 mt-8 px-6 py-3 rounded-full bg-white text-heading text-sm font-bold hover:bg-brand hover:text-white transition-colors">View COA Library <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span></a>
-    </div>
-  </section>
 
   <!-- ======================================================================
        SECTION 2: FILTER BAR — Light
@@ -148,11 +115,11 @@
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-14">
       <div class="flex items-center gap-6 text-sm overflow-x-auto">
         <button class="text-heading font-semibold border-b-2 border-heading pb-0.5 whitespace-nowrap" data-filter="all">All Products</button>
-        <button class="text-muted hover:text-heading transition-colors whitespace-nowrap" data-filter="peptides">Peptides</button>
-        <button class="text-muted hover:text-heading transition-colors whitespace-nowrap" data-filter="metabolic">Metabolic</button>
-        <button class="text-muted hover:text-heading transition-colors whitespace-nowrap" data-filter="essentials">Essentials</button>
+        <button class="text-muted hover:text-heading transition-colors whitespace-nowrap" data-filter="peptides">Research Materials</button>
+        <button class="text-muted hover:text-heading transition-colors whitespace-nowrap" data-filter="analytical">Analytical Reference Compounds</button>
+        <button class="text-muted hover:text-heading transition-colors whitespace-nowrap" data-filter="essentials">Laboratory Materials</button>
       </div>
-      <span class="text-muted text-xs hidden md:block">13 products</span>
+      <span class="text-muted text-xs hidden md:block">13 catalog items</span>
     </div>
   </section>
 
@@ -164,7 +131,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14">
 
         <!-- Semaglutide -->
-        <div class="group fade-up" data-category="metabolic">
+        <div class="group fade-up" data-category="analytical">
           <a href="../product_detail_semaglutide/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
             <img alt="Semaglutide research compound vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/semaglutide-5mg.webp?v=7" loading="lazy"/>
           </a>
@@ -173,7 +140,7 @@
               <a href="../product_detail_semaglutide/code.html"><h3 class="text-lg font-bold text-heading track-tight">Semaglutide</h3></a>
               <span class="text-[9px] uppercase tracking-[0.1em] text-brand font-bold bg-brand/8 px-2 py-1 rounded-full whitespace-nowrap mt-0.5">COA Status</span>
             </div>
-            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">GLP-1 receptor agonist research compound for metabolic signaling pathway studies.</p>
+            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">GLP-1 receptor agonist research compound for analytical signaling pathway studies.</p>
             <div class="flex items-center justify-between gap-3">
               <span class="text-lg font-semibold text-heading">$69.99</span>
               <div class="flex items-center gap-2">
@@ -185,7 +152,7 @@
         </div>
 
         <!-- Tirzepatide -->
-        <div class="group fade-up" data-category="metabolic">
+        <div class="group fade-up" data-category="analytical">
           <a href="../product_detail_tirzepatide/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
             <img alt="Tirzepatide research compound vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
           </a>
@@ -194,7 +161,7 @@
               <a href="../product_detail_tirzepatide/code.html"><h3 class="text-lg font-bold text-heading track-tight">Tirzepatide</h3></a>
               <span class="text-[9px] uppercase tracking-[0.1em] text-brand font-bold bg-brand/8 px-2 py-1 rounded-full whitespace-nowrap mt-0.5">COA Status</span>
             </div>
-            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">Dual GIP/GLP-1 receptor agonist research compound for metabolic pathway research.</p>
+            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">Dual GIP/GLP-1 receptor agonist research compound for analytical pathway research.</p>
             <div class="flex items-center justify-between gap-3">
               <span class="text-lg font-semibold text-heading">$79.99</span>
               <div class="flex items-center gap-2">
@@ -205,22 +172,22 @@
           </div>
         </div>
 
-        <!-- Retatrutide -->
-        <div class="group fade-up" data-category="metabolic">
+        <!-- GLP-3RT -->
+        <div class="group fade-up" data-category="analytical">
           <a href="../product_detail_retatrutide/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
-            <img alt="Retatrutide research compound vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" loading="lazy"/>
+            <img alt="GLP-3RT research compound vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/retatrutide-5mg.webp?v=7" loading="lazy"/>
           </a>
           <div class="px-1">
             <div class="flex items-start justify-between mb-1.5">
-              <a href="../product_detail_retatrutide/code.html"><h3 class="text-lg font-bold text-heading track-tight">Retatrutide</h3></a>
+              <a href="../product_detail_retatrutide/code.html"><h3 class="text-lg font-bold text-heading track-tight">GLP-3RT</h3></a>
               <span class="text-[9px] uppercase tracking-[0.1em] text-brand font-bold bg-brand/8 px-2 py-1 rounded-full whitespace-nowrap mt-0.5">COA Status</span>
             </div>
-            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">Triple agonist targeting GLP-1, GIP, and glucagon receptors for metabolic research.</p>
+            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">Triple agonist targeting GLP-1, GIP, and glucagon receptors for analytical research.</p>
             <div class="flex items-center justify-between gap-3">
               <span class="text-lg font-semibold text-heading">$79.99</span>
               <div class="flex items-center gap-2">
                 <a href="../product_detail_retatrutide/code.html" class="text-brand text-xs font-semibold hover:text-brand-dark transition-colors">Details</a>
-                <button data-add-to-cart data-product-id="retatrutide" data-product-name="Retatrutide" data-product-desc="5mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-heading text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brand active:scale-[0.97] transition-all">Add</button>
+                <button data-add-to-cart data-product-id="retatrutide" data-product-name="GLP-3RT" data-product-desc="5mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-heading text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brand active:scale-[0.97] transition-all">Add</button>
               </div>
             </div>
           </div>
@@ -313,7 +280,7 @@
         <!-- BPC-157/TB-500 -->
         <div class="group fade-up" data-category="peptides">
           <a href="../product_detail_bpc_tb500/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
-            <img alt="BPC-157/TB-500 research compound vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/bpc-157-tb-500-stack.webp?v=7" loading="lazy"/>
+            <img alt="Catalog Item RC-203 research material vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/bpc-157-tb-500-stack.webp?v=7" loading="lazy"/>
           </a>
           <div class="px-1">
             <div class="flex items-start justify-between mb-1.5">
@@ -334,7 +301,7 @@
         <!-- BPC-157 -->
         <div class="group fade-up" data-category="peptides">
           <a href="../product_detail_bpc_157/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
-            <img alt="BPC-157 research compound vial" class="w-full h-full object-cover product-img" src="../images/products/bpc157.webp?v=4" loading="lazy"/>
+            <div class="w-full h-full flex items-center justify-center p-6 text-center text-muted text-xs font-bold uppercase tracking-[0.18em] bg-gradient-to-br from-white to-slate-100">Updated product image pending</div>
           </a>
           <div class="px-1">
             <div class="flex items-start justify-between mb-1.5">
@@ -355,7 +322,7 @@
         <!-- TB-500 -->
         <div class="group fade-up" data-category="peptides">
           <a href="../product_detail_tb500/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
-            <img alt="TB-500 research compound vial" class="w-full h-full object-cover product-img" src="../images/products/tb500.webp?v=4" loading="lazy"/>
+            <div class="w-full h-full flex items-center justify-center p-6 text-center text-muted text-xs font-bold uppercase tracking-[0.18em] bg-gradient-to-br from-white to-slate-100">Updated product image pending</div>
           </a>
           <div class="px-1">
             <div class="flex items-start justify-between mb-1.5">
@@ -376,7 +343,7 @@
         <!-- IGF-1 LR3 -->
         <div class="group fade-up" data-category="peptides">
           <a href="../product_detail_igf1lr3/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
-            <img alt="IGF-1 LR3 research compound vial" class="w-full h-full object-cover product-img" src="../images/products/igf1lr3.webp?v=4" loading="lazy"/>
+            <div class="w-full h-full flex items-center justify-center p-6 text-center text-muted text-xs font-bold uppercase tracking-[0.18em] bg-gradient-to-br from-white to-slate-100">Updated product image pending</div>
           </a>
           <div class="px-1">
             <div class="flex items-start justify-between mb-1.5">
@@ -394,27 +361,6 @@
           </div>
         </div>
 
-        <!-- G-LOW -->
-        <div class="group fade-up" data-category="peptides">
-          <a href="../product_detail_glow/code.html" class="block aspect-square bg-light rounded-2xl overflow-hidden mb-5 hover-lift">
-            <img alt="G-LOW research compound vial" class="w-full h-full object-contain product-img p-4" src="../images/products/real-vials/the-glow-stack.webp?v=7" loading="lazy"/>
-          </a>
-          <div class="px-1">
-            <div class="flex items-start justify-between mb-1.5">
-              <a href="../product_detail_glow/code.html"><h3 class="text-lg font-bold text-heading track-tight">G-LOW</h3></a>
-              <span class="text-[9px] uppercase tracking-[0.1em] text-brand font-bold bg-brand/8 px-2 py-1 rounded-full whitespace-nowrap mt-0.5">Profile Live</span>
-            </div>
-            <p class="text-body text-[13px] leading-relaxed mb-4 line-clamp-2">Research blend positioned for extracellular-matrix, copper-peptide, and cellular-aging literature review.</p>
-            <div class="flex items-center justify-between gap-3">
-              <span class="text-lg font-semibold text-heading">$89.99</span>
-              <div class="flex items-center gap-2">
-                <a href="../product_detail_glow/code.html" class="text-brand text-xs font-semibold hover:text-brand-dark transition-colors">Details</a>
-                <button data-add-to-cart data-product-id="glow" data-product-name="G-LOW" data-product-desc="Research Blend" data-product-price="89.99" data-product-icon="auto_awesome" class="bg-heading text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:bg-brand active:scale-[0.97] transition-all">Add</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -426,12 +372,12 @@
     <div class="max-w-7xl mx-auto px-6 md:px-10">
       <div class="bg-white rounded-3xl p-8 md:p-14 flex flex-col md:flex-row items-center gap-10">
         <a href="../product_detail_bacwater/code.html" class="w-full md:w-1/3 aspect-square bg-light rounded-2xl overflow-hidden flex-shrink-0 hover-lift block">
-          <img alt="Bacteriostatic water for reconstitution" class="w-full h-full object-cover" src="../images/products/bacwater.webp?v=6" loading="lazy"/>
+          <div class="w-full h-full flex items-center justify-center p-6 text-center text-muted text-xs font-bold uppercase tracking-[0.18em] bg-gradient-to-br from-white to-slate-100">Updated product image pending</div>
         </a>
         <div class="flex-1">
           <span class="text-[10px] uppercase tracking-[0.15em] text-muted font-semibold mb-3 block">Essential Supply</span>
           <h3 class="text-3xl md:text-4xl font-bold text-heading track-tight lh-snug mb-4">Bacteriostatic Water</h3>
-          <p class="text-body leading-relaxed mb-6 max-w-lg">Ancillary laboratory supply for research-use-only reconstitution workflows. Sterile water with 0.9% benzyl alcohol preservative; not for injection, clinical use, or animal use.</p>
+          <p class="text-body leading-relaxed mb-6 max-w-lg">Ancillary laboratory supply for research-use-only reconstitution workflows. Sterile water with 0.9% benzyl alcohol preservative; not for non-consumption restriction, clinical use, or animal use.</p>
           <div class="flex items-center gap-6">
             <span class="text-2xl font-bold text-heading">$9.99</span>
             <button data-add-to-cart data-product-id="bac-water" data-product-name="Bacteriostatic Water" data-product-desc="3mL Vial" data-product-price="9.99" data-product-icon="water_drop" class="inline-flex items-center gap-2 bg-brand text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-brand-dark active:scale-[0.98] transition-all">
@@ -450,10 +396,10 @@
   <section class="py-20 md:py-28 fade-up" style="background:#0a0a0c;">
     <div class="max-w-3xl mx-auto px-6 text-center">
       <p class="text-[10px] uppercase tracking-[0.25em] font-semibold mb-6" style="color:#4da3ff;">Research Sets</p>
-      <h2 class="text-4xl md:text-5xl font-bold track-tight lh-snug mb-6" style="color:#ffffff;">Pre-Built Research Compound Sets</h2>
+      <h2 class="text-4xl md:text-5xl font-bold track-tight lh-snug mb-6" style="color:#ffffff;">Pre-Built Research Reference Materials</h2>
       <p class="text-lg leading-relaxed mb-10 max-w-xl mx-auto" style="color:rgba(255,255,255,0.6);">Curated compound combinations for researchers who want a simpler ordering path. Final discounts and availability stay tied to live catalog review.</p>
       <a href="../pricing_stacks/code.html" class="inline-flex items-center gap-2 text-white px-10 py-4 rounded-full text-sm font-semibold transition-colors" style="background:#0a84ff;">
-        View Compound Sets <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        View Reference Materials <span class="material-symbols-outlined text-sm">arrow_forward</span>
       </a>
     </div>
   </section>
@@ -491,11 +437,9 @@
 </main>
 
 <!-- FDA Disclaimer -->
-<section class="bg-white py-10 px-6 border-t border-border-subtle">
+<section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
 <div class="max-w-3xl mx-auto text-center">
-  <p class="text-xs text-muted leading-relaxed">
-    <strong class="text-body">Disclaimer:</strong> All products sold by Serenity Research Labs are intended for research purposes only and are not for human consumption. These statements have not been evaluated by the FDA. These products are not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
-  </p>
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
 </div>
 </section>
 
@@ -512,7 +456,7 @@
       <h4 class="text-[10px] font-bold uppercase tracking-[0.15em] text-heading mb-4">Shop</h4>
       <ul class="space-y-3">
         <li><a class="text-body text-sm hover:text-brand transition-colors" href="../products_page/code.html">All Products</a></li>
-        <li><a class="text-body text-sm hover:text-brand transition-colors" href="../pricing_stacks/code.html">Compound Sets</a></li>
+        <li><a class="text-body text-sm hover:text-brand transition-colors" href="../pricing_stacks/code.html">Reference Materials</a></li>
         <li><a class="text-body text-sm hover:text-brand transition-colors" href="../checkout/code.html">Cart</a></li>
       </ul>
     </div>

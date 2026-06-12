@@ -210,14 +210,17 @@ def build_consent_record(payload: dict[str, Any], phone: str) -> dict[str, Any]:
     sms_consent_source = normalize_text(
         first_present(payload, "smsConsentSource", "sms_consent_source") or payload.get("source")
     )
+    consent_captured_at = normalize_text(first_present(payload, "consentCapturedAt", "consent_captured_at"), max_length=80)
+    email_consent_timestamp = consent_captured_at or iso_now()
+    sms_consent_timestamp = consent_captured_at or iso_now()
     return {
         "email_consent": email_consent,
         "email_consent_text": email_consent_text if email_consent else "",
-        "email_consent_timestamp": iso_now() if email_consent else "",
+        "email_consent_timestamp": email_consent_timestamp if email_consent else "",
         "email_consent_source": email_consent_source if email_consent else "",
         "sms_consent": sms_consent,
         "sms_consent_text": consent_text if sms_consent else "",
-        "sms_consent_timestamp": iso_now() if sms_consent else "",
+        "sms_consent_timestamp": sms_consent_timestamp if sms_consent else "",
         "sms_consent_source": sms_consent_source if sms_consent else "",
     }
 
@@ -458,11 +461,19 @@ def sync_record_and_event(
     if metric_name in {"Started Checkout", "Added To Cart", "Promo Unlocked"} and KLAVIYO_HIGH_INTENT_NONBUYERS_LIST_ID:
         list_ids.append(KLAVIYO_HIGH_INTENT_NONBUYERS_LIST_ID)
 
-    profile_result = sync_klaviyo_profile(record, extra_list_ids=list_ids)
-    event_result = track_klaviyo_event(
-        metric_name,
-        record,
-        event_properties,
-        profile_id=profile_result.get("profile_id", "") if isinstance(profile_result, dict) else "",
-    )
+    try:
+        profile_result = sync_klaviyo_profile(record, extra_list_ids=list_ids)
+    except Exception as exc:
+        profile_result = {"ok": False, "error": str(exc)}
+
+    try:
+        event_result = track_klaviyo_event(
+            metric_name,
+            record,
+            event_properties,
+            profile_id=profile_result.get("profile_id", "") if isinstance(profile_result, dict) else "",
+        )
+    except Exception as exc:
+        event_result = {"ok": False, "error": str(exc)}
+
     return {"profile": profile_result, "event": event_result}

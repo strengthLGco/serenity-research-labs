@@ -10,10 +10,10 @@ Prepare the next packaging/design step so that once processor status is confirme
 Use this exact direction across label, box, inserts, renders, and mockups:
 
 - FOR RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION
-- Store at 2–8°C unless supplier/COA specifies otherwise.
-- Include lot/batch placeholder.
+- Store at 2–8°C unless supplier specifies otherwise.
+- Include MFG/EXP placeholder.
 - Include MFG/EXP placeholders only when supplier/printer confirms required format.
-- Include QR placeholder for COA once batch data exists.
+- V3 update: no QR/COA placeholder on first-run packaging; use brand bio + social/contact instead.
 - Avoid dose, treatment, cure, prevention, therapy, patient, fitness benefit, before/after, or human-use claims.
 
 ## Existing assets confirmed
@@ -31,7 +31,7 @@ Best for: immediate first batch / safest printer handoff.
 - Accent: Serenity blue `#0a84ff` hairline border or vertical stripe
 - Typography: Inter / Helvetica Neue style, high spacing, clean hierarchy
 - Front: logo/wordmark, product name, amount, research-use badge
-- Side: storage, lot/batch, QR placeholder
+- Side: storage, MFG/EXP, social/contact or brand bio
 - Back: disclaimer, handling statement, domain/contact
 - Visual feel: Apple/Stripe lab aesthetic, very clean, very low regulatory risk
 
@@ -42,7 +42,7 @@ Best for: website hero renders and higher perceived value.
 - Accent: bright Serenity blue edge line / diamond mark
 - Typography: white + light gray, lots of negative space
 - Front: product name large, brand small, research-use badge obvious
-- Side/back: white-on-dark compliance block with QR placeholder
+- Side/back: white-on-dark compliance block with brand bio + social/contact
 - Visual feel: high-end research lab, luxury clinical, not supplement/gym-bro
 
 ### Concept 3 — Frosted Glass / Cold Chain
@@ -61,7 +61,7 @@ Best for: content/renders once physical packaging is settled.
 Premium clinical product render for Serenity Research Labs, white 10mL research vial with minimalist wrap label, matching rectangular carton box, Apple-inspired clean lab aesthetic, white and soft gray background, Serenity blue accent #0a84ff, subtle shadows, crisp typography, high-end pharmaceutical research presentation, product name placeholder, visible badge reading "For Research Use Only", no human imagery, no medical claims, no syringe, no injection, no treatment language, 9:16 vertical composition, ultra clean studio lighting.
 
 ### Flat packaging concept board
-Minimal premium packaging concept board for Serenity Research Labs, vial label layout, carton front panel, side panel, back compliance panel, QR code placeholder, lot and batch placeholders, white matte packaging with Serenity blue accent #0a84ff, Inter-style typography, clinical research lab aesthetic, clean grid, no claims, no people, no needles, no supplement/gym style, professional brand presentation.
+Minimal premium packaging concept board for Serenity Research Labs, vial label layout, carton front panel, side panel, back compliance panel, brand bio and social/contact panel, lot and batch placeholders, white matte packaging with Serenity blue accent #0a84ff, Inter-style typography, clinical research lab aesthetic, clean grid, no claims, no people, no needles, no supplement/gym style, professional brand presentation.
 
 ### Dark premium render
 Luxury clinical research packaging render, deep charcoal and navy carton with bright Serenity blue accent line, white research vial, minimalist label, badge text "For Research Use Only", product-name placeholder, clean laboratory studio scene, subtle reflective surface, premium biotech aesthetic, no medical claims, no human use language, no syringe, no injection, no people.
@@ -75,7 +75,7 @@ syringe, injection, doctor, patient, prescription, cure, treatment, therapy, bef
 3. Accepted file formats: PDF/X, AI, SVG, CMYK profile.
 4. Label material: white BOPP, matte paper, freezer-grade, waterproof, cold-chain compatible?
 5. Minimum order quantity and unit cost for labels + cartons.
-6. Whether QR/lot/MFG/EXP must be variable data or static placeholders.
+6. Whether lot/MFG/EXP must be variable data or static placeholders.
 7. Proof process: digital proof, hard proof, or first article sample.
 
 ## Ready next actions once processor branch is known

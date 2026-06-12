@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -95,52 +94,41 @@
 </style>
 </head>
 <body class="text-on-surface antialiased">
-
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Age Verification Modal -->
 <div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(0,0,0,0.92);">
-  <div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
-    <div class="mb-8">
-      <span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
-      <p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
-    </div>
-    <h2 class="text-xl font-bold tracking-tight mb-2">Age Verification Required</h2>
-    <p class="text-gray-500 text-sm mb-8 leading-relaxed">You must be 18 years or older to access this site. All products are sold exclusively for <em>in vitro</em> research purposes.</p>
-    <div class="flex gap-3 mb-6 justify-center">
-      <input type="text" id="age-mm" placeholder="MM" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-dd" placeholder="DD" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-yyyy" placeholder="YYYY" maxlength="4" inputmode="numeric" class="w-28 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"/>
-    </div>
-    <button onclick="verifyAge()" class="w-full bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">Enter Site</button>
-    <p class="text-gray-400 text-[10px] mt-5 tracking-wide">By entering, you confirm you are 18+ and agree to our Terms of Service</p>
-  </div>
+<div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
+<div class="mb-8">
+<span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
+<p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
+</div>
+<h2 class="text-xl font-bold tracking-tight mb-2">21+ Access Required</h2>
+<p class="text-gray-500 text-sm mb-8 leading-relaxed">This website contains research-material catalog information intended only for adults 21 years of age or older. By entering, you confirm that you are at least 21 and understand that products listed here are not for human or animal use.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="verifyAge()" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">I am 21 or older</button>
+<a href="https://www.google.com/" class="flex-1 border border-gray-200 text-gray-700 py-4 rounded-xl font-bold text-base hover:bg-gray-50 transition-colors">Exit</a>
+</div>
+</div>
 </div>
 <script>
 function verifyAge() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
   function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
-  var mm = parseInt(document.getElementById('age-mm').value);
-  var dd = parseInt(document.getElementById('age-dd').value);
-  var yyyy = parseInt(document.getElementById('age-yyyy').value);
-  if (!mm || !dd || !yyyy || yyyy > 2026 || yyyy < 1900 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-    alert('Please enter a valid date of birth.');
-    return;
-  }
-  var today = new Date();
-  var birth = new Date(yyyy, mm - 1, dd);
-  var age = today.getFullYear() - birth.getFullYear();
-  var m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  if (age >= 18) {
-    saveAgeProof();
-    document.getElementById('age-gate').style.display = 'none';
-    document.body.style.overflow = '';
-    fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
-    window.dispatchEvent(new CustomEvent('serenity:age-verified'));
-  } else {
-    alert('You must be 18 or older to access this site.');
-  }
+  saveAgeProof();
+  var gate = document.getElementById('age-gate');
+  if (gate) gate.style.display = 'none';
+  document.body.style.overflow = '';
+  fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
+  window.dispatchEvent(new CustomEvent('serenity:age-verified'));
 }
 (function initInlineAgeGate() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
@@ -162,12 +150,6 @@ function verifyAge() {
     .catch(function() { if (!hasAgeProof()) showGate(); });
 })();
 </script>
-
-
-<!-- Compliance Banner -->
-<div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Research use only · Not for human consumption</span>
-</div>
 <!-- TopAppBar -->
 <header class="w-full bg-white/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
 <div class="flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
@@ -177,7 +159,7 @@ function verifyAge() {
 </div>
 <nav class="hidden md:flex items-center gap-8 sr-desktop-nav">
 <a class="text-slate-500 hover:text-slate-900 transition-colors font-['Inter'] tracking-tight font-medium" href="../homepage/code.html">Home</a>
-<a class="text-slate-500 hover:text-slate-900 transition-colors font-['Inter'] tracking-tight font-medium" href="../products_page/code.html">Shop</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors font-['Inter'] tracking-tight font-medium" href="../products_page/code.html">Catalog</a>
 <a class="text-slate-500 hover:text-slate-900 transition-colors font-['Inter'] tracking-tight font-medium" href="../faq_page/code.html">Support</a>
 <a class="text-blue-600 font-semibold border-b-2 border-blue-600 font-['Inter'] tracking-tight" href="../about/code.html">About</a>
 </nav>
@@ -189,9 +171,7 @@ function verifyAge() {
 </div>
 </div>
 </header>
-
 <main class="pt-10 pb-32">
-
 <!-- Hero -->
 <section class="max-w-4xl mx-auto px-8 mb-32 text-center">
 <p class="text-[10px] uppercase tracking-[0.2em] font-bold text-primary mb-4">Who We Are</p>
@@ -201,7 +181,6 @@ function verifyAge() {
     A US-based research peptide company built for the next generation of scientific discovery and innovation.
 </p>
 </section>
-
 <!-- Mission Statement -->
 <section class="max-w-5xl mx-auto px-8 mb-32">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
@@ -235,12 +214,11 @@ function verifyAge() {
 <span class="material-symbols-outlined text-primary text-2xl" data-icon="support_agent">support_agent</span>
 <h3 class="font-bold text-on-surface text-lg">Real People, Real Support</h3>
 </div>
-<p class="text-on-surface-variant text-sm leading-relaxed">Have a question about a compound, an order, or research protocols? We respond to every message personally. No bots, no ticket queues, no runaround.</p>
+<p class="text-on-surface-variant text-sm leading-relaxed">Have a question about a compound, an order, or research documentation? We respond to every message personally. No bots, no ticket queues, no runaround.</p>
 </div>
 </div>
 </div>
 </section>
-
 <!-- Values Grid -->
 <section class="bg-surface-container-low py-32">
 <div class="max-w-5xl mx-auto px-8">
@@ -260,7 +238,7 @@ function verifyAge() {
 <span class="material-symbols-outlined text-primary text-3xl mb-6 block" data-icon="trending_up">trending_up</span>
 <h3 class="text-xl font-bold text-on-surface mb-4">Always Evolving</h3>
 <p class="text-on-surface-variant text-sm leading-relaxed">
-    New peptides like Retatrutide and emerging compound blends are added as soon as we can source and verify them. We stay on the cutting edge so you don't have to search for it.
+    New peptides like Catalog Item RC-103 and emerging compound blends are added as soon as we can source and verify them. We stay on the cutting edge so you don't have to search for it.
 </p>
 </div>
 <div class="bg-surface-container-lowest p-10 rounded-xl">
@@ -273,7 +251,6 @@ function verifyAge() {
 </div>
 </div>
 </section>
-
 <!-- CTA Section -->
 <section class="py-32 px-8">
 <div class="max-w-4xl mx-auto bg-primary-container rounded-2xl p-12 md:p-20 text-center relative overflow-hidden">
@@ -290,25 +267,20 @@ function verifyAge() {
 </div>
 </div>
 </section>
-
 </main>
-
 <!-- FDA Disclaimer -->
 <section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
 <div class="max-w-3xl mx-auto text-center">
-  <p class="text-xs text-slate-400 leading-relaxed">
-    <strong class="text-slate-500">Disclaimer:</strong> All products sold by Serenity Research Labs are intended for research purposes only and are not for human consumption. These statements have not been evaluated by the FDA. These products are not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, laboratory experimentation, or other lawful non-clinical purposes.
-  </p>
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
 </div>
 </section>
-
 <!-- Footer -->
 <footer class="bg-slate-50 border-t border-slate-100">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto w-full py-16 px-8 text-center md:text-left">
 <div>
-<h4 class="text-xs font-bold uppercase tracking-widest text-slate-900 mb-6">Products</h4>
+<h4 class="text-xs font-bold uppercase tracking-widest text-slate-900 mb-6">Catalog Items</h4>
 <ul class="space-y-4">
-<li><a class="text-slate-500 text-sm hover:text-blue-500 transition-colors" href="../products_page/code.html">Shop</a></li>
+<li><a class="text-slate-500 text-sm hover:text-blue-500 transition-colors" href="../products_page/code.html">Catalog</a></li>
 <li><a class="text-slate-500 text-sm hover:text-blue-500 transition-colors" href="../products_page/code.html">Categories</a></li>
 </ul>
 </div>
@@ -340,7 +312,6 @@ function verifyAge() {
 </footer>
 <script src="../js/site.js"></script>
 <script src="../js/chatbot.js"></script>
-
 <script>
 function openMobileMenu() {
   if (!document.getElementById('mobile-menu') && window.__serenityEnsureMobileMenu) window.__serenityEnsureMobileMenu();
@@ -361,6 +332,5 @@ function closeMobileMenu() {
 }
 </script>
 <script src="../js/cart.js"></script>
-
 <script src="../js/lead-capture.js"></script>
 </body></html>

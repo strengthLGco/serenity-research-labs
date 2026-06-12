@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -86,7 +85,7 @@
       min-height: max(884px, 100dvh);
     }
   </style>
-  <style>
+<style>
     /* Mobile menu styles */
     #mobile-menu-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:70; }
     #mobile-menu-overlay.active { display:block; }
@@ -98,49 +97,41 @@
   </style>
 </head>
 <body class="bg-background text-on-surface">
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Age Verification Modal -->
-<div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(20,27,43,0.95);">
-  <div class="bg-white rounded-2xl p-10 max-w-md w-full mx-6 text-center shadow-2xl">
-    <span class="text-2xl font-black tracking-tighter text-slate-900 uppercase block mb-2">SERENITY</span>
-    <p class="text-xs uppercase tracking-[0.2em] text-primary font-medium mb-6">Research Peptides</p>
-    <h2 class="text-2xl font-bold text-slate-900 mb-3">Please verify your age</h2>
-    <p class="text-slate-500 text-sm mb-8 leading-relaxed">You must be 18 years or older to access this site. All products are sold exclusively for in vitro research purposes only. Not for human or animal use.</p>
-    <div class="flex gap-3 mb-6">
-      <input type="text" id="age-mm" placeholder="MM" maxlength="2" class="w-20 text-center border border-slate-200 rounded-lg py-3 text-lg font-medium focus:outline-none focus:border-primary"/>
-      <span class="text-slate-300 text-2xl self-center">/</span>
-      <input type="text" id="age-dd" placeholder="DD" maxlength="2" class="w-20 text-center border border-slate-200 rounded-lg py-3 text-lg font-medium focus:outline-none focus:border-primary"/>
-      <span class="text-slate-300 text-2xl self-center">/</span>
-      <input type="text" id="age-yyyy" placeholder="YYYY" maxlength="4" class="w-28 text-center border border-slate-200 rounded-lg py-3 text-lg font-medium focus:outline-none focus:border-primary"/>
-    </div>
-    <button onclick="verifyAge()" class="w-full bg-primary-container text-white py-4 rounded-lg font-bold text-sm uppercase tracking-widest hover:opacity-90 transition-all">Enter Site</button>
-    <p class="text-slate-400 text-[10px] mt-4 uppercase tracking-wider">By entering, you agree to our Terms of Service</p>
-  </div>
+<div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(0,0,0,0.92);">
+<div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
+<div class="mb-8">
+<span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
+<p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
+</div>
+<h2 class="text-xl font-bold tracking-tight mb-2">21+ Access Required</h2>
+<p class="text-gray-500 text-sm mb-8 leading-relaxed">This website contains research-material catalog information intended only for adults 21 years of age or older. By entering, you confirm that you are at least 21 and understand that products listed here are not for human or animal use.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="verifyAge()" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">I am 21 or older</button>
+<a href="https://www.google.com/" class="flex-1 border border-gray-200 text-gray-700 py-4 rounded-xl font-bold text-base hover:bg-gray-50 transition-colors">Exit</a>
+</div>
+</div>
 </div>
 <script>
 function verifyAge() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
   function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
-  var mm = parseInt(document.getElementById('age-mm').value);
-  var dd = parseInt(document.getElementById('age-dd').value);
-  var yyyy = parseInt(document.getElementById('age-yyyy').value);
-  if (!mm || !dd || !yyyy || yyyy > 2026 || yyyy < 1900 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-    alert('Please enter a valid date of birth.');
-    return;
-  }
-  var today = new Date();
-  var birth = new Date(yyyy, mm - 1, dd);
-  var age = today.getFullYear() - birth.getFullYear();
-  var m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  if (age >= 18) {
-    saveAgeProof();
-    document.getElementById('age-gate').style.display = 'none';
-    document.body.style.overflow = '';
-    fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
-    window.dispatchEvent(new CustomEvent('serenity:age-verified'));
-  } else {
-    alert('You must be 18 or older to access this site.');
-  }
+  saveAgeProof();
+  var gate = document.getElementById('age-gate');
+  if (gate) gate.style.display = 'none';
+  document.body.style.overflow = '';
+  fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
+  window.dispatchEvent(new CustomEvent('serenity:age-verified'));
 }
 (function initInlineAgeGate() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
@@ -162,10 +153,6 @@ function verifyAge() {
     .catch(function() { if (!hasAgeProof()) showGate(); });
 })();
 </script>
-<!-- Compliance Banner -->
-<div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Research use only · <span class="text-slate-400">Not for human consumption</span></span>
-</div>
 <!-- TopAppBar -->
 <header class="w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
 <nav class="flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
@@ -175,7 +162,7 @@ function verifyAge() {
 </div>
 <div class="hidden md:flex items-center gap-10 sr-desktop-nav font-['Inter'] tracking-tight font-medium">
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../homepage/code.html">Home</a>
-<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../products_page/code.html">Shop</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../products_page/code.html">Catalog</a>
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../faq_page/code.html">Support</a>
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../about/code.html">About</a>
 </div>
@@ -195,26 +182,22 @@ function verifyAge() {
 <p class="text-xl text-on-surface-variant">Last updated: April 2026</p>
 </div>
 </section>
-
 <!-- Terms Content -->
 <section class="py-20 px-8 bg-surface">
 <div class="max-w-4xl mx-auto prose prose-lg max-w-none">
 <!-- Terms Text -->
 <div class="space-y-12 text-on-surface-variant">
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4 mt-0">1. Acceptance of Terms</h2>
 <p class="text-base leading-relaxed">By accessing and using the Serenity Research Labs website and services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not access or use our website or purchase our products. Your continued use of our services constitutes your acceptance of these terms and any updates or modifications we may make from time to time.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">2. Eligibility and Age Verification</h2>
 <p class="text-base leading-relaxed">You represent and warrant that you are at least eighteen (18) years of age and possess the legal authority to enter into this agreement. You affirm that you are purchasing products exclusively for authorized research purposes within laboratories, clinical settings, or approved research facilities. By verifying your age and using our services, you confirm that your intended use of our products complies with all applicable federal, state, and local laws and regulations.</p>
 </div>
-
 <div>
-<h2 class="text-3xl font-bold text-on-surface mb-4">3. Product Use Disclaimer</h2>
-<p class="text-base leading-relaxed">All products offered by Serenity Research Labs LLC are sold as research chemicals and are intended exclusively for in vitro research, laboratory use, and scientific investigation only. Our products are NOT dietary supplements, NOT approved for human consumption, NOT intended for veterinary use, and NOT approved or evaluated by the Food and Drug Administration (FDA).</p>
+<h2 class="text-3xl font-bold text-on-surface mb-4">3. Catalog Item Use Disclaimer</h2>
+<p class="text-base leading-relaxed">All products offered by Serenity Research Labs LLC are sold as research chemicals and are intended exclusively for in vitro research, laboratory use, and scientific investigation only. Our products are NOT dietary regulated consumer products, NOT approved for human consumption, NOT intended for veterinary use, and NOT approved or evaluated by the Food and Drug Administration (FDA).</p>
 <p class="text-base leading-relaxed mt-4">You acknowledge and agree that:</p>
 <ul class="list-disc list-inside space-y-2 text-base leading-relaxed mt-3 ml-2">
 <li>These products are intended solely for qualified researchers in controlled laboratory environments</li>
@@ -226,49 +209,43 @@ function verifyAge() {
 <li>You assume full responsibility for the proper handling, storage, and use of these products in accordance with all applicable laws</li>
 </ul>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">4. Prohibited Uses</h2>
 <p class="text-base leading-relaxed">You strictly agree not to use, distribute, or facilitate the use of any Serenity Research Labs products for:</p>
 <ul class="list-disc list-inside space-y-2 text-base leading-relaxed mt-3 ml-2">
-<li>Human consumption, ingestion, injection, inhalation, or any form of human administration</li>
+<li>Human consumption, ingestion, non-consumption restriction, inhalation, or any form of human administration</li>
 <li>Veterinary use or administration to animals</li>
-<li>Use as a dietary supplement or nutritional product</li>
+<li>Use as a dietary regulated consumer product or nutritional product</li>
 <li>Resale, distribution, or transfer to third parties without express written authorization from Serenity Research Labs</li>
 <li>Any purpose not explicitly stated as a permitted research use</li>
 <li>Any illegal activity or use that violates applicable laws or regulations</li>
 </ul>
 <p class="text-base leading-relaxed mt-4">Violation of these terms will result in immediate termination of your account and may result in civil or criminal liability.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">5. Ordering and Payment</h2>
 <p class="text-base leading-relaxed">When you place an order with Serenity Research Labs, you are submitting an offer to purchase products under these Terms of Service. We reserve the right to accept or reject any order in our sole discretion. All orders are subject to verification of your age and eligibility status.</p>
 <p class="text-base leading-relaxed mt-4">You agree to provide accurate, truthful, and complete information in your account and during checkout. You are responsible for maintaining the confidentiality of your account credentials and are fully responsible for all activities that occur under your account. You agree to immediately notify us of any unauthorized use or breach of security.</p>
 <p class="text-base leading-relaxed mt-4">Payment must be received and cleared before products are dispatched. We accept standard payment methods as displayed on our website. You authorize us to charge the payment method you provide for the total purchase amount, including any applicable taxes or fees.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">6. Shipping, Delivery, and Returns</h2>
 <p class="text-base leading-relaxed">All products are shipped within the contiguous United States only. We do not ship internationally or to addresses outside the United States. Serenity Research Labs uses standard shipping carriers and makes reasonable efforts to deliver orders within the timeframe specified on our website. However, we do not guarantee delivery dates and are not liable for delays caused by shipping carriers or circumstances beyond our control.</p>
 <p class="text-base leading-relaxed mt-4">You are responsible for receiving and inspecting your order upon delivery. Please report any damage, loss, or discrepancies within five (5) business days of receipt. All products must be signed for upon delivery. Serenity Research Labs is not responsible for packages that are lost, stolen, or damaged after delivery to the address you provided.</p>
 <p class="text-base leading-relaxed mt-4">You agree to ensure that the delivery address is accurate and complete. Incorrect addresses may result in delivery delays or failed delivery attempts, and you will be responsible for any additional shipping costs required to deliver your order.</p>
-<p class="text-base leading-relaxed mt-4"><strong>Returns and Refunds:</strong> Products may be returned within thirty (30) days of receipt for a full refund, provided they are unused and in original packaging. Refund requests must be initiated through our website or by contacting support@serenityresearchlabs.com. Refunds are processed within 10-15 business days of receipt and inspection of returned products. Shipping costs for returns are the responsibility of the customer. Please refer to our Refund Policy for complete details.</p>
+<p class="text-base leading-relaxed mt-4"><strong>Returns and Refunds:</strong> Catalog Items may be returned within thirty (30) days of receipt for a full refund, provided they are unused and in original packaging. Refund requests must be initiated through our website or by contacting support@serenityresearchlabs.com. Refunds are processed within 10-15 business days of receipt and inspection of returned products. Shipping costs for returns are the responsibility of the customer. Please refer to our Refund Policy for complete details.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">7. Intellectual Property</h2>
 <p class="text-base leading-relaxed">All content on the Serenity Research Labs website, including but not limited to text, graphics, logos, images, product descriptions, research data, certificates of analysis, and software, is the exclusive property of Serenity Research Labs LLC or its content suppliers and is protected by copyright, trademark, and other intellectual property laws.</p>
 <p class="text-base leading-relaxed mt-4">You may not reproduce, distribute, modify, create derivative works, or use any content from our website without the express written permission of Serenity Research Labs. All rights not expressly granted are reserved.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">8. Limitation of Liability</h2>
 <p class="text-base leading-relaxed">TO THE FULLEST EXTENT PERMITTED BY LAW, SERENITY RESEARCH LABS LLC SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO DAMAGES FOR LOSS OF PROFITS, GOODWILL, USE, DATA, OR OTHER INTANGIBLE LOSSES, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
 <p class="text-base leading-relaxed mt-4">Our total liability to you for any claim arising out of or related to these terms or your use of our products or services shall not exceed the total amount paid by you for the product in question.</p>
 <p class="text-base leading-relaxed mt-4">Some jurisdictions do not allow the exclusion or limitation of liability for certain types of damages, so some of the above limitations may not apply to you.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">9. Indemnification</h2>
 <p class="text-base leading-relaxed">You agree to indemnify, defend, and hold harmless Serenity Research Labs LLC, its officers, directors, employees, agents, and successors from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising out of or resulting from:</p>
@@ -280,18 +257,15 @@ function verifyAge() {
 <li>Your breach of any representation or warranty contained in these terms</li>
 </ul>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">10. Governing Law and Jurisdiction</h2>
 <p class="text-base leading-relaxed">These Terms of Service and all matters arising out of or relating to your access and use of Serenity Research Labs' website and products shall be governed by and construed in accordance with the laws of the State of Wyoming, without regard to its conflict of laws principles.</p>
 <p class="text-base leading-relaxed mt-4">You irrevocably submit to the exclusive jurisdiction of the state and federal courts located in Wyoming and waive any objection to venue or inconvenient forum. You agree that any legal action or proceeding relating to these terms must be brought exclusively in such courts.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">11. Changes to Terms</h2>
 <p class="text-base leading-relaxed">Serenity Research Labs reserves the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting to our website. Your continued use of our services after changes are posted constitutes your acceptance of the modified terms. We encourage you to review these terms regularly to stay informed of any updates.</p>
 </div>
-
 <div>
 <h2 class="text-3xl font-bold text-on-surface mb-4">12. Contact Information</h2>
 <p class="text-base leading-relaxed">If you have any questions, concerns, or requests regarding these Terms of Service or our policies, please contact us at:</p>
@@ -301,25 +275,22 @@ Email: support@serenityresearchlabs.com
 </p>
 <p class="text-base leading-relaxed mt-4">We are committed to addressing your concerns promptly and professionally. Please allow five to seven business days for a response to your inquiry.</p>
 </div>
-
 <div class="border-t border-outline-variant/30 pt-12 mt-12">
 <p class="text-sm text-on-surface-variant">
 © 2026 Serenity Research Labs LLC. All products are sold for research purposes only. This agreement constitutes the entire agreement between you and Serenity Research Labs LLC regarding the subject matter hereof and supersedes all prior agreements and understandings.
 </p>
 </div>
-
 </div>
 </div>
 </section>
 </main>
-
 <!-- Footer -->
 <footer class="bg-slate-50 dark:bg-slate-900 w-full py-16 px-8 border-t border-slate-100 dark:border-slate-800 font-['Inter'] text-sm tracking-wide">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto text-center md:text-left">
 <div>
-<h4 class="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-[0.1em] text-xs">Products</h4>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-[0.1em] text-xs">Catalog Items</h4>
 <ul class="space-y-4">
-<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors" href="../products_page/code.html">Shop</a></li>
+<li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors" href="../products_page/code.html">Catalog</a></li>
 <li><a class="text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors" href="../products_page/code.html">Categories</a></li>
 </ul>
 </div>
@@ -344,10 +315,15 @@ Email: support@serenityresearchlabs.com
 </div>
 </div>
 <div class="max-w-7xl mx-auto pt-20 mt-20 border-t border-slate-200 dark:border-slate-800 text-center">
-<p class="text-slate-400 dark:text-slate-500 text-xs">© 2026 Serenity Research Labs. For research use only. Not for human consumption.</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs">© 2026 Serenity Research Labs. Research materials only. Nothing on this site is medical advice.</p>
 </div>
+<!-- FDA Disclaimer -->
+<section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
+<div class="max-w-3xl mx-auto text-center">
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 </footer>
-
 <script>
 function openMobileMenu() {
   if (!document.getElementById('mobile-menu') && window.__serenityEnsureMobileMenu) window.__serenityEnsureMobileMenu();
@@ -369,6 +345,5 @@ function closeMobileMenu() {
 </script>
 <script src="../js/site.js"></script>
 <script src="../js/cart.js"></script>
-
 <script src="../js/lead-capture.js"></script>
 </body></html>

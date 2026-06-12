@@ -1,0 +1,24 @@
+{
+  "catalog-trust": {
+    "priority": 1,
+    "safe_angles": ["coa-first", "batch-documentation", "clean-checkout"],
+    "safe_destination": "/products.html",
+    "notes": "Best first cold traffic angle because it sells trust and documentation rather than product outcomes."
+  },
+  "retatrutide": {
+    "priority": 2,
+    "safe_angles": ["documentation-status-only"],
+    "blocked_until": "Retatrutide landing copy and COA mismatch are cleaned.",
+    "notes": "Do not use as the visible cold-ad hook until GLP/metabolic/human-use risk is removed."
+  },
+  "nad-plus": {
+    "priority": 3,
+    "safe_angles": ["published-study-reference", "documentation-status-only"],
+    "notes": "Keep away from wellness, energy, metabolism, anti-aging, or mitochondrial outcome framing."
+  },
+  "bpc-157-tb-500": {
+    "priority": 4,
+    "safe_angles": ["documentation-status-only"],
+    "notes": "Avoid injury, tendon, healing, pain, athlete, repair, recovery language."
+  }
+}

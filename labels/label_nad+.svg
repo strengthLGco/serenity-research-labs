@@ -4,7 +4,7 @@
      viewBox="0 0 76 31">
 
   <!-- Print metadata -->
-  <title>Serenity Research Labs — Melanotan II Label</title>
+  <title>Serenity Research Labs — NAD+ Label</title>
   <desc>Print-ready vial label. Trim size: 70×25mm. Bleed: 3mm all sides.</desc>
 
   <defs>
@@ -50,12 +50,12 @@
     <line x1="4" y1="8.5" x2="66" y2="8.5" stroke="#e0e0e0" stroke-width="0.15"/>
 
     <!-- ── Middle section: Product name ── -->
-    <text x="35.0" y="14" font-size="4.5" font-weight="700"
-          text-anchor="middle" letter-spacing="0.05" fill="#1d1d1f">Melanotan II</text>
+    <text x="35.0" y="14" font-size="5.5" font-weight="700"
+          text-anchor="middle" letter-spacing="0.05" fill="#1d1d1f">NAD+</text>
 
     <!-- ── Specs line ── -->
     <text x="35.0" y="17.5" font-size="1.8" font-weight="500"
-          text-anchor="middle" fill="#6e6e73">10mg  ·  99%+ Purity  ·  Lyophilized Powder</text>
+          text-anchor="middle" fill="#6e6e73">500mg  ·  99%+ Purity  ·  Lyophilized Powder</text>
 
     <!-- Thin separator -->
     <line x1="4" y1="19.0" x2="66" y2="19.0" stroke="#e0e0e0" stroke-width="0.15"/>
@@ -64,7 +64,7 @@
     <text x="4" y="21.3" font-size="1.3" font-weight="600"
           letter-spacing="0.1" fill="#ba1a1a">FOR RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION</text>
 
-    <text x="4" y="23.0" font-size="1.1" font-weight="400" fill="#86868b">Lot: ____________  |  Store at 2–8°C  |  serenityresearchlabs.com</text>
+    <text x="4" y="23.0" font-size="1.1" font-weight="400" fill="#86868b">Store at 2–8°C  |  serenityresearchlabs.com</text>
 
   </g>
 </svg>

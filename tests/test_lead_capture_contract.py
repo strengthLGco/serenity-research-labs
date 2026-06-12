@@ -1,8 +1,11 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def load_server_module(monkeypatch, tmp_path):
@@ -155,6 +158,52 @@ def test_lead_capture_accepts_snake_case_consent_flags_without_treating_false_st
 
 
 
+def test_lead_capture_accepts_get_query_consent_payload(monkeypatch, tmp_path):
+    server = load_server_module(monkeypatch, tmp_path)
+    client = server.app.test_client()
+
+    response = client.get(
+        "/api/lead-capture",
+        query_string={
+            "name": "GET Lead",
+            "email": "get@example.com",
+            "phone": "916-555-0123",
+            "emailConsent": "true",
+            "smsConsent": "false",
+            "emailConsentText": "Email me research updates.",
+            "emailConsentSource": "/products_page/code.html?utm_source=direct",
+            "smsConsentText": "Text me private offers.",
+            "smsConsentSource": "/products_page/code.html?utm_source=direct",
+            "consentCapturedAt": "2026-05-28T12:00:00.000Z",
+            "sourceTag": "general_lead_modal",
+            "landingPath": "/products_page/code.html?utm_source=direct&utm_medium=qr",
+            "productContext": "retatrutide-10mg",
+            "productId": "retatrutide-10mg",
+            "productName": "Retatrutide 10mg",
+            "productSku": "RETA-10",
+            "promoCode": "SERENITY10",
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["ok"] is True
+    assert payload["emailCaptured"] is True
+    assert payload["smsCaptured"] is False
+
+    lead = read_jsonl(tmp_path / "leads.jsonl")[-1]
+    assert lead["email"] == "get@example.com"
+    assert lead["phone"] == "916-555-0123"
+    assert lead["email_consent"] is True
+    assert lead["sms_consent"] is False
+    assert lead["email_consent_text"] == "Email me research updates."
+    assert lead["sms_consent_text"] == ""
+    assert lead["email_consent_timestamp"] == "2026-05-28T12:00:00.000Z"
+    assert lead["product_context"] == "retatrutide-10mg"
+    assert lead["utm_source"] == "direct"
+    assert lead["utm_medium"] == "qr"
+
+
 def test_lead_capture_script_renders_email_and_unchecked_separate_sms_consent():
     script = (ROOT / "js" / "lead-capture.js").read_text(encoding="utf-8")
 
@@ -166,6 +215,20 @@ def test_lead_capture_script_renders_email_and_unchecked_separate_sms_consent():
     assert 'emailConsent: emailConsent' in script
     assert 'smsConsent: smsConsent' in script
     assert 'checked' not in script.split('id="serenity-lead-sms-consent"', 1)[1].split(">", 1)[0]
+    assert 'fetch("/api/lead-capture", {' in script
+    assert 'method: "POST"' in script
+    assert 'headers: { "Content-Type": "application/json" }' in script
+    assert "body: JSON.stringify(payload)" in script
+    assert 'method: "GET"' not in script
+    assert "new URLSearchParams()" not in script
     assert 'utmSource: getQueryParam("utm_source")' in script
     assert 'utmMedium: getQueryParam("utm_medium")' in script
     assert 'utmCampaign: getQueryParam("utm_campaign")' in script
+    assert 'productContext: product.productContext' in script
+    assert 'productId: product.productId' in script
+    assert 'productName: product.productName' in script
+    assert 'productSku: product.productSku' in script
+    assert 'consentCapturedAt: consentCapturedAt' in script
+    assert 'emailConsentSource: consentSource' in script
+    assert 'smsConsentSource: consentSource' in script
+    assert 'getLeadProductContextPayload()' in script

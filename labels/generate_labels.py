@@ -8,7 +8,6 @@ Generates SVG labels for 10mL vial wraps with:
 - SERENITY branding
 - Product name, weight, purity
 - "For Research Use Only" disclaimer
-- Lot number placeholder
 - Storage instructions
 
 Label dimensions (trim): 70mm × 25mm (standard 10mL vial wrap)
@@ -20,22 +19,21 @@ import os
 PRODUCTS = [
     {"name": "BPC-157", "weight": "5mg", "form": "Lyophilized Powder", "purity": "99%+"},
     {"name": "TB-500", "weight": "5mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "BPC-157/TB-500", "weight": "10mg", "form": "5+5 Lyophilized Blend", "purity": "99%+"},
     {"name": "CJC-1295 / Ipamorelin", "weight": "5mg", "form": "Lyophilized Blend", "purity": "99%+"},
     {"name": "GHK-Cu", "weight": "50mg", "form": "Lyophilized Powder", "purity": "99%+"},
-    {"name": "Melanotan II", "weight": "10mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "GHKCU", "weight": "50mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "Melanotan II / MT-2", "weight": "10mg", "form": "Lyophilized Powder", "purity": "99%+"},
     {"name": "IGF-1 LR3", "weight": "1mg", "form": "Lyophilized Powder", "purity": "99%+"},
     {"name": "Retatrutide", "weight": "5mg", "form": "Lyophilized Powder", "purity": "99%+"},
-    {"name": "TB-500", "weight": "5mg", "form": "Lyophilized Powder", "purity": "99%+"},
-    {
-        "name": "G-LOW",
-        "weight": "70mg",
-        "form": "Lyophilized Compound Set",
-        "purity": "99%+",
-        "subtitle": "TB-500 10mg · BPC-157 10mg · GHK-Cu 50mg",
-    },
-    {"name": "Bacteriostatic Water", "weight": "30mL", "form": "Sterile Diluent", "purity": "USP Grade"},
+    {"name": "Retatrutide 10mg Option", "weight": "10mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "Retatrutide 15mg Option", "weight": "15mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "Terazepatide", "weight": "15mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "NAD+", "weight": "500mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "MOTS-C", "weight": "10mg", "form": "Lyophilized Powder", "purity": "99%+"},
+    {"name": "G-LOW", "weight": "70mg", "form": "Lyophilized Compound Set", "purity": "99%+", "subtitle": "TB-500 10mg · BPC-157 10mg · GHK-Cu 50mg"},
+    {"name": "Bacteriostatic Water", "weight": "3mL", "form": "Sterile Diluent", "purity": "USP Grade"},
 ]
-
 # Remove duplicate TB-500
 seen = set()
 unique_products = []
@@ -147,7 +145,7 @@ def generate_label_svg(product):
     <text x="4" y="{spec_y + 3.8}" font-size="1.3" font-weight="600"
           letter-spacing="0.1" fill="#ba1a1a">FOR RESEARCH USE ONLY — NOT FOR HUMAN CONSUMPTION</text>
 
-    <text x="4" y="{spec_y + 5.5}" font-size="1.1" font-weight="400" fill="#86868b">Lot: ____________  |  Store at 2–8°C  |  serenityresearchlabs.com</text>
+    <text x="4" y="{spec_y + 5.5}" font-size="1.1" font-weight="400" fill="#86868b">Store at 2–8°C  |  serenityresearchlabs.com</text>
 
   </g>
 </svg>"""

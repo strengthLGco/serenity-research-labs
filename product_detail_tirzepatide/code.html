@@ -2,7 +2,7 @@
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Serenity Research Labs - Tirzepatide</title>
+<title>Serenity Research Labs - Catalog Item RC-102</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -59,52 +59,41 @@ body { font-family: 'Inter', sans-serif; min-height: max(884px, 100dvh); }
 </style>
 </head>
 <body class="bg-surface text-on-surface selection:bg-primary-container selection:text-white">
-
+<!-- Compliance Banner -->
+<div class="bg-black text-white text-center py-2.5 text-[11px] font-medium tracking-[0.15em] uppercase w-full relative overflow-hidden">
+<span class="relative z-10 opacity-90">Research Use Only · Laboratory Materials · Not for Human or Animal Use</span>
+</div>
+<section class="bg-white border-b border-black/5 px-6 py-5">
+<div class="max-w-5xl mx-auto text-center">
+<p class="text-[10px] uppercase tracking-[0.2em] font-extrabold text-black mb-2">Research-Use-Only Notice</p>
+<p class="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl mx-auto">This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
+</div>
+</section>
 <!-- Age Verification Modal -->
 <div id="age-gate" class="fixed inset-0 z-[100] flex items-center justify-center" style="background:rgba(0,0,0,0.92);">
-  <div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
-    <div class="mb-8">
-      <span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
-      <p class="text-xs uppercase tracking-[0.2em] font-bold text-[#0a84ff] mt-1">Research Labs</p>
-    </div>
-    <h2 class="text-xl font-bold tracking-tight mb-2">Age Verification Required</h2>
-    <p class="text-gray-500 text-sm mb-8 leading-relaxed">You must be 18 years or older to access this site. All products are sold exclusively for <em>in vitro</em> research purposes.</p>
-    <div class="flex gap-3 mb-6 justify-center">
-      <input type="text" id="age-mm" placeholder="MM" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-[#0a84ff]/30 focus:border-[#0a84ff] transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-dd" placeholder="DD" maxlength="2" inputmode="numeric" class="w-20 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-[#0a84ff]/30 focus:border-[#0a84ff] transition-all"/>
-      <span class="text-gray-300 text-2xl self-center font-light">/</span>
-      <input type="text" id="age-yyyy" placeholder="YYYY" maxlength="4" inputmode="numeric" class="w-28 text-center border border-gray-200 rounded-xl py-3.5 text-lg font-medium focus:outline-none focus:ring-2 focus:ring-[#0a84ff]/30 focus:border-[#0a84ff] transition-all"/>
-    </div>
-    <button onclick="verifyAge()" class="w-full bg-[#0a84ff] text-white py-4 rounded-xl font-bold text-base hover:bg-[#0071e3] transition-colors">Enter Site</button>
-    <p class="text-gray-400 text-[10px] mt-5 tracking-wide">By entering, you confirm you are 18+ and agree to our Terms of Service</p>
-  </div>
+<div class="bg-white rounded-3xl p-10 sm:p-12 max-w-md w-full mx-6 text-center" style="box-shadow: 0 24px 80px rgba(0,0,0,0.4);">
+<div class="mb-8">
+<span class="text-2xl font-extrabold tracking-tight block">SERENITY</span>
+<p class="text-xs uppercase tracking-[0.2em] font-bold text-blue-600 mt-1">Research Labs</p>
+</div>
+<h2 class="text-xl font-bold tracking-tight mb-2">21+ Access Required</h2>
+<p class="text-gray-500 text-sm mb-8 leading-relaxed">This website contains research-material catalog information intended only for adults 21 years of age or older. By entering, you confirm that you are at least 21 and understand that products listed here are not for human or animal use.</p>
+<div class="flex flex-col sm:flex-row gap-3 justify-center">
+<button onclick="verifyAge()" class="flex-1 bg-black text-white py-4 rounded-xl font-bold text-base hover:bg-gray-900 transition-colors">I am 21 or older</button>
+<a href="https://www.google.com/" class="flex-1 border border-gray-200 text-gray-700 py-4 rounded-xl font-bold text-base hover:bg-gray-50 transition-colors">Exit</a>
+</div>
+</div>
 </div>
 <script>
 function verifyAge() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
   function saveAgeProof(){ try { localStorage.setItem(AGE_STORAGE_KEY, 'true'); } catch(e) {} }
-  var mm = parseInt(document.getElementById('age-mm').value);
-  var dd = parseInt(document.getElementById('age-dd').value);
-  var yyyy = parseInt(document.getElementById('age-yyyy').value);
-  if (!mm || !dd || !yyyy || yyyy > 2026 || yyyy < 1900 || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
-    alert('Please enter a valid date of birth.');
-    return;
-  }
-  var today = new Date();
-  var birth = new Date(yyyy, mm - 1, dd);
-  var age = today.getFullYear() - birth.getFullYear();
-  var m = today.getMonth() - birth.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
-  if (age >= 18) {
-    saveAgeProof();
-    document.getElementById('age-gate').style.display = 'none';
-    document.body.style.overflow = '';
-    fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
-    window.dispatchEvent(new CustomEvent('serenity:age-verified'));
-  } else {
-    alert('You must be 18 or older to access this site.');
-  }
+  saveAgeProof();
+  var gate = document.getElementById('age-gate');
+  if (gate) gate.style.display = 'none';
+  document.body.style.overflow = '';
+  fetch('/api/verify-age', { method: 'POST', credentials: 'same-origin' });
+  window.dispatchEvent(new CustomEvent('serenity:age-verified'));
 }
 (function initInlineAgeGate() {
   var AGE_STORAGE_KEY = 'serenity_age_verified';
@@ -126,316 +115,239 @@ function verifyAge() {
     .catch(function() { if (!hasAgeProof()) showGate(); });
 })();
 </script>
-
-<!-- Compliance Banner -->
-<div class="bg-on-surface text-surface text-center py-2.5 text-xs font-medium tracking-wider uppercase w-full">
-  <span class="opacity-90">Research use only · Not for human consumption</span>
-</div>
 <!-- TopAppBar -->
 <nav class="w-full bg-white/80 backdrop-blur-xl bg-gradient-to-b from-slate-50 to-transparent">
 <div class="flex justify-between items-center px-8 h-20 max-w-screen-2xl mx-auto">
-  <button class="md:hidden" onclick="openMobileMenu()"><span class="material-symbols-outlined text-slate-700" style="font-size:28px;">menu</span></button>
+<button class="md:hidden" onclick="openMobileMenu()"><span class="material-symbols-outlined text-slate-700" style="font-size:28px;">menu</span></button>
 <div class="flex items-center gap-4">
-    <span class="text-2xl font-black tracking-tighter text-slate-900">SERENITY</span>
-  </div>
-  <div class="hidden md:flex items-center gap-10 sr-desktop-nav font-['Inter'] tracking-tight font-medium">
+<span class="text-2xl font-black tracking-tighter text-slate-900">SERENITY</span>
+</div>
+<div class="hidden md:flex items-center gap-10 sr-desktop-nav font-['Inter'] tracking-tight font-medium">
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../homepage/code.html">Home</a>
-<a class="text-[#0a84ff] dark:text-blue-400 font-semibold border-b-2 border-blue-600 font-['Inter'] tracking-tight" href="../products_page/code.html">Shop</a>
+<a class="text-[#0a84ff] dark:text-blue-400 font-semibold border-b-2 border-blue-600 font-['Inter'] tracking-tight" href="../products_page/code.html">Catalog</a>
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../faq_page/code.html">Support</a>
 <a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors font-['Inter'] tracking-tight font-medium" href="../about/code.html">About</a>
 </div>
-  <div class="flex items-center gap-6">
-    <span class="material-symbols-outlined text-slate-900 cursor-pointer hover:opacity-70">search</span>
-    <div class="relative cursor-pointer" data-cart-link>
-      <span class="material-symbols-outlined text-slate-900 scale-95 active:scale-90 transition-transform">shopping_cart</span>
-      <span data-cart-badge class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-white hidden">0</span>
-    </div>
-  </div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-slate-900 cursor-pointer hover:opacity-70">search</span>
+<div class="relative cursor-pointer" data-cart-link>
+<span class="material-symbols-outlined text-slate-900 scale-95 active:scale-90 transition-transform">shopping_cart</span>
+<span data-cart-badge class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-white hidden">0</span>
+</div>
+</div>
 </div>
 </nav>
 <main class="pt-6">
-<!-- Product Hero -->
+<!-- Catalog Item Hero -->
 <section class="max-w-screen-2xl mx-auto px-8 py-20 lg:py-32 grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
-  <!-- Left: Image -->
-  <div class="relative aspect-square bg-surface-container-lowest flex items-center justify-center overflow-hidden rounded-xl">
-    <img alt="Tirzepatide Product Image" class="w-4/5 h-4/5 object-contain" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
-    <!-- Trust Badges on Image -->
-    <div class="absolute top-6 left-6 flex flex-col gap-2">
-      <span class="bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-xs" style="font-size:14px">verified</span> 99%+ Purity
+<!-- Left: Image -->
+<div class="relative aspect-square bg-surface-container-lowest flex items-center justify-center overflow-hidden rounded-xl">
+<img alt="Catalog Item RC-102 Catalog Item Image" class="w-4/5 h-4/5 object-contain" src="../images/products/real-vials/tirzepatide-5mg.webp?v=7" loading="lazy"/>
+<!-- Trust Badges on Image -->
+<div class="absolute top-6 left-6 flex flex-col gap-2">
+<span class="bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs" style="font-size:14px">verified</span> 99%+ Purity
       </span>
-      <span class="bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Clear fulfillment communication
+<span class="bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
+<span class="material-symbols-outlined text-xs" style="font-size:14px">local_shipping</span> Clear fulfillment communication
       </span>
-    </div>
-  </div>
-  <!-- Right: Product Info -->
-  <div class="flex flex-col">
-    <span class="text-primary font-bold tracking-widest text-xs uppercase mb-2">Dual Incretin Agonist</span>
-    <h1 class="text-5xl md:text-7xl font-bold tracking-tighter text-on-surface mb-4 leading-none">Tirzepatide</h1>
-    <p class="text-lg text-on-surface-variant font-medium mb-6 italic">GLP-1/GIP pathway research · metabolic signaling models</p>
-    <div class="flex flex-wrap items-center gap-3 mb-8">
-      <span class="px-3 py-1 border border-primary text-primary text-[10px] font-bold uppercase tracking-widest rounded-sm">99%+ Purity</span>
-      <span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Research Grade</span>
-      <span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">10mg Lyophilized</span>
-    </div>
-    <!-- Purchase Options -->
-    <div class="mb-6">
-      <label class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3 block">Purchase Type</label>
-      <div class="border border-primary/30 bg-primary/5 rounded-xl p-4 flex items-start gap-3">
-        <span class="material-symbols-outlined text-primary mt-0.5" style="font-size:20px">check_circle</span>
-        <div>
-          <p class="text-sm font-bold text-on-surface">One-time purchase</p>
-          <p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Recurring billing stays hidden until a peptide-friendly payment processor and backend renewal logic are live-tested. No fake subscription promise on this page.</p>
-        </div>
-      </div>
-    </div>
-    <!-- Price -->
-    <div class="mb-6">
-      <p class="text-4xl font-light tracking-tight text-on-surface"><span id="display-price">$79.99</span> <span class="text-sm text-outline uppercase tracking-wider ml-2 font-medium">USD</span></p>
-      <p id="sub-savings" class="text-xs text-green-600 font-medium mt-1 hidden"></p>
-    </div>
-    <!-- Quantity Selector -->
-    <div class="flex flex-col gap-3 mb-6">
-      <label class="text-[10px] font-bold uppercase tracking-widest text-outline">Select Quantity</label>
-      <div class="flex items-center w-32 h-14 border border-outline-variant/30 bg-surface-container-lowest rounded-lg">
-        <button data-qty-minus class="flex-1 h-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-sm">remove</span></button>
-        <div data-qty-display class="flex-1 text-center font-medium">1</div>
-        <button data-qty-plus class="flex-1 h-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-sm">add</span></button>
-      </div>
-    </div>
-    <!-- Add to Cart -->
-    <button data-add-to-cart data-product-id="tirzepatide" data-product-name="Tirzepatide" data-product-desc="10mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="w-full bg-primary-container text-on-primary py-5 font-bold uppercase tracking-widest text-sm hover:brightness-110 active:scale-[0.98] transition-all rounded-xl mb-4" data-interest-state="in_stock" id="add-to-cart-btn">Add to Cart &mdash; $79.99</button>
-    <!-- Trust Row -->
-    <div class="flex flex-col gap-3 mt-2">
-      <div class="flex items-center gap-2 text-on-surface-variant">
-        <span class="material-symbols-outlined text-sm text-green-600">verified</span>
-        <span class="text-xs font-medium">COA library/status available for review</span>
-      </div>
-      <div class="flex items-center gap-2 text-on-surface-variant">
-        <span class="material-symbols-outlined text-sm text-green-600">lock</span>
-        <span class="text-xs font-medium">Secure order intent capture; manual payment follow-up</span>
-      </div>
-      <div class="flex items-center gap-2 text-on-surface-variant">
-        <span class="material-symbols-outlined text-sm text-green-600">undo</span>
-        <span class="text-xs font-medium">Damaged or compromised products replaced</span>
-      </div>
-    </div>
-  </div>
+</div>
+</div>
+<!-- Right: Catalog Item Info -->
+<div class="flex flex-col">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2">Dual Incretin Agonist</span>
+<h1 class="text-5xl md:text-7xl font-bold tracking-tighter text-on-surface mb-4 leading-none">Catalog Item RC-102</h1>
+<p class="text-lg text-on-surface-variant font-medium mb-6 italic">GLP-1/GIP pathway research · analytical signaling models</p>
+<div class="flex flex-wrap items-center gap-3 mb-8">
+<span class="px-3 py-1 border border-primary text-primary text-[10px] font-bold uppercase tracking-widest rounded-sm">99%+ Purity</span>
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-widest rounded-full">Research Grade</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase tracking-widest rounded-full">10mg Lyophilized</span>
+</div>
+<!-- Purchase Options -->
+<div class="mb-6">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3 block">Order Request Type</label>
+<div class="border border-primary/30 bg-primary/5 rounded-xl p-4 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5" style="font-size:20px">check_circle</span>
+<div>
+<p class="text-sm font-bold text-on-surface">One-time order request</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">Recurring orders are not offered on this page. Each request is reviewed under the current research-use terms.</p>
+</div>
+</div>
+</div>
+<!-- Price -->
+<div class="mb-6">
+<p class="text-4xl font-light tracking-tight text-on-surface"><span id="display-price">$79.99</span>
+<span class="text-sm text-outline uppercase tracking-wider ml-2 font-medium">USD</span></p>
+<p id="sub-savings" class="text-xs text-green-600 font-medium mt-1 hidden"></p>
+</div>
+<!-- Quantity Selector -->
+<div class="flex flex-col gap-3 mb-6">
+<label class="text-[10px] font-bold uppercase tracking-widest text-outline">Select Quantity</label>
+<div class="flex items-center w-32 h-14 border border-outline-variant/30 bg-surface-container-lowest rounded-lg">
+<button data-qty-minus class="flex-1 h-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-sm">remove</span></button>
+<div data-qty-display class="flex-1 text-center font-medium">1</div>
+<button data-qty-plus class="flex-1 h-full flex items-center justify-center hover:bg-surface-container-low transition-colors text-on-surface-variant"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+<!-- Add to Research Cart -->
+<button data-add-to-cart data-product-id="tirzepatide" data-product-name="Catalog Item RC-102" data-product-desc="10mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="w-full bg-primary-container text-on-primary py-5 font-bold uppercase tracking-widest text-sm hover:brightness-110 active:scale-[0.98] transition-all rounded-xl mb-4" data-interest-state="in_stock" id="add-to-cart-btn">Add to Research Cart &mdash; $79.99</button>
+<a href="../coa/tirzepatide.html" class="mb-4 inline-flex w-full justify-center rounded-xl border border-outline-variant/30 py-3 text-xs font-bold uppercase tracking-widest text-on-surface hover:border-primary hover:text-primary transition-colors">View Tirzepatide COA</a>
+<!-- Trust Row -->
+<div class="flex flex-col gap-3 mt-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-green-600">verified</span>
+<span class="text-xs font-medium">COA library/status available for review</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-green-600">lock</span>
+<span class="text-xs font-medium">Secure order intent capture; manual payment follow-up</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-green-600">undo</span>
+<span class="text-xs font-medium">Damaged or compromised products replaced</span>
+</div>
+</div>
+</div>
 </section>
-
 <!-- Statistical Highlight Cards -->
 <section class="bg-surface-container-lowest py-16 border-y border-outline-variant/10">
 <div class="max-w-7xl mx-auto px-8">
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-    <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">biotech</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">99%+</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Purity Grade</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Lab-tested with COA</p>
-    </div>
-    <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">inventory_2</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">10mg</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Vial Format</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Lyophilized research compound</p>
-    </div>
-    <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">description</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">COA</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Documentation</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Batch documentation included</p>
-    </div>
-    <div class="text-center p-6">
-      <span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">local_shipping</span>
-      <p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">Fast</p>
-      <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Fulfillment</p>
-      <p class="text-[10px] text-on-surface-variant mt-1">Prepared with care</p>
-    </div>
-  </div>
-  <p class="text-[10px] text-outline text-center mt-6 italic">For research purposes only. Not for human or animal use.</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="text-center p-6">
+<span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">biotech</span>
+<p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">99%+</p>
+<p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Purity Grade</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Lab-tested with COA</p>
+</div>
+<div class="text-center p-6">
+<span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">inventory_2</span>
+<p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">10mg</p>
+<p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Catalog Quantity</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Lyophilized research compound</p>
+</div>
+<div class="text-center p-6">
+<span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">description</span>
+<p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">COA</p>
+<p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Documentation</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Batch documentation included</p>
+</div>
+<div class="text-center p-6">
+<span class="material-symbols-outlined text-primary mb-3" style="font-size:28px">local_shipping</span>
+<p class="text-3xl md:text-4xl font-black text-on-surface tracking-tight">Fast</p>
+<p class="text-[10px] uppercase tracking-[0.15em] font-bold text-outline mt-2">Fulfillment</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Prepared with care</p>
+</div>
+</div>
+<p class="text-[10px] text-outline text-center mt-6 italic">For research purposes only. Not for human or animal use.</p>
 </div>
 </section>
-
 <!-- Tabs Section -->
 <section class="bg-surface-container-low py-24 border-t border-outline-variant/10">
 <div class="max-w-7xl mx-auto px-8">
-  <div class="flex gap-12 border-b border-outline-variant/20 mb-16 overflow-x-auto whitespace-nowrap">
-    <button class="pb-6 border-b-2 border-primary text-on-surface font-bold text-xs uppercase tracking-widest">Research</button>
-    <span class="pb-6 border-b-2 border-transparent text-outline font-bold text-xs uppercase tracking-widest">Certificate of Analysis included</span>
-  </div>
-  <div class="grid grid-cols-1 gap-8">
-    <div class="space-y-8">
-      <div>
-        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Context</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light"><strong>Tirzepatide</strong> — A dual incretin receptor agonist used in research models involving GLP-1 and GIP receptor signaling, metabolic pathway characterization, and comparative incretin studies. Each vial is positioned for qualified research use only and should be handled according to applicable laboratory protocols.</p>
-      </div>
-      <div>
-        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Quality Standard</h3>
-        <ul class="space-y-4 text-on-surface-variant font-light">
-          <li class="flex gap-4"><span class="material-symbols-outlined text-primary text-sm">check_circle</span><span>99%+ purity target with Certificate of Analysis documentation.</span></li>
-          <li class="flex gap-4"><span class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Square product imagery and optimized WebP assets for fast storefront loading.</span></li>
-          <li class="flex gap-4"><span class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Research-use-only labeling, storage, and handling context preserved across checkout.</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Applications</h3>
-        <p class="text-on-surface-variant leading-relaxed font-light">Controlled in vitro research workflows, analytical method development, receptor/pathway characterization, and qualified laboratory study design. Not intended for clinical, diagnostic, human, or animal use.</p>
-      </div>
-    </div>
-  </div>
+<div class="flex gap-12 border-b border-outline-variant/20 mb-16 overflow-x-auto whitespace-nowrap">
+<button class="pb-6 border-b-2 border-primary text-on-surface font-bold text-xs uppercase tracking-widest">Research</button>
+<span class="pb-6 border-b-2 border-transparent text-outline font-bold text-xs uppercase tracking-widest">Certificate of Analysis included</span>
+</div>
+<div class="grid grid-cols-1 gap-8">
+<div class="space-y-8">
+<div>
+<h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Context</h3>
+<p class="text-on-surface-variant leading-relaxed font-light"><strong>Catalog Item RC-102</strong> — A dual incretin receptor agonist used in research models involving GLP-1 and GIP receptor signaling, analytical pathway characterization, and comparative incretin studies. Each vial is positioned for qualified research use only and should be handled according to applicable laboratory documentation.</p>
+</div>
+<div>
+<h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Quality Standard</h3>
+<ul class="space-y-4 text-on-surface-variant font-light">
+<li class="flex gap-4"><span class="material-symbols-outlined text-primary text-sm">check_circle</span><span>99%+ purity target with Certificate of Analysis documentation.</span></li>
+<li class="flex gap-4"><span class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Square product imagery and optimized WebP assets for fast storefront loading.</span></li>
+<li class="flex gap-4"><span class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Research-use-only labeling, storage, and handling context preserved across checkout.</span></li>
+</ul>
+</div>
+<div>
+<h3 class="text-micro font-black text-primary uppercase tracking-[0.2em] mb-4">Research Documentation Scope</h3>
+<p class="text-on-surface-variant leading-relaxed font-light">Catalog information is limited to analytical identity, batch documentation status, purity documentation, and published laboratory-reference context. No human, animal, medical, diagnostic, therapeutic, veterinary, preparation, or outcome guidance is provided.</p>
+</div>
+</div>
+</div>
 </div>
 </section>
-
-<!-- Frequently Paired Together (current stocked products only) -->
-<section class="py-24 px-8 bg-surface">
-<div class="max-w-7xl mx-auto">
-  <h2 class="text-2xl font-bold tracking-tight text-on-surface mb-2">Frequently Paired Together</h2>
-  <p class="text-on-surface-variant text-sm mb-12">Researchers commonly pair this product with other currently stocked Serenity compounds.</p>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-    <!-- Cross-sell: Semaglutide -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
-      <a href="../product_detail_semaglutide/code.html" class="flex-1">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Semaglutide</h3>
-            <p class="text-[10px] uppercase tracking-widest text-outline">10mg Lyophilized</p>
-          </div>
-        </div>
-        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
-      </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$69.99</span>
-        <button data-add-to-cart data-product-id="semaglutide" data-product-name="Semaglutide" data-product-desc="10mg Lyophilized" data-product-price="69.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
-      </div>
-    </div>
-    <!-- Cross-sell: Retatrutide -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
-      <a href="../product_detail_retatrutide/code.html" class="flex-1">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">monitoring</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">Retatrutide</h3>
-            <p class="text-[10px] uppercase tracking-widest text-outline">5mg Lyophilized</p>
-          </div>
-        </div>
-        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
-      </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$79.99</span>
-        <button data-add-to-cart data-product-id="retatrutide" data-product-name="Retatrutide" data-product-desc="5mg Lyophilized" data-product-price="79.99" data-product-icon="monitoring" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
-      </div>
-    </div>
-    <!-- Cross-sell: CJC/Ipamorelin -->
-    <div class="group bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 hover:border-primary/20 transition-all flex flex-col">
-      <a href="../product_detail_cjcipa/code.html" class="flex-1">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
-            <span class="material-symbols-outlined text-primary" style="font-size:20px">trending_up</span>
-          </div>
-          <div>
-            <h3 class="font-bold text-on-surface group-hover:text-primary transition-colors">CJC/Ipamorelin</h3>
-            <p class="text-[10px] uppercase tracking-widest text-outline">20mg Blend Lyophilized</p>
-          </div>
-        </div>
-        <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">Currently stocked research product with optimized storefront imagery and COA-backed positioning.</p>
-      </a>
-      <div class="flex items-center justify-between mt-auto pt-4 border-t border-outline-variant/10">
-        <span class="text-lg font-semibold text-primary">$54.99</span>
-        <button data-add-to-cart data-product-id="cjc-ipa" data-product-name="CJC/Ipamorelin" data-product-desc="20mg Blend Lyophilized" data-product-price="54.99" data-product-icon="trending_up" class="bg-primary-container text-on-primary text-[10px] font-bold uppercase tracking-widest px-5 py-3 rounded-lg hover:brightness-110 active:scale-[0.97] transition-all">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- Safety Profile + Molecular Data + References -->
+<!-- Documentation + Material Data -->
 <section class="bg-surface-container-low py-24 border-t border-outline-variant/10">
 <div class="max-w-7xl mx-auto px-8">
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-    <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
-      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">science</span><h3 class="font-bold text-on-surface tracking-tight">Compound Characteristics</h3></div>
-      <div class="space-y-4">
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Classification</span><span class="text-xs font-semibold text-on-surface">Dual incretin receptor agonist</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Primary Targets</span><span class="text-xs font-semibold text-on-surface">GLP-1R and GIPR pathways</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Format</span><span class="text-xs font-semibold text-on-surface">10mg Lyophilized</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Regulatory Status</span><span class="text-xs font-semibold text-orange-600">Research Use Only</span></div>
-        <div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Purity Standard</span><span class="text-xs font-semibold text-on-surface">99%+ (Tested, COA)</span></div>
-      </div>
-      <div class="mt-6 p-4 bg-surface-container-low rounded-lg"><p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Legal & Use Restrictions</p><p class="text-xs text-on-surface-variant leading-relaxed">This compound is for research purposes only and is not approved for human or animal use.</p></div>
-    </div>
-    <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
-      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">science</span><h3 class="font-bold text-on-surface tracking-tight">Molecular Profile</h3></div>
-      <div class="space-y-4">
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Type</span><span class="text-xs font-semibold text-on-surface">Dual incretin receptor agonist</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">CAS Number</span><span class="text-xs font-semibold text-on-surface font-mono">2023788-19-2</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Molecular Weight</span><span class="text-xs font-semibold text-on-surface">4813.45 Da</span></div>
-        <div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Targets</span><span class="text-xs font-semibold text-on-surface">GLP-1R and GIPR pathways</span></div>
-        <div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Handling</span><span class="text-xs font-semibold text-on-surface">Qualified laboratory use</span></div>
-      </div>
-      <div class="mt-6 p-4 bg-surface-container-low rounded-lg"><p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Storage Requirements</p><div class="space-y-2"><div class="flex justify-between text-xs"><span class="text-on-surface-variant">Lyophilized</span><span class="text-on-surface font-medium">-20°C recommended</span></div><div class="flex justify-between text-xs"><span class="text-on-surface-variant">After reconstitution</span><span class="text-on-surface font-medium">2-8°C short-term</span></div></div></div>
-    </div>
-    <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
-      <div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">menu_book</span><h3 class="font-bold text-on-surface tracking-tight">Documentation</h3></div>
-      <div class="space-y-5"><div><p class="text-xs font-semibold text-on-surface mb-1">Certificate of Analysis</p><p class="text-[11px] text-on-surface-variant leading-relaxed">COA documentation is intended to accompany each stocked compound.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Research Use Only</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Not for human consumption, clinical use, diagnostic use, or animal use.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Batch Records</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Maintain batch, storage, and handling records according to lab SOPs.</p></div></div>
-    </div>
-  </div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">science</span><h3 class="font-bold text-on-surface tracking-tight">Material Characteristics</h3></div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Classification</span><span class="text-xs font-semibold text-on-surface">Dual incretin receptor agonist</span></div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Primary Targets</span><span class="text-xs font-semibold text-on-surface">GLP-1R and GIPR pathways</span></div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Catalog Format</span><span class="text-xs font-semibold text-on-surface">10mg Lyophilized</span></div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Regulatory Status</span><span class="text-xs font-semibold text-orange-600">Research Use Only</span></div>
+<div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Purity Standard</span><span class="text-xs font-semibold text-on-surface">99%+ (Tested, COA)</span></div>
+</div>
+<div class="mt-6 p-4 bg-surface-container-low rounded-lg"><p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Legal & Use Restrictions</p><p class="text-xs text-on-surface-variant leading-relaxed">This compound is for research purposes only and is not approved for human or animal use.</p></div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">science</span><h3 class="font-bold text-on-surface tracking-tight">Material Profile</h3></div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Type</span><span class="text-xs font-semibold text-on-surface">Dual incretin receptor agonist</span></div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">CAS Number</span><span class="text-xs font-semibold text-on-surface font-mono">2023788-19-2</span></div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Molecular Weight</span><span class="text-xs font-semibold text-on-surface">4813.45 Da</span></div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10"><span class="text-xs text-on-surface-variant">Targets</span><span class="text-xs font-semibold text-on-surface">GLP-1R and GIPR pathways</span></div>
+<div class="flex justify-between items-center py-2"><span class="text-xs text-on-surface-variant">Handling</span><span class="text-xs font-semibold text-on-surface">Qualified laboratory use</span></div>
+</div>
+<div class="mt-6 p-4 bg-surface-container-low rounded-lg"><p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Storage Requirements</p><div class="space-y-2"><div class="flex justify-between text-xs"><span class="text-on-surface-variant">Lyophilized</span><span class="text-on-surface font-medium">-20°C recommended</span></div><div class="flex justify-between text-xs"><span class="text-on-surface-variant">After reconstitution</span><span class="text-on-surface font-medium">2-8°C short-term</span></div></div></div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-primary" style="font-size:22px">menu_book</span><h3 class="font-bold text-on-surface tracking-tight">Documentation</h3></div>
+<div class="space-y-5"><div><p class="text-xs font-semibold text-on-surface mb-1">Certificate of Analysis</p><p class="text-[11px] text-on-surface-variant leading-relaxed">COA documentation is intended to accompany each stocked compound.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Research Use Only</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Not for human consumption, clinical use, diagnostic use, or animal use.</p></div><div><p class="text-xs font-semibold text-on-surface mb-1">Batch Records</p><p class="text-[11px] text-on-surface-variant leading-relaxed">Maintain batch, storage, and handling records according to lab SOPs.</p></div></div>
+</div>
+</div>
 </div>
 </section>
-
 <!-- FDA Disclaimer -->
-<section class="py-12 px-8 bg-surface-container-low border-t border-outline-variant/10">
+<section class="bg-slate-50 py-10 px-6 border-t border-slate-100">
 <div class="max-w-3xl mx-auto text-center">
-  <p class="text-xs text-on-surface-variant leading-relaxed">
-    <strong>Disclaimer:</strong> This product is intended for research purposes only and is not for human consumption. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. All compounds are sold strictly as research chemicals. By purchasing, you agree that these products will be used solely for in vitro research, lawful in vitro laboratory experimentation only.
-  </p>
+<p class="text-xs text-slate-500 leading-relaxed"><strong class="text-slate-600">Research-use-only disclaimer:</strong> This material is offered strictly as a laboratory research compound. It is not intended for human consumption, animal use, medical use, diagnostic use, therapeutic use, or veterinary use. No claims are made regarding safety, efficacy, or suitability for any health-related purpose.</p>
 </div>
 </section>
-
 <!-- Compliance Banner -->
-<section class="bg-on-surface py-6">
+<section class="bg-black py-6">
 <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row items-center justify-center gap-4">
-  <span class="material-symbols-outlined text-error text-xl" style="font-variation-settings: 'FILL' 1;">warning</span>
-  <p class="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-white text-center">WARNING: THIS PRODUCT IS INTENDED FOR LABORATORY RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</p>
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-white text-center">Research materials only. Not for human or animal use.</p>
 </div>
 </section>
 </main>
 <!-- Footer -->
 <footer class="bg-slate-50 w-full py-16 px-8 border-t border-slate-100">
 <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
-  <div class="col-span-1">
-    <span class="text-lg font-bold tracking-tighter text-slate-900 block mb-6">SERENITY</span>
-    <p class="text-slate-500 text-sm leading-relaxed">Setting the global standard for research peptide purity and quality.</p>
-  </div>
-  <div class="flex flex-col gap-4">
-    <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-900">Navigation</h5>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../products_page/code.html">Shop</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../faq_page/code.html">Support</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../about/code.html">About</a>
-  </div>
-  <div class="flex flex-col gap-4">
-    <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-900">Legal</h5>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../terms/code.html">Terms of Service</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../privacy/code.html">Privacy Policy</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../refund/code.html">Refund Policy</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../shipping/code.html">Shipping Policy</a>
-  </div>
-  <div class="flex flex-col gap-4">
-    <h5 class="text-[10px] font-black uppercase tracking-widest text-slate-900">Connect</h5>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="https://www.tiktok.com/@serenityresearchlabs" rel="noopener noreferrer" target="_blank">TikTok</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="https://www.instagram.com/serenityresearchlabs/" rel="noopener noreferrer" target="_blank">Instagram</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../about/code.html">About Us</a>
-    <a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="mailto:support@serenityresearchlabs.com">Email Us</a>
-    <span class="text-slate-500 text-sm">(916) 581-2242</span>
-  </div>
+<div class="col-span-1">
+<span class="text-lg font-bold tracking-tighter text-slate-900 block mb-6">SERENITY</span>
+<p class="text-slate-500 text-sm leading-relaxed">Setting the global standard for research peptide purity and quality.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-[10px] font-black uppercase tracking-widest text-slate-900">Navigation</h5>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../products_page/code.html">Catalog</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../faq_page/code.html">Support</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../about/code.html">About</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-[10px] font-black uppercase tracking-widest text-slate-900">Legal</h5>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../terms/code.html">Terms of Service</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../privacy/code.html">Privacy Policy</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../refund/code.html">Refund Policy</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../shipping/code.html">Shipping Policy</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-[10px] font-black uppercase tracking-widest text-slate-900">Connect</h5>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="https://www.tiktok.com/@serenityresearchlabs" rel="noopener noreferrer" target="_blank">TikTok</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="https://www.instagram.com/serenityresearchlabs/" rel="noopener noreferrer" target="_blank">Instagram</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="../about/code.html">About Us</a>
+<a class="text-slate-500 hover:text-blue-500 transition-colors text-sm" href="mailto:support@serenityresearchlabs.com">Email Us</a>
+<span class="text-slate-500 text-sm">(916) 581-2242</span>
+</div>
 </div>
 <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-200">
-  <p class="text-slate-400 text-xs text-center">&copy; 2026 Serenity Research Labs. For research use only. Not for human consumption.</p>
+<p class="text-slate-400 text-xs text-center">&copy; 2026 Serenity Research Labs. For research use only. Not for human consumption.</p>
 </div>
 </footer>
 <!-- Chatbot Widget -->
@@ -451,11 +363,11 @@ function selectSub(el) {
   const price = discount > 0 ? (BASE_PRICE * (1 - discount / 100)).toFixed(2) : BASE_PRICE.toFixed(2);
   document.getElementById('display-price').textContent = '$' + price;
   const btn = document.getElementById('add-to-cart-btn');
-  btn.textContent = 'Add to Cart \u2014 $' + price;
+  btn.textContent = 'Add to Research Cart \u2014 $' + price;
   btn.dataset.productPrice = price;
   btn.dataset.subscription = el.dataset.sub || 'one-time';
   btn.dataset.discount = String(discount);
-  btn.dataset.subscriptionLabel = discount > 0 ? el.querySelector('.text-sm').textContent + ' subscription' : 'One-time purchase';
+  btn.dataset.subscriptionLabel = discount > 0 ? el.querySelector('.text-sm').textContent + ' subscription' : 'One-time order request';
   const savings = document.getElementById('sub-savings');
   if (discount > 0) {
     savings.textContent = 'You save $' + (BASE_PRICE - parseFloat(price)).toFixed(2) + ' per order with ' + el.querySelector('.text-sm').textContent.toLowerCase() + ' subscription';
@@ -485,7 +397,6 @@ function closeMobileMenu() {
 }
 </script>
 <script src="../js/cart.js"></script>
-
 <script src="../js/lead-capture.js"></script>
 <script src="../js/inventory-status.js"></script>
 <script src="../js/preorder-interest.js"></script>

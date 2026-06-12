@@ -9,7 +9,6 @@ PRODUCT_DETAIL_FILES = [
     ROOT / "product_detail_tirzepatide" / "code.html",
     ROOT / "product_detail_semaglutide" / "code.html",
     ROOT / "product_detail_retatrutide" / "code.html",
-    ROOT / "product_detail_glow" / "code.html",
     ROOT / "product_detail_cjcipa" / "code.html",
     ROOT / "product_detail_igf1lr3" / "code.html",
     ROOT / "product_detail_mt2" / "code.html",
@@ -25,8 +24,6 @@ EXPECTED_PRODUCT_IDS = {
     "bpc-tb-500",
     "cjc-ipa",
     "ghk-cu",
-    "glow",
-    "glow-stack",
     "gym-stack",
     "igf1-lr3",
     "mt2",
@@ -44,7 +41,6 @@ EXPECTED_STOREFRONT_GRID_IDS = {
     "bpc-tb-500",
     "cjc-ipa",
     "ghk-cu",
-    "glow",
     "igf1-lr3",
     "mt2",
     "nad-plus",
@@ -52,6 +48,16 @@ EXPECTED_STOREFRONT_GRID_IDS = {
     "semaglutide",
     "tb-500",
     "tirzepatide",
+}
+
+EXPECTED_STOCKED_COA_DOCS = {
+    "tirzepatide": ["tirzepatide-purity-coa.pdf", "tirzepatide-endotoxin-coa.pdf"],
+    "semaglutide": ["semaglutide-purity-coa.pdf", "semaglutide-endotoxin-coa.pdf"],
+    "retatrutide": ["retatrutide-purity-coa.pdf", "retatrutide-endotoxin-coa.pdf"],
+    "bpc-tb-500": ["bpc-tb-500-purity-coa.pdf", "bpc-tb-500-endotoxin-coa.pdf"],
+    "ghk-cu": ["ghk-cu-purity-coa.pdf", "ghk-cu-endotoxin-coa.pdf"],
+    "nad-plus": ["nad-plus-purity-coa.pdf", "nad-plus-endotoxin-coa.pdf"],
+    "cjc-ipa": ["cjc-ipa-purity-coa.pdf", "cjc-ipa-endotoxin-coa.pdf"],
 }
 
 
@@ -139,9 +145,49 @@ def test_coa_library_pdf_links_exist_or_are_marked_pending():
         html = page.read_text(encoding="utf-8")
         for pdf in re.findall(r'href="\./([^"]+\.pdf)"', html):
             assert (ROOT / "coa" / pdf).exists(), f"{page.name} links missing PDF {pdf}"
-        if "Open current COA document" not in html and page.name != "index.html":
+        has_document_link = "Open current COA document" in html or "Purity COA" in html or "Endotoxin COA" in html
+        if not has_document_link and page.name != "index.html":
             assert "Awaiting supplier/lab-issued COA" in html or "No supplier/lab-issued document" in html
 
     index_html = (ROOT / "coa" / "index.html").read_text(encoding="utf-8")
     assert "Awaiting supplier/lab-issued COA" in index_html
     assert "Document link available" in index_html
+
+
+def test_stocked_coa_pages_expose_matching_purity_and_endotoxin_documents():
+    for slug, docs in EXPECTED_STOCKED_COA_DOCS.items():
+        page = ROOT / "coa" / f"{slug}.html"
+        html = page.read_text(encoding="utf-8")
+        assert "Awaiting supplier/lab-issued COA" not in html
+        assert "Purity COA" in html
+        assert "Endotoxin COA" in html
+        for doc in docs:
+            assert (ROOT / "coa" / doc).exists(), f"missing stocked COA file {doc}"
+            assert f'href="./{doc}"' in html, f"{page.name} does not link {doc}"
+
+
+def test_stocked_coa_index_cards_are_marked_available():
+    index_html = (ROOT / "coa" / "index.html").read_text(encoding="utf-8")
+    for slug in EXPECTED_STOCKED_COA_DOCS:
+        card = re.search(
+            rf'href="\./{re.escape(slug)}\.html".*?<p class="text-xs uppercase tracking-widest text-slate-400 mt-5">(.*?)</p></a>',
+            index_html,
+            re.S,
+        )
+        assert card, f"missing index card for {slug}"
+        assert card.group(1).strip() == "Document link available", f"{slug} index card not marked available"
+
+
+def test_product_detail_pages_link_to_matching_coa_pages():
+    detail_by_slug = {
+        "tirzepatide": ROOT / "product_detail_tirzepatide" / "code.html",
+        "semaglutide": ROOT / "product_detail_semaglutide" / "code.html",
+        "retatrutide": ROOT / "product_detail_retatrutide" / "code.html",
+        "bpc-tb-500": ROOT / "product_detail_bpc_tb500" / "code.html",
+        "ghk-cu": ROOT / "product_detail_ghkcu" / "code.html",
+        "nad-plus": ROOT / "product_detail_nad_plus" / "code.html",
+        "cjc-ipa": ROOT / "product_detail_cjcipa" / "code.html",
+    }
+    for slug, path in detail_by_slug.items():
+        html = path.read_text(encoding="utf-8")
+        assert f'href="../coa/{slug}.html"' in html

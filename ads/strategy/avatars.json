@@ -1,0 +1,17 @@
+{
+  "documentation-first-research-buyer": {
+    "description": "Buyer who values COAs, batch status, clean research-use limitations, and a non-sketchy checkout path.",
+    "primary_hook": "Verify documentation before checkout.",
+    "avoid": ["body outcomes", "dosing", "medical intent"]
+  },
+  "skeptical-peptide-shopper": {
+    "description": "Buyer comparing questionable peptide suppliers against a cleaner research-supply experience.",
+    "primary_hook": "Stop guessing where research materials came from.",
+    "avoid": ["competitor defamation", "human-use claims", "guarantees"]
+  },
+  "catalog-trust-buyer": {
+    "description": "Buyer who responds to premium catalog presentation, documentation status, and clean procurement flow.",
+    "primary_hook": "A cleaner research-material catalog experience.",
+    "avoid": ["wellness promises", "aesthetic outcomes", "clinical claims"]
+  }
+}

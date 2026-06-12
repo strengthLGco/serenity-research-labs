@@ -12,6 +12,19 @@ finance/receipts/
 finance/statements/
 finance/
 
+# Local operator/API credentials. Never commit payment, Render, vendor, or backup payment handles.
+*credentials*.txt
+render_api_key.txt
+other_credentials.txt
+
 # Generated supplier/archive packs should be stored outside git unless final deliverables are explicitly approved.
 serenity_supplier_pack_*.zip
 serenity_custom_mailer_packaging_concept_*.zip
+assets/*product-images*.zip
+
+# Local/generated creative and packaging workspaces; keep production-ready assets only.
+supplier_pack_images/
+assets/product-image-generation/
+assets/new-label-input/
+labels_v2_40x20/
+outputs/
